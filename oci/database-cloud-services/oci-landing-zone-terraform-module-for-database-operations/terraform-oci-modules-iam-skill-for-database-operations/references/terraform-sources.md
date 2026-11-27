@@ -10,12 +10,14 @@ Use this exact source form for every supported module:
 source = "git::https://github.com/oci-landing-zones/terraform-oci-modules-iam.git//<submodule>?ref=<ref>"
 ```
 
-Replace `<submodule>` only with `compartments`, `groups`, `dynamic-groups`, `policies`, or `identity-domains`. Replace `<ref>` with a user-approved release tag or immutable commit SHA.
+Replace `<submodule>` only with `compartments`, `groups`, `dynamic-groups`, `policies`, or `identity-domains`, for a resource type and operation admitted by the [fixed skill allowlist](module-support.md). Discovering a new module or a new resource family inside an allowed module does not authorize generating it. Replace `<ref>` with the exact selected ref; default to `main` unless the user or an existing module source specifies another ref.
 
-- Ask the user for a pin if one is not supplied for production use.
-- Use `ref=main` only for a clearly marked evaluation draft with the user's approval.
-- Confirm each module's current `README.md` and `SPEC.md` before emitting its input arguments.
-- If the requested capability has no listed submodule, report that the Terraform module is not supported. Do not substitute a direct provider resource or a custom module.
+- In an existing project, preserve and use the ref already present in that module's source unless the user asks to change it. If no ref is present and the user has not selected one, use `ref=main` by default. Use a user-selected release tag or commit SHA whenever provided.
+- When `main` is selected, inspect its files at generation time because the branch can change. For another selected ref, inspect that exact ref; never substitute `main` when checking a tag or commit.
+- Establish the exact ref before collecting module-specific inputs. At that ref, verify that the requested submodule exists and inspect its `variables.tf`, `README.md`, and `SPEC.md`.
+- Check every module-block argument name and required input against that ref's `variables.tf`; check configuration object names, fields, and types against its `SPEC.md` and `README.md`.
+- Treat examples in this file and other references as wiring patterns only. Resolve every illustrative marker, including source-ref markers, before generating configuration; do not emit an incomplete scaffold. If examples disagree with the selected ref, use the selected ref and correct the generated arguments and types before writing configuration.
+- Follow `module-support.md` for distinct scope-exclusion, verified-upstream-absence, and unverified-support responses. A capability outside the fixed allowlist stays outside scope even if upstream implements it. Do not substitute a direct provider resource or a custom module.
 
 ## Existing repository mode
 
@@ -38,14 +40,14 @@ Adapt this pattern to the project's names and provider configuration:
 
 ```hcl
 module "groups" {
-  source = "git::https://github.com/oci-landing-zones/terraform-oci-modules-iam.git//groups?ref=<release-tag-or-commit-sha>"
+  source = "git::https://github.com/oci-landing-zones/terraform-oci-modules-iam.git//groups?ref=<selected-ref>"
 
-  tenancy_id           = var.tenancy_ocid
+  tenancy_ocid         = var.tenancy_ocid
   groups_configuration = var.groups_configuration
 }
 ```
 
-The argument names are module-specific. Do not copy `tenancy_id` or `groups_configuration` into another module without confirming its current specification.
+This is an illustrative pattern, not a schema guarantee for every ref. Verify both arguments against the `groups` module at the selected source ref before using it; module argument names are module- and revision-specific.
 
 ## Minimal workspace mode
 
@@ -58,6 +60,8 @@ terraform.tfvars
 ```
 
 ### `main.tf` baseline
+
+The provider and variable blocks below illustrate API-key authentication. Adapt them to the selected authentication method, reusing established external credential handling. Collect required non-secret settings through [required-input resolution](input-collection.md#required-input-resolution-all-modules); never collect or embed private-key contents or tokens.
 
 ```hcl
 terraform {
@@ -112,17 +116,11 @@ variable "region" {
 
 Add the selected module's typed configuration variable after consulting that module's `SPEC.md`. Do not use `any` merely to avoid modeling the documented object.
 
-### `terraform.tfvars` baseline
+### `terraform.tfvars` contents
 
-```hcl
-tenancy_ocid     = "<tenancy-ocid>"
-user_ocid        = "<user-ocid>"
-fingerprint      = "<api-key-fingerprint>"
-private_key_path = "<local-private-key-path>"
-region           = "<oci-region>"
-```
+Write actual resolved non-secret provider settings and module data that satisfy the applicable validation rules. For the API-key wiring above, these include the tenancy OCID, user OCID, fingerprint, private-key file path (not its contents), and region. Preserve existing input sources when integrating with a project instead of duplicating them into this file. Use only settings relevant to the selected authentication method.
 
-Replace placeholders only with validated, non-secret values. Do not place private-key contents, tokens, passwords, or other secrets in this file. Suggest a `.gitignore` entry when appropriate, but do not change unrelated files unless asked.
+If a required non-secret value is still unresolved, ask and wait before generating the affected configuration; do not write a placeholder assignment or leave a newly introduced variable unpopulated as a workaround. Supported references to requested new resources and approved external secret wiring follow the resolution rules in `input-collection.md`. Do not place private-key contents, tokens, passwords, or other secrets in this file. Identify required external credential/secret supply in the handoff. Suggest a `.gitignore` entry when appropriate, but do not change unrelated files unless asked.
 
 ## Execution handoff
 
