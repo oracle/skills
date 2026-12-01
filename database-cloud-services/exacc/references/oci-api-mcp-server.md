@@ -33,7 +33,7 @@ Use only `list` and `get` subcommands in these ExaCC command families after conf
 
 | Command family | Permitted operations |
 | --- | --- |
-| `db exadata-infrastructure` | `list`, `get`, `get-compute-units` |
+| `db exadata-infrastructure` | `list`, `get` |
 | `db vm-cluster-network` | `list`, `get` |
 | `db vm-cluster` | `list`, `get`, `list-updates`, `list-update-histories`, `get-update`, `get-update-history` |
 | `db db-server` | `list`, `get` |

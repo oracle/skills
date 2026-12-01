@@ -27,12 +27,15 @@ Route ExaDB-XS resources (`exadb-vm-cluster`, `exascale-db-storage-vault`) and E
 
 ```text
 Exadata Infrastructure
-  -> VM Cluster Network
-    -> VM Cluster
-      -> DB Servers
+  ├── VM Cluster Network
+  ├── VM Cluster
+  │   └── DB Homes
+  │       └── Databases
+  │           └── PDBs
+  ├── DB Servers
 ```
 
-Treat DB homes, databases, and PDBs as adjacent Database Service work. Keep their ExaCC VM Cluster parent explicit when they are included in a request.
+VM Cluster Network and VM Cluster are sibling child resources of Exadata Infrastructure. DB Servers are also child resources of Exadata Infrastructure, not of VM Cluster. DB Homes, Databases, and PDBs are shown for relationship context; they remain adjacent Database Service scope, not operations supported by this ExaCC skill. Keep their ExaCC VM Cluster parent explicit when they are included in a request.
 
 ## Routing Workflow
 
