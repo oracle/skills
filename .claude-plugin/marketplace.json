@@ -39,6 +39,14 @@
       "keywords": ["oracle", "graalvm", "native-image", "maven", "gradle"]
     },
     {
+      "name": "database-cloud-services",
+      "source": "./database-cloud-services",
+      "description": "Inspect and inventory Oracle Exadata Cloud@Customer resources through the OCI API MCP server.",
+      "category": "oracle",
+      "keywords": ["oracle", "database-cloud-services", "exacc", "exadata", "oci", "mcp"],
+      "skills": ["./", "./exacc"]
+    },
+    {
       "name": "oci",
       "source": "./oci",
       "description": "Oracle Cloud Infrastructure guidance for OKE, OCI IoT Platform digital twins and publish flows, Enterprise AI models, agents, RAG, governance, and Oracle platform integrations.",

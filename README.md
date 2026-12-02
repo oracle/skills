@@ -12,12 +12,13 @@ Install a domain by appending the root-level domain directory to the repository 
 npx skills add oracle/skills/db
 npx skills add oracle/skills/oci
 npx skills add oracle/skills/graal
+npx skills add oracle/skills/database-cloud-services
 ...
 ```
 
 ### Install in Claude Code
 
-This repository also ships as a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), where each domain folder (`apex`, `db`, `fusion`, `graal`, `oci`) is published as its own plugin.
+This repository also ships as a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), where each domain folder (`apex`, `db`, `fusion`, `graal`, `database-cloud-services`, `oci`) is published as its own plugin.
 
 Register the marketplace, then install the domain plugins you need:
 
@@ -28,6 +29,7 @@ Register the marketplace, then install the domain plugins you need:
 # Install one or more domain plugins
 /plugin install db@oracle-skills
 /plugin install graal@oracle-skills
+/plugin install database-cloud-services@oracle-skills
 ```
 
 Already cloned the repo locally? Point the marketplace at the local path instead:
@@ -52,6 +54,7 @@ Browse and toggle installed plugins anytime with `/plugin`. Enabled plugins are 
 - `fusion/` is the root for future Oracle Fusion skills.
 - `apex/` is the root for future Oracle APEX skills.
 - `graal/` contains GraalVM skills, starting with Native Image.
+- `database-cloud-services/` includes a read-only ExaCC inspection and inventory skill. Connect the [OCI API MCP server](https://github.com/oracle/mcp/tree/main/src/oci-api-mcp-server) before running live reads.
 
 ## Start Here
 
@@ -94,6 +97,12 @@ Browse and toggle installed plugins anytime with `/plugin`. Enabled plugins are 
 │       ├── native-build-tools.md
 │       ├── reachability-metadata.md
 │       └── troubleshooting.md
+├── database-cloud-services/
+│   ├── SKILL.md
+│   └── exacc/
+│       ├── SKILL.md
+│       ├── agents/
+│       └── references/
 └── oci/
     ├── SKILL.md
     ├── enterprise-ai/
