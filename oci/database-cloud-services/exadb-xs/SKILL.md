@@ -1,6 +1,6 @@
 ---
 name: exadb-xs
-description: Perform read-only Oracle ExaDB-XS (Exadata Database Service on Exascale Infrastructure) operations exclusively through the oracle/mcp oci-api-mcp-server. Use when a user asks to list, show, inspect, get, or inventory Exascale storage vaults, ExaDB VM clusters, DB homes, databases/CDBs, or PDBs.
+description: Perform read-only Oracle ExaDB-XS (Exadata Database Service on Exascale Infrastructure) operations exclusively through the oracle/mcp oci-api-mcp-server. Use for ExaDB-XS requests and service-context verification involving Exascale DB Storage Vaults, ExaDB VM clusters, DB homes, databases/CDBs, or PDBs.
 ---
 
 # ExaDB-XS
@@ -14,30 +14,29 @@ For every ExaDB-XS request, use the OCI API MCP server. Terraform and HCL reques
 
 ## Service Defaults
 
-When active, treat explicit ExaDB-XS, Exascale storage vault, or ExaDB VM cluster requests as this service. Do not claim generic OCI database, DB home, CDB, or PDB requests: those need an explicit service name because they can belong to multiple OCI database services.
+Use this skill when the request explicitly names ExaDB-XS or asks to verify a shared resource's service. An explicit request activates the skill but does not prove a resource belongs to ExaDB-XS. Classify vaults using [references/validation.md](references/validation.md); an Exascale DB Storage Vault request alone does not establish XS association. An explicit request to inspect XS does not make every vault in a compartment an XS vault. Generic OCI database, DB home, CDB, PDB, or VM cluster requests need verified ancestry; if it is unavailable, ask which database service the user means.
 
 ## Resource Hierarchy
 
 Follow this hierarchy strictly:
 
 ```text
-compartment
-  -> Exascale DB storage vault
-    -> ExaDB VM cluster
-      -> DB home
-        -> database / CDB
-          -> pluggable database / PDB
+compartment A -> Exascale DB Storage Vault
+                         -- associated with --> ExaDB VM cluster <- compartment B
+                                                   -> DB home
+                                                     -> database / CDB
+                                                       -> pluggable database / PDB
 ```
 
-For read-only workflows, resolve existing parents from the top down. Do not collect inputs for creating or changing resources.
+Compartments A and B may differ. The vault-to-cluster association does not imply compartment containment. Database inventory may start from a known ExaDB-XS VM cluster; vault detail is optional unless requested. For vault inventory, resolve candidate vaults and associated clusters in their respective compartments, then verify the relationship using the cluster's returned `exascale-db-storage-vault-id` and the vault's OCID. Do not infer that a linked vault is absent because it is not in the cluster's compartment. Use the VM cluster's own compartment for DB home and database reads, not the vault's compartment. A direct DB home, CDB, or PDB get may start bottom-up; verify its ancestry to an ExaDB VM cluster as described in `references/validation.md` before treating it as ExaDB-XS. Do not collect inputs for creating or changing resources.
 
 ## Routing Workflow
 
 1. Identify the resource family and action.
 2. Apply the MCP-only and mutation-denial rules.
 3. Read `references/oci-api-mcp-server.md`.
-4. Collect the required parameters and read scope.
-5. Read `references/validation.md`.
+4. Read `references/validation.md` and establish service context and required read scope.
+5. Collect required parameters using those rules and current command help.
 6. Execute the read-only operation through the OCI API MCP server.
 
 ### Step 1: Identify the action
@@ -63,25 +62,25 @@ For a denied request, respond that ExaDB-XS mutation operations are currently di
 
 - Read [references/oci-api-mcp-server.md](references/oci-api-mcp-server.md) for direct OCI operations through MCP.
 
-### Step 4: Collect parameters in the correct order
+### Step 4: Read the validation reference
+
+Read [references/validation.md](references/validation.md) before classifying resources or establishing read scope.
+
+### Step 5: Collect parameters in the correct order
 
 Apply these collection rules:
 
 - Never invent OCIDs, region names, availability domains, Grid image IDs, DB versions, shapes, subnet IDs, NSG IDs, passwords, or display names.
 - Resolve existing resources by specific OCID, exact display name, or an inventory list.
-- Never ask child-layer questions before the existing parent is resolved.
-- Use RSA SSH keys; do not request or recommend Ed25519 keys.
+- For vault list/get requests, apply the vault service-context checks above; do not classify every compartment vault as ExaDB-XS based on the request alone.
+- For inventory, resolve the existing parent before asking child-layer questions. For a direct child get, verify its service through the parent chain in `references/validation.md`.
 - Never echo admin passwords, SSH private keys, API private keys, wallet secrets, or session tokens back to the user.
-
-### Step 5: Read the validation reference
-
-Read [references/validation.md](references/validation.md) after collecting read scope and before execution.
 
 ### Step 6: Execute read-only operations
 
 - Execute only after the read-only scope is resolved.
 - Do not request mutation confirmation because mutation operations are denied.
-- Do not poll or wait for completion unless the user explicitly asks.
+- Complete requested reads, required ancestry checks, and supported pages; do not poll for asynchronous completion unless the user explicitly asks.
 
 ## Reference Map
 
@@ -105,4 +104,4 @@ State that this skill supports only direct OCI API MCP operations. Do not genera
 
 ### When the user says "run the OCI CLI command using MCP server"
 
-If the command is read-only, read [references/oci-api-mcp-server.md](references/oci-api-mcp-server.md), collect runtime scope, read [references/validation.md](references/validation.md), and execute only through MCP. Otherwise deny it before any MCP call.
+If the command is read-only, read [references/oci-api-mcp-server.md](references/oci-api-mcp-server.md) and [references/validation.md](references/validation.md), collect runtime scope using those rules, and execute only through MCP. Otherwise deny it before any MCP call.
