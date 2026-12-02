@@ -1,18 +1,12 @@
 ---
 name: database-cloud-services
-description: Route Oracle Database Cloud Services work to service-specific OCI API MCP workflows, including ExaCC infrastructure, VM cluster networks, VM clusters, and DB servers.
+description: Find the read-only OCI API MCP skill for Oracle Exadata Cloud@Customer (ExaCC) inspection and inventory.
 ---
 
 # Oracle Database Cloud Services
 
-Use this domain for Oracle Database Cloud Services workflows. Select the service-specific skill before collecting implementation details.
+Use [ExaCC](exacc/SKILL.md) to inspect or inventory Oracle Exadata Cloud@Customer infrastructure, VM cluster networks, VM clusters, DB servers, and related capacity and version information. The skill defines which commands it can run through the OCI API MCP server.
 
-## Routing
+## Sources
 
-| Request | Skill |
-| --- | --- |
-| Oracle Exadata Cloud@Customer, ExaCC, `oci db exadata-infrastructure`, `oci db vm-cluster-network`, `oci db vm-cluster`, or ExaCC DB servers | [ExaCC](exacc/SKILL.md) |
-
-## Available Skills
-
-- [ExaCC](exacc/SKILL.md) — operate supported ExaCC read workflows through OCI API MCP.
+- [Oracle Exadata Cloud@Customer architecture overview](https://docs.oracle.com/en/engineered-systems/exadata-cloud-at-customer/eccid/exacc_overview.html)

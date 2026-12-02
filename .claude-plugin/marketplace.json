@@ -41,9 +41,10 @@
     {
       "name": "database-cloud-services",
       "source": "./database-cloud-services",
-      "description": "Oracle Database Cloud Services workflows, starting with ExaCC Terraform generation, pipeline validation, and OCI API MCP operations.",
+      "description": "Inspect and inventory Oracle Exadata Cloud@Customer resources through the OCI API MCP server.",
       "category": "oracle",
-      "keywords": ["oracle", "database-cloud-services", "exacc", "exadata", "terraform", "oci"]
+      "keywords": ["oracle", "database-cloud-services", "exacc", "exadata", "oci", "mcp"],
+      "skills": ["./", "./exacc"]
     },
     {
       "name": "oci",

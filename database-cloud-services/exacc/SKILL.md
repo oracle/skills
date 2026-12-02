@@ -1,71 +1,32 @@
 ---
 name: exacc
-description: Inspect Oracle Exadata Cloud@Customer (ExaCC) through the OCI API MCP server. Use for list, get, show, inspect, and inventory requests for Exadata Infrastructures, VM Cluster Networks, VM Clusters, DB Servers, unallocated resources, infrastructure target versions, and Grid Infrastructure versions. For any mutation or other non-read operation, explicitly state that the OCI API MCP server does not support the operation as of today.
+description: Inspect and inventory Oracle Exadata Cloud@Customer (ExaCC) through the OCI API MCP server. Covers Exadata infrastructure, VM cluster networks, VM clusters and their maintenance history, DB servers, unallocated capacity, and infrastructure and Grid Infrastructure versions.
 ---
 
 # ExaCC
 
-## Overview
+Use the OCI API MCP server for live ExaCC reads. If the MCP tools are unavailable, point the user to Oracle's setup instructions in Sources. For conceptual questions, use the sources without querying OCI resources.
 
-Use this skill for Oracle Exadata Cloud@Customer (ExaCC) read operations through `oracle/mcp oci-api-mcp-server`. The skill supports permitted `list` and `get` operations only.
+## Scope
 
-Keep the service boundary focused on ExaCC. Use these MCP command families:
+Match the request to an exact command in the [ExaCC read allowlist](references/oci-api-mcp-server.md#allowed-exacc-commands). It includes specific list and get commands, including reads of available VM cluster maintenance updates and update histories.
 
-```text
-db exadata-infrastructure
-db vm-cluster-network
-db vm-cluster
-db db-server
-db exadata-infrastructure-un-allocated-resources
-db infrastructure-target-version
-db gi-version
-```
+For a non-read ExaCC request, say "This ExaCC skill supports read operations only" and stop that operation before collecting inputs or calling MCP. For a read outside the allowlist, explain the skill's scope. If the server denies a command, report the denial and stop that operation. Use only the OCI API MCP server for the reads covered by this skill.
 
-Route ExaDB-XS resources (`exadb-vm-cluster`, `exascale-db-storage-vault`) and ExaCS public-cloud resources (`cloud-vm-cluster`, `cloud-exa-infra`) to their corresponding skills.
+Keep the target within Exadata Cloud@Customer. Exadata Database Service on Dedicated Infrastructure (such as `cloud-vm-cluster` and `cloud-exa-infra`) and Exadata Database Service on Exascale Infrastructure (such as `exadb-vm-cluster`) use different command families.
 
-## Resource Hierarchy
+## Resource Scope
 
-```text
-Exadata Infrastructure
-  ├── VM Cluster Network
-  ├── VM Cluster
-  │   └── DB Homes
-  │       └── Databases
-  │           └── PDBs
-  ├── DB Servers
-```
+Exadata infrastructure is the parent scope for VM cluster networks, VM clusters, and DB servers. A VM cluster can reference a VM cluster network, and its VMs run on DB servers. Scope maintenance update and history reads to the VM cluster. DB homes, databases, and PDBs belong to separate Database Service workflows.
 
-VM Cluster Network and VM Cluster are sibling child resources of Exadata Infrastructure. DB Servers are also child resources of Exadata Infrastructure, not of VM Cluster. DB Homes, Databases, and PDBs are shown for relationship context; they remain adjacent Database Service scope, not operations supported by this ExaCC skill. Keep their ExaCC VM Cluster parent explicit when they are included in a request.
+## Workflow
 
-## Routing Workflow
+1. Identify the target resource and operation and apply the scope rules.
+2. Use the [OCI API MCP reference](references/oci-api-mcp-server.md) to choose the exact command, check its help, and resolve the required scope. For an inspection of a single resource, use its allowed get command when the OCID is known. Resolve a display name with a scoped list first.
+3. Run the confirmed read through `run_oci_command`. For inventory, follow the reference's pagination guidance and report the scope, results, and any incomplete portions.
 
-1. Identify the ExaCC resource and requested operation.
-2. Apply the operation gate before collecting inputs, checking command help, or calling MCP.
-3. For a permitted operation, read [OCI API MCP server](references/oci-api-mcp-server.md), collect the required read scope, then read [validation](references/validation.md).
-4. Call `get_oci_command_help` for the exact permitted command, then execute it only through the OCI API MCP server.
+## Sources
 
-## Operation Gate
-
-### Supported operations
-
-Only `list` and `get` ExaCC commands are supported. Treat `show` and `inspect` as `get` when an OCID is supplied; otherwise, use an allowed `list` command to resolve the resource. Use allowed `list` commands for inventory.
-
-### Unsupported operations
-
-Create, provision, build, add, update, patch, scale, resize, activate, move, remove, delete, change-compartment, download, generate, validate, and every other non-read operation are unsupported. For any such request, stop immediately and tell the user exactly:
-
-> The OCI API MCP server does not support this operation as of today.
-
-If the requested operation is in the upstream denylist, also state that it is denied by the MCP server denylist. Do not collect mutation inputs, request confirmation, invoke command help, call the MCP server, suggest a server configuration change, run the OCI CLI directly, or suggest a workaround.
-
-## Shared Operating Rules
-
-- Resolve ExaCC parent resources from the top of the hierarchy to the requested child resource.
-- Use `get_oci_command_help` to confirm current syntax, required flags, filters, and pagination for an exact permitted `list` or `get` command.
-- Execute all OCI operations through the OCI API MCP server. Never run a raw `oci` command in a shell or include `oci`, `--profile`, or `--auth` in an MCP command string.
-- Keep credentials, session tokens, API private keys, SSH private keys, and database passwords out of generated files, command echoes, and summaries.
-
-## Reference Map
-
-- [OCI API MCP server](references/oci-api-mcp-server.md) — permitted ExaCC MCP reads, command help, scope collection, and error handling.
-- [Validation](references/validation.md) — scope and identity validation for permitted ExaCC reads.
+- [Oracle OCI API MCP server setup and tools](https://github.com/oracle/mcp/tree/main/src/oci-api-mcp-server)
+- [Oracle Exadata Cloud@Customer architecture overview](https://docs.oracle.com/en/engineered-systems/exadata-cloud-at-customer/eccid/exacc_overview.html)
+- [Oracle Exadata Cloud@Customer VM cluster and network management](https://docs.oracle.com/en-us/iaas/exadata/doc/ecc-manage-vm-clusters.html)

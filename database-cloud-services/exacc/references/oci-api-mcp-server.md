@@ -1,89 +1,61 @@
-# ExaCC OCI API MCP Server Reference
+# ExaCC OCI API MCP Reference
 
-## Purpose
+## Allowed ExaCC Commands
 
-Use this reference when the user wants to inspect Oracle Exadata Cloud@Customer (ExaCC) through `oracle/mcp oci-api-mcp-server`.
+Use only the exact subcommands listed for each family. The allowlist applies to this skill. The connected MCP server enforces its own denylist.
 
-The server is read-only for this skill: use only permitted `list` and `get` operations. The upstream server denylist is authoritative for blocked commands:
-
-<https://github.com/oracle/mcp/blob/main/src/oci-api-mcp-server/oracle/oci_api_mcp_server/denylist>
-
-## Read-Only Server Contract
-
-For a request to create, provision, build, add, update, patch, scale, resize, activate, move, remove, delete, change-compartment, download, generate, validate, or otherwise mutate an ExaCC resource, stop before collecting inputs, calling command help, or invoking MCP. Tell the user exactly:
-
-> The OCI API MCP server does not support this operation as of today.
-
-If the requested operation is in the upstream denylist, also state that it is denied by the MCP server denylist. Do not suggest server configuration, allow lists, command sets, direct OCI CLI, another tool, or a workaround.
-
-## MCP Command Construction
-
-`oracle.oci-api-mcp-server` exposes OCI CLI access through MCP surfaces instead of direct shell commands.
-
-- Use `run_oci_command` only to execute a permitted command.
-- Use `get_oci_command_help` only to inspect the exact permitted `list` or `get` command.
-- Every OCI call must go through the MCP server; never run `oci ...` directly in a shell.
-- Do not include `oci`, `--profile`, or `--auth` in an MCP command string. The running server owns profile and authentication selection.
-
-Resolve a display name with the narrowest permitted ExaCC `list` command and known parent scope. Present all matches and require the user to select one; never select a resource automatically.
-
-## Allowed ExaCC Scope
-
-Use only `list` and `get` subcommands in these ExaCC command families after confirming the target belongs to the ExaCC hierarchy:
-
-| Command family | Permitted operations |
+| Command family | Allowed subcommands |
 | --- | --- |
 | `db exadata-infrastructure` | `list`, `get` |
 | `db vm-cluster-network` | `list`, `get` |
-| `db vm-cluster` | `list`, `get`, `list-updates`, `list-update-histories`, `get-update`, `get-update-history` |
+| `db vm-cluster` | `list`, `get`, `list-updates`, `get-update`, `list-update-histories`, `get-update-history` |
 | `db db-server` | `list`, `get` |
 | `db exadata-infrastructure-un-allocated-resources` | `get` |
 | `db infrastructure-target-version` | `get` |
 | `db gi-version` | `list` |
 
-Do not use ExaDB-XS (`db exadb-vm-cluster`), ExaCS public-cloud (`db cloud-vm-cluster`, `db cloud-exa-infra`), or non-ExaCC command families.
+## Command Help and Scope
 
-## Required Read Workflow
+- Call `get_oci_command_help` with the exact command name and no flags, for example `db vm-cluster-network get`. Use the returned help for required flags, filters, and pagination, then pass the full command to `run_oci_command`. Both tools take a `command` string without the leading `oci`.
+- Use the connected server's authentication and connection settings. Omit overrides such as `--auth`, `--profile`, `--config-file`, `--endpoint`, and `--proxy`. Keep credentials out of commands and summaries.
+- Use the compartment, region, and parent scope provided or established by permitted reads. Ask for missing scope. For a network or DB server get, supply both the child OCID and the Exadata infrastructure OCID. For a compartment-wide VM cluster list, the infrastructure filter is optional. Add it for inventory under a particular infrastructure.
+- To inspect a resource by display name, list within the known scope. Use a display name filter when supported and check all result pages before deciding whether the name uniquely matches. If multiple resources match, show their OCIDs and ask the user to choose. If none match, report the scope searched.
+- For infrastructure target versions, set `--target-resource-type EXACC_INFRASTRUCTURE` and supply the ExaCC infrastructure OCID. For Grid Infrastructure versions specific to ExaCC, use a documented resource or shape filter for the user's target. Ask for the target if the scope is missing.
 
-1. Identify the request as `list`, `get`, `show`, `inspect`, or inventory. Treat `show` and `inspect` as `get` when an OCID is supplied; otherwise resolve with a permitted `list` command.
-2. If the request is a mutation, denylisted operation, or another non-read operation, provide the read-only server message and stop.
-3. Call `get_oci_command_help` for the exact permitted command unless the user only requests a conceptual explanation.
-4. Collect the scope required by current help. Do not guess OCIDs, display names, regions, or parent resources.
-5. Execute only the permitted command through `run_oci_command`.
-6. Present returned data without claiming it authorizes or validates a future mutation.
+## Example MCP Command Strings
 
-## Resource Hierarchy and Read Resolution
-
-```text
-Exadata Infrastructure
-  -> VM Cluster Network
-    -> VM Cluster
-      -> DB Servers
-```
-
-For a supplied OCID, use its exact matching `get` command. For an inventory, resolve parent resources from the top of the hierarchy before listing a child resource. This proves the returned resources are ExaCC scoped.
-
-## Command Patterns
-
-Always confirm arguments with current command help before execution. These patterns are not a substitute for help.
+Use actual scoped values in place of the placeholders. Confirm the flags with live command help before executing.
 
 ```text
 db exadata-infrastructure list --compartment-id <compartment-ocid>
 db exadata-infrastructure get --exadata-infrastructure-id <infrastructure-ocid>
 db vm-cluster-network list --compartment-id <compartment-ocid> --exadata-infrastructure-id <infrastructure-ocid>
 db vm-cluster-network get --exadata-infrastructure-id <infrastructure-ocid> --vm-cluster-network-id <network-ocid>
-db vm-cluster list --compartment-id <compartment-ocid> --exadata-infrastructure-id <infrastructure-ocid>
+db vm-cluster list --compartment-id <compartment-ocid>
 db vm-cluster get --vm-cluster-id <vm-cluster-ocid>
+db vm-cluster list-updates --vm-cluster-id <vm-cluster-ocid>
+db vm-cluster get-update --vm-cluster-id <vm-cluster-ocid> --update-id <update-ocid>
+db vm-cluster list-update-histories --vm-cluster-id <vm-cluster-ocid>
+db vm-cluster get-update-history --vm-cluster-id <vm-cluster-ocid> --update-history-entry-id <history-entry-ocid>
 db db-server list --compartment-id <compartment-ocid> --exadata-infrastructure-id <infrastructure-ocid>
 db db-server get --exadata-infrastructure-id <infrastructure-ocid> --db-server-id <db-server-ocid>
+db exadata-infrastructure-un-allocated-resources get --exadata-infrastructure-id <infrastructure-ocid>
+db infrastructure-target-version get --compartment-id <compartment-ocid> --target-resource-id <infrastructure-ocid> --target-resource-type EXACC_INFRASTRUCTURE
 ```
 
-When complete inventory is requested, use `--all` only when current help supports it. Otherwise, follow the returned next-page token using the page argument shown by current help until there are no further pages.
+## Pagination
+
+For a complete list, use `--all` when supported. Otherwise, pass the returned `opc-next-page` token as `--page` when supported and continue until the server returns no next-page token. Report partial results if a page fails.
 
 ## Error Handling
 
-- **Denied command:** State that the operation is denied by the MCP server denylist and stop. Do not retry with a non-read command or direct shell command.
-- **Unexpected argument or missing parameter:** Read help for the exact permitted command, rebuild it, and retry once.
-- **Unauthorized or expired credentials:** Tell the user that the selected profile credentials are not valid. Do not add `--auth` as a workaround.
-- **Resource not found:** Ask for a corrected OCID or a permitted list scope; do not infer parent resources.
-- **Region or service unavailable:** Report the failing scope and continue only with other explicitly requested scopes.
+- **Denied command.** Report the server denial and stop that operation.
+- **Unexpected argument or missing parameter.** Check the exact command's help. Retry once if the correct arguments and scope are known.
+- **Authentication or authorization error.** Report the returned error and ask the user to check the server's authentication or IAM access as appropriate. For a combined not-authorized-or-not-found error, also ask the user to verify the resource and region.
+- **Resource not found or service unavailable.** Report the failing scope. Ask for corrected scope when needed and continue only with other scopes requested by the user.
+
+## Sources
+
+- [Oracle OCI API MCP server](https://github.com/oracle/mcp/tree/main/src/oci-api-mcp-server) and [upstream denylist](https://github.com/oracle/mcp/blob/main/src/oci-api-mcp-server/oracle/oci_api_mcp_server/denylist)
+- [OCI CLI Database command reference](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/db.html)
+- [Infrastructure target version command](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/db/infrastructure-target-version/get.html) and [Grid Infrastructure version command](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/db/gi-version/list.html)
