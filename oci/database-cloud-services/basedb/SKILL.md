@@ -1,6 +1,6 @@
 ---
 name: basedb
-description: Inspect Oracle Base Database Service virtual machine DB systems through oracle/mcp oci-api-mcp-server. Use for BaseDB, Base Database Service, VM DB systems, dbsystems, ocid1.dbsystem OCIDs, DB homes, databases/CDBs, PDBs, backups, and Data Guard inventory. Also use for generic OCI database or DB-system inspection requests unless the user explicitly names another database service.
+description: Inspect Oracle Base Database Service virtual machine DB systems through oracle/mcp oci-api-mcp-server. Use for explicitly named or user-selected BaseDB requests, and for resources whose BaseDB ancestry has been verified. For a generic OCI database or DB-system request without a selected service, use the OCI Database Cloud Services parent router and ask the user to choose a service.
 ---
 
 # BaseDB
@@ -16,7 +16,7 @@ Before any MCP call, identify whether the request is read-only. Deny create, lau
 
 ## Service Defaults
 
-When active, treat generic OCI database, database, DB-system, dbsystem, DB home, CDB, PDB, backup, and Data Guard requests as BaseDB unless the user explicitly names another database service.
+Use this skill only when the user explicitly names BaseDB, selects BaseDB through the parent router, or verified resource ancestry establishes BaseDB. For a generic OCI database, DB-system, DB home, CDB, PDB, backup, or Data Guard request without a selected service, return to the parent router and ask the user to choose; do not assume BaseDB.
 
 Scope this skill to virtual machine DB systems. Do not use it for bare metal DB systems, another OCI database service, or host-local DBCLI administration.
 

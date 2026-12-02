@@ -27,7 +27,7 @@ Read this file for direct read-only BaseDB virtual machine DB-system list/get, D
 
 Every OCI call must use this MCP server. Never run `oci ...` in a shell on this path.
 
-Treat generic OCI database, databases, DB-system, dbsystem, DB home, CDB, PDB, backup, and Data Guard requests as BaseDB unless the user explicitly names another database service.
+Use this reference only for explicitly named or user-selected BaseDB requests or when verified resource ancestry establishes BaseDB. For a generic OCI database request without a selected service, return to the parent router and ask the user to choose; do not assume BaseDB.
 
 ## Temporary Mutation Denial
 
@@ -46,7 +46,7 @@ Assume the active MCP server session already uses the intended OCI authenticatio
 
 ## Workflow Highlights
 
-- Default generic OCI database and DB-system requests to BaseDB unless another database service is named.
+- Use BaseDB only after the user names or selects that service, or verified resource ancestry establishes it.
 - Scope this reference to BaseDB virtual machine DB systems; reject bare metal and other service-specific command families.
 - Deny mutations before any MCP call.
 - For list/read, resolve a direct OCID or compartment and region first.
@@ -129,9 +129,9 @@ Resolution rules:
 
 ## Service Defaulting Rules
 
-Default generic OCI database, databases, DB-system, dbsystem, DB home, CDB, PDB, backup, and Data Guard requests to BaseDB.
+Use this skill only for explicitly named or user-selected BaseDB requests or when verified resource ancestry establishes BaseDB. Route an unqualified generic OCI database or DB-system request to the parent router and ask the user to select its service.
 
-Do not claim the request if it explicitly names another database service.
+If the user explicitly names another database service, return to the parent router and read only that selected service's skill.
 
 If a DB-system OCID starts with `ocid1.dbsystem`, treat it as a BaseDB candidate and confirm its resource details with `db system get`.
 
@@ -348,7 +348,7 @@ Resolve the parent database, then use the `db backup list` or `db data-guard-ass
 ## Common Pitfalls
 
 - Confusing BaseDB `db system` with another service's command groups.
-- Routing a generic DB-system request to another service when none is named.
+- Defaulting an unqualified generic DB-system request to BaseDB instead of asking the parent router to select a service.
 - Using bare metal or another service's CLI recipes for a VM DB system.
 - Listing DB homes without a DB-system parent.
 - Listing databases without a DB-home parent.
