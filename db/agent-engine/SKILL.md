@@ -53,9 +53,22 @@ Match the requested scope. For a review, design discussion, or checklist-only re
 
 Keep the main response usable for someone new to Agent Engine. Explain when `CREATE_AGENT` only stores a specification and execution is a separate call. Do not imply that producing a spec configures credentials, grants privileges, creates database procedures, or runs the agent.
 
+## Oracle Version Notes (19c vs 26ai)
+
+- **Oracle AI Database 26ai.** Oracle documents the in-database Agent Engine and its public PL/SQL package, `DBMS_AI_AGENT`, for 26ai. Agent Spec `26.1.0` is the specification format version. The engine supports the subset documented in the [26ai Agent Engine guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/odbae/oracle-ai-database-agent-engine/overview.html).
+- **Oracle Database 19c.** The Agent Engine runtime and `DBMS_AI_AGENT` are unavailable on 19c.
+
+For another release or release update, identify the exact database version and deployment. Check that release's Agent Engine guide and release notes for availability and prerequisites. In the guide, check the supported Agent Spec version, node and tool types, fields, and model providers under Agent Building Blocks and the Flow and Agent chapters. Use Create and Manage Agents in the same guide to confirm the exact `DBMS_AI_AGENT` subprograms, overloads, and parameter types. Use only capabilities confirmed for the target.
+
 ## References
 
 - [Agent Spec patterns](references/agent-spec-patterns.md)
 - [Database setup and execution](references/database-execution.md)
 - [Component construction checks](references/component-construction.md)
 - [Conversations and recovery](references/conversations-and-recovery.md)
+
+## Sources
+
+- [Get Started with Oracle AI Database Agent Engine](https://docs.oracle.com/en/database/oracle/oracle-database/26/odbae/get-started.html)
+- [Agent Building Blocks](https://docs.oracle.com/en/database/oracle/oracle-database/26/odbae/agent-building-blocks.html)
+- [Create an Agent](https://docs.oracle.com/en/database/oracle/oracle-database/26/odbae/create-and-manage-agents/create-an-agent.html)
