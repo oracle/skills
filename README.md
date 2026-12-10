@@ -70,6 +70,7 @@ Browse and toggle installed plugins anytime with `/plugin`. Enabled plugins are 
 │   ├── SKILL.md
 │   ├── admin/
 │   ├── agent/
+│   ├── agent-engine/
 │   ├── appdev/
 │   ├── architecture/
 │   ├── containers/
