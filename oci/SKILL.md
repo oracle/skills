@@ -1,11 +1,11 @@
 ---
 name: oci
-description: Oracle Cloud Infrastructure guidance for designing, operating, and troubleshooting OCI services, including OCI Kubernetes Engine (OKE), OCI Database Cloud Services such as ExaDB-XS, BaseDB, and ExaDB-D/ExaCS, OCI Internet of Things Platform, OCI Functions deployment and troubleshooting, OCI Exadata Database Service Terraform configuration, OCI IAM Terraform configuration, OCI networking Terraform configuration, OCI Security Zones Terraform configuration, and Enterprise AI workflows for OCI Generative AI models, Responses API agents, RAG, cost estimation, governance, private endpoints, hosted agentic applications, and Oracle platform integrations. Use when the user asks about OKE cluster design, Terraform or Resource Manager planning, OCI Security Zone recipes or Security Zones, OCI compartment hierarchy, classic IAM groups or group membership assignment, dynamic groups, IAM policies, OCI Identity Domains resources, Cloud Exadata Infrastructure, Cloud VM Clusters, DB Homes, Container Databases, Pluggable Databases, OCI Database Cloud Services such as ExaDB-D/ExaCS, OCI VCNs, subnets, routes, gateways, security lists, NSGs, ZPR security-attribute assignments, OKE incident troubleshooting, Generic VNIC Attachment, Multus, pod networking, node pools, add-ons, ingress, load balancers, OCIR image pulls, Workload Identity, Kubernetes workloads on OCI, OCI IoT domains or digital twins, device publish flows, OCI Functions setup, deployment, invocation, or troubleshooting, OCI Generative AI, Enterprise AI Models, Enterprise AI Agents, governed GenAI applications, agentic workflows, RAG on Oracle Cloud, or OCI Generative AI pricing.
+description: Oracle Cloud Infrastructure guidance for designing, operating, and troubleshooting OCI services, including OCI Kubernetes Engine (OKE), OCI Database Cloud Services such as ExaDB-XS, BaseDB, ExaDB-D/ExaCS, and Exadata Cloud@Customer (ExaCC), OCI Internet of Things Platform, OCI Functions deployment and troubleshooting, OCI Exadata Database Service Terraform configuration, OCI IAM Terraform configuration, OCI networking Terraform configuration, OCI Security Zones Terraform configuration, and Enterprise AI workflows for OCI Generative AI models, Responses API agents, RAG, cost estimation, governance, private endpoints, hosted agentic applications, and Oracle platform integrations. Use when the user asks about OKE cluster design, Terraform or Resource Manager planning, OCI Security Zone recipes or Security Zones, OCI compartment hierarchy, classic IAM groups or group membership assignment, dynamic groups, IAM policies, OCI Identity Domains resources, Exadata Cloud@Customer (ExaCC) inspection or inventory, ExaCC infrastructure, VM cluster networks, VM clusters, maintenance histories, DB servers, unallocated capacity, infrastructure target versions or Grid Infrastructure versions, Cloud Exadata Infrastructure, Cloud VM Clusters, DB Homes, Container Databases, Pluggable Databases, OCI Database Cloud Services such as ExaDB-D/ExaCS, OCI VCNs, subnets, routes, gateways, security lists, NSGs, ZPR security-attribute assignments, OKE incident troubleshooting, Generic VNIC Attachment, Multus, pod networking, node pools, add-ons, ingress, load balancers, OCIR image pulls, Workload Identity, Kubernetes workloads on OCI, OCI IoT domains or digital twins, device publish flows, OCI Functions setup, deployment, invocation, or troubleshooting, OCI Generative AI, Enterprise AI Models, Enterprise AI Agents, governed GenAI applications, agentic workflows, RAG on Oracle Cloud, or OCI Generative AI pricing.
 ---
 
 # Oracle Cloud Infrastructure Skills
 
-Use this domain for practical Oracle Cloud Infrastructure guidance. Current content covers OCI Kubernetes Engine (OKE): cluster design, operational troubleshooting, Generic VNIC Attachment (GVA), and Multus multi-interface pod validation. It covers OCI Database Cloud Services through service-specific nested skills, including ExaDB-XS, BaseDB, and ExaDB-D/ExaCS. It covers OCI Internet of Things Platform resource discovery, digital twin lifecycle workflows, device publish flows, and optional MCP-assisted operation. It covers OCI Functions local deployment and diagnosis-first troubleshooting. It includes a constrained Terraform Configuration generator for OCI Security Zone recipes and Security Zones. It also includes a constrained Terraform Configuration generator for OCI Exadata Database Service on Dedicated Infrastructure. It also includes a constrained Terraform Configuration generator for OCI IAM compartments, groups, dynamic groups, policies, and Identity Domains resources. It also includes a constrained Terraform configuration generator for OCI networking resources. It also covers Enterprise AI because that work is built around OCI Generative AI, OCI networking, IAM, cost estimation, hosted applications, and OCI platform integrations.
+Use this domain for practical Oracle Cloud Infrastructure guidance. Current content covers OCI Kubernetes Engine (OKE): cluster design, operational troubleshooting, Generic VNIC Attachment (GVA), and Multus multi-interface pod validation. It covers OCI Database Cloud Services through service-specific nested skills, including ExaDB-XS, BaseDB, ExaDB-D/ExaCS, and ExaCC. The ExaCC skill provides read-only inventory through the OCI API MCP server for Exadata Cloud@Customer infrastructure, VM cluster networks and VM clusters, maintenance history, DB servers, unallocated capacity, and infrastructure and Grid Infrastructure versions. It covers OCI Internet of Things Platform resource discovery, digital twin lifecycle workflows, device publish flows, and optional MCP-assisted operation. It covers OCI Functions local deployment and diagnosis-first troubleshooting. It includes a constrained Terraform Configuration generator for OCI Security Zone recipes and Security Zones. It also includes a constrained Terraform Configuration generator for OCI Exadata Database Service on Dedicated Infrastructure. It also includes a constrained Terraform Configuration generator for OCI IAM compartments, groups, dynamic groups, policies, and Identity Domains resources. It also includes a constrained Terraform configuration generator for OCI networking resources. It also covers Enterprise AI because that work is built around OCI Generative AI, OCI networking, IAM, cost estimation, hosted applications, and OCI platform integrations.
 
 ## How to Use This Domain
 
@@ -47,7 +47,11 @@ oci/
 │   │   ├── SKILL.md
 │   │   ├── agents/
 │   │   └── references/
-│   └── exadb-d/
+│   ├── exadb-d/
+│   │   ├── SKILL.md
+│   │   ├── agents/
+│   │   └── references/
+│   └── exacc/
 │       ├── SKILL.md
 │       ├── agents/
 │       └── references/
@@ -115,6 +119,7 @@ oci/
 | Generate or update Terraform configuration for OCI VCNs, subnets, routes, gateways, security lists, NSGs, or ZPR security-attribute assignments | `oci/oci-landing-zone-terraform-module/terraform-oci-modules-networking-skill/SKILL.md` |
 | OCI IoT domains, domain groups, digital twin models, adapters, instances, relationships, raw commands, Data API access, or HTTPS publish flows | `oci/iot-platform/SKILL.md` |
 | OCI Database Cloud Services request | Identify the service under `oci/database-cloud-services/`; if it is not explicit, ask the user to choose. Then read only that service directory's `SKILL.md`. |
+| Exadata Cloud@Customer (ExaCC) inspection or inventory, including infrastructure, VM clusters, DB servers, maintenance history, capacity, or versions after ExaCC is selected | `oci/database-cloud-services/exacc/SKILL.md` |
 | ExaDB-D / ExaCS after it has been selected as the database service | `oci/database-cloud-services/exadb-d/SKILL.md` |
 | OCI Generative AI models, custom/imported models, endpoints, or private endpoints                                                              | `oci/enterprise-ai/SKILL.md` |
 | OCI Responses API agents, tools, memory, File Search, Code Interpreter, MCP, or SQL Search                                                     | `oci/enterprise-ai/SKILL.md` |
@@ -128,6 +133,8 @@ oci/
 | OCI Database Cloud Services request | Identify the service under `oci/database-cloud-services/`; if it is not explicit, ask the user to choose. Then read only that service directory's `SKILL.md`. |
 | ExaDB-XS after it has been selected as the database service | `oci/database-cloud-services/exadb-xs/SKILL.md` |
 | BaseDB after it has been selected as the database service | `oci/database-cloud-services/basedb/SKILL.md` |
+| ExaDB-D / ExaCS after it has been selected as the database service | `oci/database-cloud-services/exadb-d/SKILL.md` |
+| ExaCC / Exadata Cloud@Customer after it has been selected as the database service | `oci/database-cloud-services/exacc/SKILL.md` |
 
 ## Key Starting Points
 
@@ -141,6 +148,8 @@ oci/
 - `oci/functions/oci-functions-troubleshoot/references/error-patterns.md`
 - `oci/database-cloud-services/exadb-xs/SKILL.md`
 - `oci/database-cloud-services/basedb/SKILL.md`
+- `oci/database-cloud-services/exacc/SKILL.md`
+- `oci/database-cloud-services/exacc/references/oci-api-mcp-server.md`
 - `oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/SKILL.md`
 - `oci/oci-landing-zone-terraform-module/terraform-oci-modules-exadata-database-skill/SKILL.md`
 - `oci/oci-landing-zone-terraform-module/terraform-oci-modules-iam-skill/SKILL.md`
@@ -184,6 +193,7 @@ The OKE operational skills include deterministic helper tools under `oci/oke/scr
 | Explore or update OCI IoT digital twin resources                 | `iot-platform/SKILL.md` -> `iot-platform/references/cli-workflows.md` -> `iot-platform/references/resilience-guidance.md` |
 | Publish test telemetry to an OCI IoT twin                        | `iot-platform/SKILL.md` -> `iot-platform/references/cli-workflows.md` -> `iot-platform/templates/publish-curl.template.sh` |
 | Create, list, or manage an OCI database service resource          | Identify the database service -> read only `database-cloud-services/<selected-service>/SKILL.md` -> follow that service's workflow |
+| Inspect or inventory ExaCC resources                               | Select ExaCC -> `database-cloud-services/exacc/SKILL.md` -> `references/oci-api-mcp-server.md` -> run exact scoped allowlisted reads through the OCI API MCP server |
 | Build a governed enterprise assistant                            | `enterprise-ai/SKILL.md` -> `enterprise-ai/agent-workflows/agent-tools.md` -> `enterprise-ai/data/rag-and-search.md` -> `enterprise-ai/governance/private-endpoints-and-governance.md` |
 
 ## Scope Boundaries
@@ -195,6 +205,7 @@ The OKE operational skills include deterministic helper tools under `oci/oke/scr
 - Route OCI networking Terraform configuration to `oci/oci-landing-zone-terraform-module/terraform-oci-modules-networking-skill/`; it supports only `oci-landing-zones/terraform-oci-modules-networking` and does not manage ZPR policies.
 - Route OCI IoT domain, digital twin, adapter, device publish, raw command, and Data API workflows to `oci/iot-platform/`.
 - Route OCI Database Cloud Services workflows through `oci/database-cloud-services/`; select a service before reading any service-specific files, then keep reads scoped to that service directory.
+- Route ExaCC inspection and inventory to `oci/database-cloud-services/exacc/`; it is read-only and scoped to Exadata Cloud@Customer command families through the OCI API MCP server. Keep ExaDB-D/ExaCS Dedicated Infrastructure and ExaDB-XS requests in their own service skills.
 - Route Oracle Database-owned implementation details to `db/features/`.
 - Route APEX artifact generation to `apex/apexlang-router/`.
 - Prefer official Oracle documentation for OCI service limits, IAM verbs, endpoint formats, regions, and pricing inputs because these change frequently.
