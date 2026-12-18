@@ -2,6 +2,7 @@
 
 - componentType: `theme`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `shared-components/themes/<name>/theme.apx`
 
 ## Properties
@@ -11,7 +12,7 @@
 - `name` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
 - `themeNumber` — `<INTEGER>`; —; No; —; —; —; —;
 - `baseTheme` — `<STRING>`; —; No; —; `<enum:[ut-24.2:"Universal Theme 24.2", ut-26.1:"Universal Theme 26.1"]>`; —; —;
-- `version` — `<STRING>`; —; No; —; —; maxLength=30; `theme[subscription.master] = sample`;
+- `version` — `<STRING>`; —; No; —; —; maxLength=30; `theme[identification.baseTheme] is absent` or `theme[subscription.master] is present`;
 
 ### style
 
@@ -19,24 +20,22 @@
 
 ### javaScript
 
-- `fileUrls` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `fileUrls` — `<STRING>`; —; No; —; —; acceptsArray, maxLength=4000; —;
 
-### advanced
+### css
 
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `identifier` — `<STRING>`; —; Yes; —; —; maxLength=255, textCase=UPPER; —;
-- `filePrefix` — `<STRING>`; —; No; —; —; maxLength=255; —;
+- `fileUrls` — `<STRING>`; —; No; —; —; acceptsArray, maxLength=4000; —;
 
 ### navigation
 
-- `type` — `<STRING>`; —; Yes; `L`; `<enum:[tabs:"Tabs", list:"List"]>`; —; —;
-- `navigationBarType` — `<STRING>`; —; Yes; `LIST`; `<enum:[classic:"Classic", list:"List"]>`; —; —;
+- `type` — `<STRING>`; —; Yes; `list`; `<enum:[tabs:"Tabs", list:"List"]>`; —; —;
+- `navigationBarType` — `<STRING>`; —; Yes; `list`; `<enum:[classic:"Classic", list:"List"]>`; —; —;
 
 ### componentDefaults
 
 - `page` — `<@pageTemplate>`; —; No; —; —; lovType=COMPONENT; —;
 - `navigationBarList` — `<@listTemplate>`; —; No; —; —; lovType=COMPONENT; —;
-- `navigationMenuListPosition` — `<STRING>`; —; Yes; `TOP`; `<enum:[top:"Top", side:"Side"]>`; —; —;
+- `navigationMenuListPosition` — `<STRING>`; —; Yes; `top`; `<enum:[top:"Top", side:"Side"]>`; —; —;
 - `navigationMenuListTop` — `<@listTemplate>`; —; No; —; —; lovType=COMPONENT; —;
 - `navigationMenuListSide` — `<@listTemplate>`; —; No; —; —; lovType=COMPONENT; —;
 - `loginPage` — `<@pageTemplate>`; —; No; —; —; lovType=COMPONENT; —;
@@ -72,21 +71,22 @@
 ### icons
 
 - `library` — `<STRING>`; —; No; —; `<enum:[fontApex:"Font APEX", fontApexLatest:"Font APEX - Latest"]>`; —; —;
-- `customLibraryFileUrls` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-- `customClasses` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `customLibraryFileUrls` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
+- `customClasses` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
 - `customPrefixClass` — `<STRING>`; —; No; —; —; maxLength=30; —;
 - `datePickerIconName` — `<STRING>`; —; No; —; —; maxLength=255; —;
 - `datePickerIconAttributes` — `<STRING>`; —; No; —; —; maxLength=4000; —;
 
-### css
+### description
 
-- `fileUrls` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `description` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
+
+### advanced
+
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
+- `filePrefix` — `<STRING>`; —; No; —; —; maxLength=255; —;
+- `identifier` — `<STRING>`; —; Yes; —; —; maxLength=255, textCase=UPPER; —;
 
 ### subscription
 
 - `master` — `<@theme>`; —; No; —; `<enum:[@/8842.261/universal-theme]>`; —; —;
-
-### description
-
-- `description` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-

@@ -1,0 +1,18 @@
+- u-appearance-auto||appearance: auto;|Uses the default platform appearance for the element|false|default
+- u-appearance-none||appearance: none;|Removes the default platform appearance styling|false|default
+- u-cursor-default||cursor: default;|Displays the default cursor (usually an arrow)|false|default
+- u-cursor-move||cursor: move;|Displays a cursor indicating the element can be moved|false|default
+- u-cursor-none||cursor: none;|Hides the cursor when hovering over the element|false|default
+- u-cursor-pointer||cursor: pointer;|Displays a pointer cursor indicating a link or clickable element|false|default
+- u-pointer-events-auto||pointer-events: auto;|Allows the element to receive pointer events (default behavior)|false|default
+- u-pointer-events-none||pointer-events: none;|Prevents the element from receiving pointer events|false|default
+- u-resize||resize: both; overflow: auto;|Allows the element to be resized in both directions and scrolls content that overflows the resized box|false|default
+- u-resize-horizontal||resize: horizontal; overflow: auto;|Compatibility utility for horizontal resizing that also enables automatic overflow.|false|compat||Preserves existing Universal Theme axis-resize behavior without changing the canonical resize utilities.
+- u-resize-none||resize: none;|Prevents the element from being resized|false|default
+- u-resize-vertical||resize: vertical; overflow: auto;|Compatibility utility for vertical resizing that also enables automatic overflow.|false|compat||Preserves existing Universal Theme axis-resize behavior without changing the canonical resize utilities.
+- u-resize-x||resize: horizontal;|Allows the element to be resized only horizontally|false|default
+- u-resize-y||resize: vertical;|Allows the element to be resized only vertically|false|default
+- u-touch-action-none||touch-action: none;|Disables all touch behaviors on the element|false|default
+- u-select-all||user-select: all;|Allows the entire content of the element to be selected with a single click|false|default
+- u-select-none||user-select: none;|Prevents the content from being selected|false|default
+- u-select-text||user-select: text;|Allows selecting text within the element|false|default

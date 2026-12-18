@@ -1,0 +1,96 @@
+- u-column-gap-0|u-gap-x-0|column-gap: 0;|Sets column gap to 0|true|default
+- u-column-gap-0_5|u-gap-x-0_5|column-gap: var(--u-space-0_5, .125rem);|Sets column gap to 0.125rem|true|default
+- u-column-gap-1|u-gap-x-1|column-gap: var(--u-space-1, .25rem);|Sets column gap to 0.25rem|true|default
+- u-column-gap-10|u-gap-x-10|column-gap: var(--u-space-10, 2.5rem);|Sets column gap to 2.5rem|true|default
+- u-column-gap-11|u-gap-x-11|column-gap: var(--u-space-11, 2.75rem);|Sets column gap to 2.75rem|true|default
+- u-column-gap-12|u-gap-x-12|column-gap: var(--u-space-12, 3rem);|Sets column gap to 3rem|true|default
+- u-column-gap-14|u-gap-x-14|column-gap: var(--u-space-14, 3.5rem);|Sets column gap to 3.5rem|true|default
+- u-column-gap-16|u-gap-x-16|column-gap: var(--u-space-16, 4rem);|Sets column gap to 4rem|true|default
+- u-column-gap-1_5|u-gap-x-1_5|column-gap: var(--u-space-1_5, .375rem);|Sets column gap to 0.375rem|true|default
+- u-column-gap-2|u-gap-x-2|column-gap: var(--u-space-2, .5rem);|Sets column gap to 0.5rem|true|default
+- u-column-gap-20|u-gap-x-20|column-gap: var(--u-space-20, 5rem);|Sets column gap to 5rem|true|default
+- u-column-gap-24|u-gap-x-24|column-gap: var(--u-space-24, 6rem);|Sets column gap to 6rem|true|default
+- u-column-gap-28|u-gap-x-28|column-gap: var(--u-space-28, 7rem);|Sets column gap to 7rem|true|default
+- u-column-gap-2_5|u-gap-x-2_5|column-gap: var(--u-space-2_5, .625rem);|Sets column gap to 0.625rem|true|default
+- u-column-gap-3|u-gap-x-3|column-gap: var(--u-space-3, .75rem);|Sets column gap to 0.75rem|true|default
+- u-column-gap-32|u-gap-x-32|column-gap: var(--u-space-32, 8rem);|Sets column gap to 8rem|true|default
+- u-column-gap-36|u-gap-x-36|column-gap: var(--u-space-36, 9rem);|Sets column gap to 9rem|true|default
+- u-column-gap-3_5|u-gap-x-3_5|column-gap: var(--u-space-3_5, .875rem);|Sets column gap to 0.875rem|true|default
+- u-column-gap-4|u-gap-x-4|column-gap: var(--u-space-4, 1rem);|Sets column gap to 1rem|true|default
+- u-column-gap-40|u-gap-x-40|column-gap: var(--u-space-40, 10rem);|Sets column gap to 10rem|true|default
+- u-column-gap-48|u-gap-x-48|column-gap: var(--u-space-48, 12rem);|Sets column gap to 12rem|true|default
+- u-column-gap-5|u-gap-x-5|column-gap: var(--u-space-5, 1.25rem);|Sets column gap to 1.25rem|true|default
+- u-column-gap-56|u-gap-x-56|column-gap: var(--u-space-56, 14rem);|Sets column gap to 14rem|true|default
+- u-column-gap-6|u-gap-x-6|column-gap: var(--u-space-6, 1.5rem);|Sets column gap to 1.5rem|true|default
+- u-column-gap-64|u-gap-x-64|column-gap: var(--u-space-64, 16rem);|Sets column gap to 16rem|true|default
+- u-column-gap-7|u-gap-x-7|column-gap: var(--u-space-7, 1.75rem);|Sets column gap to 1.75rem|true|default
+- u-column-gap-72|u-gap-x-72|column-gap: var(--u-space-72, 18rem);|Sets column gap to 18rem|true|default
+- u-column-gap-8|u-gap-x-8|column-gap: var(--u-space-8, 2rem);|Sets column gap to 2rem|true|default
+- u-column-gap-80|u-gap-x-80|column-gap: var(--u-space-80, 20rem);|Sets column gap to 20rem|true|default
+- u-column-gap-9|u-gap-x-9|column-gap: var(--u-space-9, 2.25rem);|Sets column gap to 2.25rem|true|default
+- u-column-gap-96|u-gap-x-96|column-gap: var(--u-space-96, 24rem);|Sets column gap to 24rem|true|default
+- u-column-gap-px|u-gap-x-px|column-gap: var(--u-space-px, 1px);|Sets column gap to 1px|true|default
+- u-gap-0||gap: 0;|Sets gap to 0|true|default
+- u-gap-0_5||gap: var(--u-space-0_5, .125rem);|Sets gap to 0.125rem|true|default
+- u-gap-1||gap: var(--u-space-1, .25rem);|Sets gap to 0.25rem|true|default
+- u-gap-10||gap: var(--u-space-10, 2.5rem);|Sets gap to 2.5rem|true|default
+- u-gap-11||gap: var(--u-space-11, 2.75rem);|Sets gap to 2.75rem|true|default
+- u-gap-12||gap: var(--u-space-12, 3rem);|Sets gap to 3rem|true|default
+- u-gap-14||gap: var(--u-space-14, 3.5rem);|Sets gap to 3.5rem|true|default
+- u-gap-16||gap: var(--u-space-16, 4rem);|Sets gap to 4rem|true|default
+- u-gap-1_5||gap: var(--u-space-1_5, .375rem);|Sets gap to 0.375rem|true|default
+- u-gap-2||gap: var(--u-space-2, .5rem);|Sets gap to 0.5rem|true|default
+- u-gap-20||gap: var(--u-space-20, 5rem);|Sets gap to 5rem|true|default
+- u-gap-24||gap: var(--u-space-24, 6rem);|Sets gap to 6rem|true|default
+- u-gap-28||gap: var(--u-space-28, 7rem);|Sets gap to 7rem|true|default
+- u-gap-2_5||gap: var(--u-space-2_5, .625rem);|Sets gap to 0.625rem|true|default
+- u-gap-3||gap: var(--u-space-3, .75rem);|Sets gap to 0.75rem|true|default
+- u-gap-32||gap: var(--u-space-32, 8rem);|Sets gap to 8rem|true|default
+- u-gap-36||gap: var(--u-space-36, 9rem);|Sets gap to 9rem|true|default
+- u-gap-3_5||gap: var(--u-space-3_5, .875rem);|Sets gap to 0.875rem|true|default
+- u-gap-4||gap: var(--u-space-4, 1rem);|Sets gap to 1rem|true|default
+- u-gap-40||gap: var(--u-space-40, 10rem);|Sets gap to 10rem|true|default
+- u-gap-48||gap: var(--u-space-48, 12rem);|Sets gap to 12rem|true|default
+- u-gap-5||gap: var(--u-space-5, 1.25rem);|Sets gap to 1.25rem|true|default
+- u-gap-56||gap: var(--u-space-56, 14rem);|Sets gap to 14rem|true|default
+- u-gap-6||gap: var(--u-space-6, 1.5rem);|Sets gap to 1.5rem|true|default
+- u-gap-64||gap: var(--u-space-64, 16rem);|Sets gap to 16rem|true|default
+- u-gap-7||gap: var(--u-space-7, 1.75rem);|Sets gap to 1.75rem|true|default
+- u-gap-72||gap: var(--u-space-72, 18rem);|Sets gap to 18rem|true|default
+- u-gap-8||gap: var(--u-space-8, 2rem);|Sets gap to 2rem|true|default
+- u-gap-80||gap: var(--u-space-80, 20rem);|Sets gap to 20rem|true|default
+- u-gap-9||gap: var(--u-space-9, 2.25rem);|Sets gap to 2.25rem|true|default
+- u-gap-96||gap: var(--u-space-96, 24rem);|Sets gap to 24rem|true|default
+- u-gap-px||gap: var(--u-space-px, 1px);|Sets gap to 1px|true|default
+- u-row-gap-0|u-gap-y-0|row-gap: 0;|Sets row gap to 0|true|default
+- u-row-gap-0_5|u-gap-y-0_5|row-gap: var(--u-space-0_5, .125rem);|Sets row gap to 0.125rem|true|default
+- u-row-gap-1|u-gap-y-1|row-gap: var(--u-space-1, .25rem);|Sets row gap to 0.25rem|true|default
+- u-row-gap-10|u-gap-y-10|row-gap: var(--u-space-10, 2.5rem);|Sets row gap to 2.5rem|true|default
+- u-row-gap-11|u-gap-y-11|row-gap: var(--u-space-11, 2.75rem);|Sets row gap to 2.75rem|true|default
+- u-row-gap-12|u-gap-y-12|row-gap: var(--u-space-12, 3rem);|Sets row gap to 3rem|true|default
+- u-row-gap-14|u-gap-y-14|row-gap: var(--u-space-14, 3.5rem);|Sets row gap to 3.5rem|true|default
+- u-row-gap-16|u-gap-y-16|row-gap: var(--u-space-16, 4rem);|Sets row gap to 4rem|true|default
+- u-row-gap-1_5|u-gap-y-1_5|row-gap: var(--u-space-1_5, .375rem);|Sets row gap to 0.375rem|true|default
+- u-row-gap-2|u-gap-y-2|row-gap: var(--u-space-2, .5rem);|Sets row gap to 0.5rem|true|default
+- u-row-gap-20|u-gap-y-20|row-gap: var(--u-space-20, 5rem);|Sets row gap to 5rem|true|default
+- u-row-gap-24|u-gap-y-24|row-gap: var(--u-space-24, 6rem);|Sets row gap to 6rem|true|default
+- u-row-gap-28|u-gap-y-28|row-gap: var(--u-space-28, 7rem);|Sets row gap to 7rem|true|default
+- u-row-gap-2_5|u-gap-y-2_5|row-gap: var(--u-space-2_5, .625rem);|Sets row gap to 0.625rem|true|default
+- u-row-gap-3|u-gap-y-3|row-gap: var(--u-space-3, .75rem);|Sets row gap to 0.75rem|true|default
+- u-row-gap-32|u-gap-y-32|row-gap: var(--u-space-32, 8rem);|Sets row gap to 8rem|true|default
+- u-row-gap-36|u-gap-y-36|row-gap: var(--u-space-36, 9rem);|Sets row gap to 9rem|true|default
+- u-row-gap-3_5|u-gap-y-3_5|row-gap: var(--u-space-3_5, .875rem);|Sets row gap to 0.875rem|true|default
+- u-row-gap-4|u-gap-y-4|row-gap: var(--u-space-4, 1rem);|Sets row gap to 1rem|true|default
+- u-row-gap-40|u-gap-y-40|row-gap: var(--u-space-40, 10rem);|Sets row gap to 10rem|true|default
+- u-row-gap-48|u-gap-y-48|row-gap: var(--u-space-48, 12rem);|Sets row gap to 12rem|true|default
+- u-row-gap-5|u-gap-y-5|row-gap: var(--u-space-5, 1.25rem);|Sets row gap to 1.25rem|true|default
+- u-row-gap-56|u-gap-y-56|row-gap: var(--u-space-56, 14rem);|Sets row gap to 14rem|true|default
+- u-row-gap-6|u-gap-y-6|row-gap: var(--u-space-6, 1.5rem);|Sets row gap to 1.5rem|true|default
+- u-row-gap-64|u-gap-y-64|row-gap: var(--u-space-64, 16rem);|Sets row gap to 16rem|true|default
+- u-row-gap-7|u-gap-y-7|row-gap: var(--u-space-7, 1.75rem);|Sets row gap to 1.75rem|true|default
+- u-row-gap-72|u-gap-y-72|row-gap: var(--u-space-72, 18rem);|Sets row gap to 18rem|true|default
+- u-row-gap-8|u-gap-y-8|row-gap: var(--u-space-8, 2rem);|Sets row gap to 2rem|true|default
+- u-row-gap-80|u-gap-y-80|row-gap: var(--u-space-80, 20rem);|Sets row gap to 20rem|true|default
+- u-row-gap-9|u-gap-y-9|row-gap: var(--u-space-9, 2.25rem);|Sets row gap to 2.25rem|true|default
+- u-row-gap-96|u-gap-y-96|row-gap: var(--u-space-96, 24rem);|Sets row gap to 24rem|true|default
+- u-row-gap-px|u-gap-y-px|row-gap: var(--u-space-px, 1px);|Sets row gap to 1px|true|default

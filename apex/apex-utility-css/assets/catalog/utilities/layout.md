@@ -1,0 +1,5 @@
+- u-container-inline-size||container-type: inline-size;|Sets container-type to inline-size|false|default||Set inline-size containment on an APEX region or component.
+- u-vertical-align-bottom||vertical-align: bottom;|Vertical positioning of the inline elements set to the bottom.|true|default
+- u-vertical-align-middle||vertical-align: middle;|Vertical positioning of the inline elements set to the middle.|true|default
+- u-vertical-align-top||vertical-align: top;|Vertical positioning of the inline elements set to the top.|true|default
+- u-visibility-collapse||visibility: collapse;|Collapses table rows/columns; removes them from layout in table context|true|default

@@ -1,0 +1,13 @@
+- u-overflow-auto||overflow: auto;|Adds scrollbars only when content overflows|false|default
+- u-overflow-clip||overflow: clip;|Clips overflowing content without creating a scroll container; programmatic scrolling is unavailable.|false|default
+- u-overflow-hidden||overflow: hidden;|Clips overflowing content; no scrollbars (content not scrollable)|false|default
+- u-overflow-scroll||overflow: scroll;|Always shows scrollbars regardless of overflow|false|default
+- u-overflow-visible||overflow: visible;|Allows content to overflow the element's box; no clipping|false|default
+- u-text-ellipsis||overflow: hidden; text-overflow: ellipsis; white-space: nowrap;|Truncates to a single line with ellipsis; requires no wrapping and hidden overflow|false|default
+- u-overflow-x-auto||overflow-x: auto;|Adds horizontal scrollbar only when content overflows|false|default
+- u-overflow-x-scroll||overflow-x: scroll;|Uses scroll overflow on the physical horizontal axis.|false|default
+- u-overflow-y-auto||overflow-y: auto;|Adds vertical scrollbar only when content overflows|false|default
+- u-overflow-y-scroll||overflow-y: scroll;|Uses scroll overflow on the physical vertical axis.|false|default
+- u-scroll-auto||scroll-behavior: auto;|Uses default instantaneous scroll behavior|false|default
+- u-scroll-smooth||scroll-behavior: smooth;|Enables smooth scrolling for in-page navigation and programmatic scrolls|false|default
+- u-text-clip||text-overflow: clip;|Clips overflowing text without ellipsis; shows cut-off edge|false|default

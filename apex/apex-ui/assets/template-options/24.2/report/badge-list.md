@@ -1,0 +1,21 @@
+## Template options
+
+- `u-colors` — Apply Theme Colors; -;
+- Badge Size
+  - `t-BadgeList--small` — 32px; -;
+  - `t-BadgeList--medium` — 48px; -;
+  - `t-BadgeList--large` — 64px; -;
+  - `t-BadgeList--xlarge` — 96px; -;
+  - `t-BadgeList--xxlarge` — 128px; -;
+- Style — Determines the overall style for the component.
+  - `t-BadgeList--circular` — Circular; -;
+  - `t-BadgeList--dash` — Grid; -;
+- Layout — Determines the layout of Cards in the report.
+  - `t-BadgeList--stacked` — Stacked; -;
+  - `t-BadgeList--cols` — 2 Column Grid; Arrange badges in a two column grid;
+  - `t-BadgeList--cols t-BadgeList--3cols` — 3 Column Grid; Arrange badges in a 3 column grid;
+  - `t-BadgeList--cols t-BadgeList--4cols` — 4 Column Grid; -;
+  - `t-BadgeList--cols t-BadgeList--5cols` — 5 Column Grid; -;
+  - `t-BadgeList--fixed` — Span Horizontally; -;
+  - `t-BadgeList--float` — Float Items; -;
+  - `t-BadgeList--flex` — Flexible Box; -;

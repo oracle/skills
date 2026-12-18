@@ -1,0 +1,13 @@
+- u-min-width-750|u-mnw-750,u-min-inline-size-750|min-inline-size: var(--u-size-750, 46.875rem);|Sets min-inline size via size-750 token (46.875rem / 750px fallback)|true|default
+- u-min-width-760|u-mnw-760,u-min-inline-size-760|min-inline-size: var(--u-size-760, 47.5rem);|Sets min-inline size via size-760 token (47.5rem / 760px fallback)|true|default
+- u-min-width-770|u-mnw-770,u-min-inline-size-770|min-inline-size: var(--u-size-770, 48.125rem);|Sets min-inline size via size-770 token (48.125rem / 770px fallback)|true|default
+- u-min-width-780|u-mnw-780,u-min-inline-size-780|min-inline-size: var(--u-size-780, 48.75rem);|Sets min-inline size via size-780 token (48.75rem / 780px fallback)|true|default
+- u-min-width-790|u-mnw-790,u-min-inline-size-790|min-inline-size: var(--u-size-790, 49.375rem);|Sets min-inline size via size-790 token (49.375rem / 790px fallback)|true|default
+- u-min-width-8|u-mnw-8,u-min-inline-size-8|min-inline-size: var(--u-size-8, .5rem);|Sets min-inline size via size-8 token (.5rem / 8px fallback)|true|default
+- u-min-width-80|u-mnw-80,u-min-inline-size-80|min-inline-size: var(--u-size-80, 5rem);|Sets min-inline size via size-80 token (5rem / 80px fallback)|true|default
+- u-min-width-800|u-mnw-800,u-min-inline-size-800|min-inline-size: var(--u-size-800, 50rem);|Sets min-inline size via size-800 token (50rem / 800px fallback)|true|default
+- u-min-width-90|u-mnw-90,u-min-inline-size-90|min-inline-size: var(--u-size-90, 5.625rem);|Sets min-inline size via size-90 token (5.625rem / 90px fallback)|true|default
+- u-min-width-full|u-min-w-full,u-min-inline-size-full|min-inline-size: 100%;|Sets minimum width to 100%|true|default
+- u-min-width-max|u-min-w-max,u-min-inline-size-max|min-inline-size: max-content;|Sets minimum width to max-content|true|default
+- u-min-width-min|u-min-w-min,u-min-inline-size-min|min-inline-size: min-content;|Sets minimum width to min-content|true|default
+- u-min-width-screen|u-min-w-screen,u-min-inline-size-screen|min-inline-size: 100dvw;|Sets min inline size to 100dvw (dynamic viewport unit)|true|default

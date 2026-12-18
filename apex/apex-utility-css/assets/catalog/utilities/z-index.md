@@ -1,0 +1,29 @@
+- u-z-0||z-index: 0;|Default stacking order|false|default
+- u-z-1||z-index: 1;|Slightly above default|false|default
+- u-z-10||z-index: 10;|Standard overlays (dropdowns, tooltips)|false|default
+- u-z-100||z-index: 100;|Modal backgrounds|false|default
+- u-z-1000||z-index: 1000;|Critical overlays (notifications, popovers)|false|default
+- u-z-1001||z-index: 1001;|Critical overlays +1|false|default
+- u-z-1002||z-index: 1002;|Critical overlays +2|false|default
+- u-z-101||z-index: 101;|Modal background +1|false|default
+- u-z-1010||z-index: 1010;|Critical overlays +10|false|default
+- u-z-110||z-index: 110;|Modal background +10|false|default
+- u-z-200||z-index: 200;|High priority modal backgrounds|false|default
+- u-z-2010||z-index: 2010;|Very critical overlays|false|default
+- u-z-300||z-index: 300;|Higher priority modal backgrounds|false|default
+- u-z-400||z-index: 400;|Critical modal backgrounds|false|default
+- u-z-5||z-index: 5;|Low priority overlays|false|default
+- u-z-50||z-index: 50;|Higher priority overlays|false|default
+- u-z-500||z-index: 500;|High priority modals|false|default
+- u-z-600||z-index: 600;|Higher priority modals|false|default
+- u-z-700||z-index: 700;|Critical modals|false|default
+- u-z-800||z-index: 800;|Very high priority modals|false|default
+- u-z-8000||z-index: 8000;|System-level overlays|false|default
+- u-z-90||z-index: 90;|High priority overlays|false|default
+- u-z-900||z-index: 900;|Critical modal content|false|default
+- u-z-901||z-index: 901;|Critical modal content +1|false|default
+- u-z-902||z-index: 902;|Critical modal content +2|false|default
+- u-z-9999||z-index: 9999;|Maximum z-index (loading screens, critical messages)|false|default
+- u-z-auto||z-index: auto;|Automatic stacking (respects document order)|false|default
+- u-z-max||z-index: 2147483647;|Maximum possible z-index value|false|default
+- u-z-negative-1||z-index: -1;|Behind default content (backgrounds)|false|default

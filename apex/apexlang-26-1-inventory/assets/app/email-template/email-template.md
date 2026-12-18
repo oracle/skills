@@ -2,6 +2,7 @@
 
 - componentType: `emailTemplate`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `shared-components/email-templates.apx`
 
 ## Properties
@@ -13,19 +14,19 @@
 
 ### htmlFormat
 
-- `header` — `<STRING>`; —; No; —; —; —; —;
-- `body` — `<STRING>`; —; Yes; —; —; —; —;
-- `footer` — `<STRING>`; —; No; —; —; —; —;
-
-### advanced
-
-- `htmlTemplate` — `<STRING>`; —; No; —; —; —; —;
-- `versionNumber` — `<STRING>`; —; No; —; `<enum:[1:"1", 2:"2"]>`; —; —;
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
+- `header` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=html; —;
+- `body` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=html; —;
+- `footer` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=html; —;
 
 ### plainTextFormat
 
-- `content` — `<STRING>`; —; No; —; —; —; —;
+- `content` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=html; —;
+
+### advanced
+
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
+- `versionNumber` — `<STRING>`; —; No; —; `<enum:[1:"1", 2:"2"]>`; deprecatedValues=1; —;
+- `htmlTemplate` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=html; —;
 
 ### subscription
 
@@ -33,5 +34,4 @@
 
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

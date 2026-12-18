@@ -12,8 +12,7 @@
 
 ### layout
 
-- `frozen` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
+- `show` — `<BOOLEAN>`; —; Yes; `true`; —; —; —;
+- `frozen` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
 - `width` — `<NUMBER>`; —; No; —; —; —; —;
-- `show` — `<BOOLEAN>`; —; Yes; `Y`; —; —; —;
 - `sequence` — `<NUMBER>`; —; Yes; —; —; —; —;
-

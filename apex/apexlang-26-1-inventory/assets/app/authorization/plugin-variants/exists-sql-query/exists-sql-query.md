@@ -2,6 +2,7 @@
 
 - componentType: `authorization`
 - identifierRequired: true
+- identifierProperty: `staticId`
 
 ## Properties
 
@@ -10,24 +11,23 @@
 - `name` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
 - `type` — `<STRING>`; —; Yes; —; `<enum:[existsSqlQuery:"Exists SQL Query"]>`; —; —;
 
+### settings
+
+- `sqlQuery` — `<STRING>`; A query that causes the authorization scheme to pass if it returns at least one row and causes the scheme to fail if it returns no rows.; Yes; —; —; multiline, fenceLanguage=sql, maxLength=4000; —;
+
+### error
+
+- `errorMessage` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
+
+### advanced
+
+- `evaluationType` — `<STRING>`; —; Yes; `perPageView`; `<enum:[perSession:"Once per Session", perPageView:"Once per Page View", perComponent:"Once per Component", always:"Always (No Caching)"]>`; —; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
+
 ### subscription
 
 - `master` — `<@authorization>`; —; No; —; —; lovType=COMPONENT; —;
 
-### advanced
-
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `evaluationType` — `<STRING>`; —; Yes; `BY_USER_BY_PAGE_VIEW`; `<enum:[perSession:"Once per Session", perPageView:"Once per Page View", perComponent:"Once per Component", always:"Always (No Caching)"]>`; —; —;
-
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
-### error
-
-- `errorMessage` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
-### settings
-
-- `sqlQuery` — `<STRING>`; —; Yes; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

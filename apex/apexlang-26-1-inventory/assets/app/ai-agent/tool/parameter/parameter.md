@@ -2,21 +2,21 @@
 
 - componentType: `parameter`
 - identifierRequired: true
-- appliesWhen: `tool[identification.executionPoint] = onDemand`
+- identifierProperty: `name`
+- appliesWhen: `tool[identification.executionPoint] = onDemand` and (`tool[identification.type] in [executeClientsideCode, executeServersideCode, retrieveData]` or `?`)
 
 ## Properties
 
-### validation
-
-- `required` — `<BOOLEAN>`; —; Yes; `Y`; —; —; —;
-- `allowedValues` — `<STRING>`; —; No; —; —; maxLength=4000; `parameter[value.dataType] = varchar2` or `parameter[value.dataType] = number`;
-
 ### identification (direct group)
 
-- `name` — `<STRING>`; —; Yes; —; —; maxLength=30, textCase=UPPER; —;
-- `description` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `name` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=30, textCase=UPPER; —;
+- `description` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
 
 ### value
 
-- `dataType` — `<STRING>`; —; Yes; `VARCHAR2`; `<enum:[varchar2:"VARCHAR2", clob:"CLOB", number:"NUMBER", boolean:"BOOLEAN"]>`; —; —;
+- `dataType` — `<STRING>`; —; Yes; `varchar2`; `<enum:[varchar2:"VARCHAR2", clob:"CLOB", number:"NUMBER", boolean:"BOOLEAN"]>`; —; —;
 
+### validation
+
+- `required` — `<BOOLEAN>`; —; Yes; `true`; —; —; —;
+- `allowedValues` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=json, maxLength=4000; `parameter[value.dataType] = varchar2 [explicit]` or `parameter[value.dataType] = number [explicit]`;

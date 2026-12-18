@@ -1,0 +1,9 @@
+- u-fill-current||fill: currentColor;|Sets SVG fill to currentColor so it inherits the current text color|false|default
+- u-object-fit-contain||object-fit: contain;|Sets object-fit to contain; scales media to fit within its content box without cropping|true|default
+- u-object-fit-cover||object-fit: cover;|Sets object-fit to cover; fills the content box while preserving aspect ratio (may crop)|true|default
+- u-object-fit-fill||object-fit: fill;|Sets object-fit to fill; stretches content to fill the box (may distort aspect ratio)|true|default
+- u-object-position-bottom||object-position: bottom;|Positions replaced content at the bottom edge of its content box|true|default
+- u-object-position-center||object-position: center;|Positions replaced content at the center of its content box|true|default
+- u-object-position-left||object-position: left;|Positions replaced content at the left edge of its content box|true|default
+- u-object-position-right||object-position: right;|Positions replaced content at the right edge of its content box|true|default
+- u-object-position-top||object-position: top;|Positions replaced content at the top edge of its content box|true|default

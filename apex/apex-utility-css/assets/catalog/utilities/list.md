@@ -1,0 +1,14 @@
+- u-list-reset||list-style: none; padding-inline-start: 0; margin: 0;|Removes all list styling and indentation|false|default
+- u-list-image-none||list-style-image: none;|Removes custom list marker images|false|default
+- u-list-inside||list-style-position: inside;|Markers are inside the list item content|false|default
+- u-list-outside||list-style-position: outside;|Markers are outside the list item content|false|default
+- u-list-circle||list-style-type: circle;|Hollow circles|false|default
+- u-list-decimal||list-style-type: decimal;|Numbers (1, 2, 3...)|false|default
+- u-list-decimal-leading-zero||list-style-type: decimal-leading-zero;|Numbers with leading zeros (01, 02, 03...)|false|default
+- u-list-disc||list-style-type: disc;|Bullet points (filled circles)|false|default
+- u-list-lower-alpha||list-style-type: lower-alpha;|Lowercase letters (a, b, c...)|false|default
+- u-list-lower-roman||list-style-type: lower-roman;|Lowercase roman numerals (i, ii, iii...)|false|default
+- u-list-none||list-style-type: none;|Removes list markers|false|default
+- u-list-square||list-style-type: square;|Filled squares|false|default
+- u-list-upper-alpha||list-style-type: upper-alpha;|Uppercase letters (A, B, C...)|false|default
+- u-list-upper-roman||list-style-type: upper-roman;|Uppercase roman numerals (I, II, III...)|false|default
