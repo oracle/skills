@@ -2,6 +2,7 @@
 
 - componentType: `workflow`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `shared-components/workflows/<filename>.apx`
 
 ## Properties
@@ -13,9 +14,8 @@
 
 ### advanced
 
-- `staticId` — `<STRING>`; Static ID for this workflow. The static ID is used when manually executing the workflow with the APEX_WORKFLOW package (APEX_WORKFLOW.CREATE_WORKFLOW).; Yes; —; —; maxLength=255; —;
+- `staticId` — `<STRING>`; Static ID for this workflow. The static ID is used when manually executing the workflow with the APEX_WORKFLOW package (APEX_WORKFLOW.CREATE_WORKFLOW).; Yes; —; —; declarationIdentifier, maxLength=255; —;
 
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

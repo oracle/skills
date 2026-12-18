@@ -1,0 +1,134 @@
+- u-grid-auto-cols||grid-auto-columns: 1fr;|Auto-generated columns use 1fr size|true|default
+- u-grid-flow-col||grid-auto-flow: column;|Items flow top to bottom, then left to right|true|default
+- u-grid-flow-col-dense||grid-auto-flow: column dense;|Columns auto-placement with dense packing to backfill holes|true|default
+- u-grid-flow-dense||grid-auto-flow: dense;|Dense packing algorithm|true|default
+- u-grid-flow-row||grid-auto-flow: row;|Items flow left to right, then top to bottom|true|default
+- u-grid-flow-row-dense||grid-auto-flow: row dense;|Row flow with dense packing|true|default
+- u-grid-auto-rows||grid-auto-rows: 1fr;|Auto-generated rows use 1fr size|true|default
+- u-col-span-1||grid-column: span 1 / span 1;|Spans 1 column|true|default
+- u-col-span-10||grid-column: span 10 / span 10;|Spans 10 columns|true|default
+- u-col-span-11||grid-column: span 11 / span 11;|Spans 11 columns|true|default
+- u-col-span-12||grid-column: span 12 / span 12;|Spans 12 columns|true|default
+- u-col-span-2||grid-column: span 2 / span 2;|Spans 2 columns|true|default
+- u-col-span-3||grid-column: span 3 / span 3;|Spans 3 columns|true|default
+- u-col-span-4||grid-column: span 4 / span 4;|Spans 4 columns|true|default
+- u-col-span-5||grid-column: span 5 / span 5;|Spans 5 columns|true|default
+- u-col-span-6||grid-column: span 6 / span 6;|Spans 6 columns|true|default
+- u-col-span-7||grid-column: span 7 / span 7;|Spans 7 columns|true|default
+- u-col-span-8||grid-column: span 8 / span 8;|Spans 8 columns|true|default
+- u-col-span-9||grid-column: span 9 / span 9;|Spans 9 columns|true|default
+- u-col-span-full||grid-column: 1 / -1;|Spans all columns|true|default
+- u-col-end-1||grid-column-end: 1;|Ends at column line 1|true|default
+- u-col-end-10||grid-column-end: 10;|Ends at column line 10|true|default
+- u-col-end-11||grid-column-end: 11;|Ends at column line 11|true|default
+- u-col-end-12||grid-column-end: 12;|Ends at column line 12|true|default
+- u-col-end-13||grid-column-end: 13;|Ends at column line 13|true|default
+- u-col-end-2||grid-column-end: 2;|Ends at column line 2|true|default
+- u-col-end-3||grid-column-end: 3;|Ends at column line 3|true|default
+- u-col-end-4||grid-column-end: 4;|Ends at column line 4|true|default
+- u-col-end-5||grid-column-end: 5;|Ends at column line 5|true|default
+- u-col-end-6||grid-column-end: 6;|Ends at column line 6|true|default
+- u-col-end-7||grid-column-end: 7;|Ends at column line 7|true|default
+- u-col-end-8||grid-column-end: 8;|Ends at column line 8|true|default
+- u-col-end-9||grid-column-end: 9;|Ends at column line 9|true|default
+- u-col-end-auto||grid-column-end: auto;|Uses automatic column end line|true|default
+- u-col-start-1||grid-column-start: 1;|Starts at column line 1|true|default
+- u-col-start-10||grid-column-start: 10;|Starts at column line 10|true|default
+- u-col-start-11||grid-column-start: 11;|Starts at column line 11|true|default
+- u-col-start-12||grid-column-start: 12;|Starts at column line 12|true|default
+- u-col-start-13||grid-column-start: 13;|Starts at column line 13|true|default
+- u-col-start-2||grid-column-start: 2;|Starts at column line 2|true|default
+- u-col-start-3||grid-column-start: 3;|Starts at column line 3|true|default
+- u-col-start-4||grid-column-start: 4;|Starts at column line 4|true|default
+- u-col-start-5||grid-column-start: 5;|Starts at column line 5|true|default
+- u-col-start-6||grid-column-start: 6;|Starts at column line 6|true|default
+- u-col-start-7||grid-column-start: 7;|Starts at column line 7|true|default
+- u-col-start-8||grid-column-start: 8;|Starts at column line 8|true|default
+- u-col-start-9||grid-column-start: 9;|Starts at column line 9|true|default
+- u-col-start-auto||grid-column-start: auto;|Uses automatic column start line|true|default
+- u-row-span-1||grid-row: span 1 / span 1;|Spans 1 row|true|default
+- u-row-span-10||grid-row: span 10 / span 10;|Spans 10 rows|true|default
+- u-row-span-11||grid-row: span 11 / span 11;|Spans 11 rows|true|default
+- u-row-span-12||grid-row: span 12 / span 12;|Spans 12 rows|true|default
+- u-row-span-2||grid-row: span 2 / span 2;|Spans 2 rows|true|default
+- u-row-span-3||grid-row: span 3 / span 3;|Spans 3 rows|true|default
+- u-row-span-4||grid-row: span 4 / span 4;|Spans 4 rows|true|default
+- u-row-span-5||grid-row: span 5 / span 5;|Spans 5 rows|true|default
+- u-row-span-6||grid-row: span 6 / span 6;|Spans 6 rows|true|default
+- u-row-span-7||grid-row: span 7 / span 7;|Spans 7 rows|true|default
+- u-row-span-8||grid-row: span 8 / span 8;|Spans 8 rows|true|default
+- u-row-span-9||grid-row: span 9 / span 9;|Spans 9 rows|true|default
+- u-row-span-full||grid-row: 1 / -1;|Spans all rows|true|default
+- u-row-end-1||grid-row-end: 1;|Ends at row line 1|true|default
+- u-row-end-10||grid-row-end: 10;|Ends at row line 10|true|default
+- u-row-end-11||grid-row-end: 11;|Ends at row line 11|true|default
+- u-row-end-12||grid-row-end: 12;|Ends at row line 12|true|default
+- u-row-end-13||grid-row-end: 13;|Ends at row line 13|true|default
+- u-row-end-2||grid-row-end: 2;|Ends at row line 2|true|default
+- u-row-end-3||grid-row-end: 3;|Ends at row line 3|true|default
+- u-row-end-4||grid-row-end: 4;|Ends at row line 4|true|default
+- u-row-end-5||grid-row-end: 5;|Ends at row line 5|true|default
+- u-row-end-6||grid-row-end: 6;|Ends at row line 6|true|default
+- u-row-end-7||grid-row-end: 7;|Ends at row line 7|true|default
+- u-row-end-8||grid-row-end: 8;|Ends at row line 8|true|default
+- u-row-end-9||grid-row-end: 9;|Ends at row line 9|true|default
+- u-row-end-auto||grid-row-end: auto;|Uses automatic row end line|true|default
+- u-row-start-1||grid-row-start: 1;|Starts at row line 1|true|default
+- u-row-start-10||grid-row-start: 10;|Starts at row line 10|true|default
+- u-row-start-11||grid-row-start: 11;|Starts at row line 11|true|default
+- u-row-start-12||grid-row-start: 12;|Starts at row line 12|true|default
+- u-row-start-13||grid-row-start: 13;|Starts at row line 13|true|default
+- u-row-start-2||grid-row-start: 2;|Starts at row line 2|true|default
+- u-row-start-3||grid-row-start: 3;|Starts at row line 3|true|default
+- u-row-start-4||grid-row-start: 4;|Starts at row line 4|true|default
+- u-row-start-5||grid-row-start: 5;|Starts at row line 5|true|default
+- u-row-start-6||grid-row-start: 6;|Starts at row line 6|true|default
+- u-row-start-7||grid-row-start: 7;|Starts at row line 7|true|default
+- u-row-start-8||grid-row-start: 8;|Starts at row line 8|true|default
+- u-row-start-9||grid-row-start: 9;|Starts at row line 9|true|default
+- u-row-start-auto||grid-row-start: auto;|Uses automatic row start line|true|default
+- u-grid-cols-1||grid-template-columns: repeat(1, minmax(0, 1fr));|Creates single column grid|true|default
+- u-grid-cols-10||grid-template-columns: repeat(10, minmax(0, 1fr));|Creates 10-column grid|true|default
+- u-grid-cols-11||grid-template-columns: repeat(11, minmax(0, 1fr));|Creates 11-column grid|true|default
+- u-grid-cols-12||grid-template-columns: repeat(12, minmax(0, 1fr));|Creates 12-column grid|true|default
+- u-grid-cols-2||grid-template-columns: repeat(2, minmax(0, 1fr));|Creates 2-column grid|true|default
+- u-grid-cols-3||grid-template-columns: repeat(3, minmax(0, 1fr));|Creates 3-column grid|true|default
+- u-grid-cols-4||grid-template-columns: repeat(4, minmax(0, 1fr));|Creates 4-column grid|true|default
+- u-grid-cols-5||grid-template-columns: repeat(5, minmax(0, 1fr));|Creates 5-column grid|true|default
+- u-grid-cols-6||grid-template-columns: repeat(6, minmax(0, 1fr));|Creates 6-column grid|true|default
+- u-grid-cols-7||grid-template-columns: repeat(7, minmax(0, 1fr));|Creates 7-column grid|true|default
+- u-grid-cols-8||grid-template-columns: repeat(8, minmax(0, 1fr));|Creates 8-column grid|true|default
+- u-grid-cols-9||grid-template-columns: repeat(9, minmax(0, 1fr));|Creates 9-column grid|true|default
+- u-grid-cols-auto-fill||grid-template-columns: repeat(auto-fill, minmax(var(--u-size-min, 10rem), 1fr));|Auto-fills columns with minimum size|true|default
+- u-grid-cols-auto-fit||grid-template-columns: repeat(auto-fit, minmax(var(--u-size-min, 10rem), 1fr));|Auto-fits columns to container|true|default
+- u-grid-rows-1||grid-template-rows: repeat(1, minmax(0, 1fr));|Creates single row grid|true|default
+- u-grid-rows-10||grid-template-rows: repeat(10, minmax(0, 1fr));|Creates 10-row grid|true|default
+- u-grid-rows-11||grid-template-rows: repeat(11, minmax(0, 1fr));|Creates 11-row grid|true|default
+- u-grid-rows-12||grid-template-rows: repeat(12, minmax(0, 1fr));|Creates 12-row grid|true|default
+- u-grid-rows-2||grid-template-rows: repeat(2, minmax(0, 1fr));|Creates 2-row grid|true|default
+- u-grid-rows-3||grid-template-rows: repeat(3, minmax(0, 1fr));|Creates 3-row grid|true|default
+- u-grid-rows-4||grid-template-rows: repeat(4, minmax(0, 1fr));|Creates 4-row grid|true|default
+- u-grid-rows-5||grid-template-rows: repeat(5, minmax(0, 1fr));|Creates 5-row grid|true|default
+- u-grid-rows-6||grid-template-rows: repeat(6, minmax(0, 1fr));|Creates 6-row grid|true|default
+- u-grid-rows-7||grid-template-rows: repeat(7, minmax(0, 1fr));|Creates 7-row grid|true|default
+- u-grid-rows-8||grid-template-rows: repeat(8, minmax(0, 1fr));|Creates 8-row grid|true|default
+- u-grid-rows-9||grid-template-rows: repeat(9, minmax(0, 1fr));|Creates 9-row grid|true|default
+- u-grid-rows-auto||grid-template-rows: auto;|Sets grid-template-rows to auto (size rows to content)|true|default
+- u-place-content-around||place-content: space-around;|Shorthand sets align-content and justify-content to space-around|true|default
+- u-place-content-between||place-content: space-between;|Shorthand sets align-content and justify-content to space-between|true|default
+- u-place-content-center||place-content: center;|Shorthand sets align-content and justify-content to center|true|default
+- u-place-content-end||place-content: end;|Shorthand sets align-content and justify-content to end|true|default
+- u-place-content-evenly||place-content: space-evenly;|Shorthand sets align-content and justify-content to space-evenly|true|default
+- u-place-content-start||place-content: start;|Shorthand sets align-content and justify-content to start|true|default
+- u-place-content-stretch||place-content: stretch;|Shorthand sets align-content and justify-content to stretch|true|default
+- u-place-items-baseline||place-items: baseline;|Shorthand sets align-items and justify-items to baseline|true|default
+- u-place-items-center||place-items: center;|Shorthand sets align-items and justify-items to center|true|default
+- u-place-items-end||place-items: end;|Shorthand sets align-items and justify-items to end|true|default
+- u-place-items-start||place-items: start;|Shorthand sets align-items and justify-items to start|true|default
+- u-place-items-stretch||place-items: stretch;|Shorthand sets align-items and justify-items to stretch|true|default
+- u-place-self-auto||place-self: auto;|Shorthand sets align-self and justify-self to auto|true|default
+- u-place-self-baseline||place-self: baseline;|Shorthand sets align-self and justify-self to baseline|true|default
+- u-place-self-center||place-self: center;|Shorthand sets align-self and justify-self to center|true|default
+- u-place-self-end||place-self: end;|Shorthand sets align-self and justify-self to end|true|default
+- u-place-self-start||place-self: start;|Shorthand sets align-self and justify-self to start|true|default
+- u-place-self-stretch||place-self: stretch;|Shorthand sets align-self and justify-self to stretch|true|default

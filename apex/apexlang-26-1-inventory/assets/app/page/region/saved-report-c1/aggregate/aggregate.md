@@ -2,19 +2,19 @@
 
 - componentType: `aggregate`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - appliesWhen: `region[identification.type] = interactiveGrid`
 
 ## Properties
 
 ### aggregate (direct group)
 
-- `function` — `<STRING>`; —; Yes; `SUM`; `<enum:[sum:"Sum", average:"Average", count:"Count", countDistinct:"Count Distinct", min:"Minimum", max:"Maximum", median:"Median"]>`; —; —;
 - `column` — `<@column>`; —; Yes; —; —; lovType=COMPONENT; —;
+- `function` — `<STRING>`; —; Yes; `sum`; `<enum:[sum:"Sum", average:"Average", count:"Count", countDistinct:"Count Distinct", min:"Minimum", max:"Maximum", median:"Median"]>`; —; —;
+- `showGrandTotal` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
 - `tooltip` — `<STRING>`; —; No; —; —; —; —;
-- `showGrandTotal` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
 
 ### advanced
 
-- `enabled` — `<BOOLEAN>`; —; Yes; `Y`; —; —; —;
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
+- `enabled` — `<BOOLEAN>`; —; Yes; `true`; —; —; —;

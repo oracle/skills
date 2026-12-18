@@ -6,15 +6,14 @@
 
 ## Properties
 
-### layout
-
-- `sequence` — `<INTEGER>`; —; Yes; —; —; —; —;
-
 ### identification (direct group)
 
 - `column` — `<STRING>`; —; Yes; —; —; maxLength=128; —;
 
+### layout
+
+- `sequence` — `<INTEGER>`; —; Yes; —; —; —; —;
+
 ### advanced
 
-- `enabled` — `<BOOLEAN>`; —; Yes; `Y`; —; —; —;
-
+- `enabled` — `<BOOLEAN>`; —; Yes; `true`; —; —; —;

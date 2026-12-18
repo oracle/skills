@@ -2,30 +2,30 @@
 
 - componentType: `templateOption`
 - identifierRequired: true
+- identifierProperty: `staticId`
 
 ## Properties
 
-### advanced
-
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `isAdvancedOption` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
-- `identifier` — `<STRING>`; —; No; —; —; maxLength=255; —;
-
-### help
-
-- `helpText` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
 ### identification (direct group)
 
+- `name` — `<STRING>`; —; Yes; —; —; maxLength=30; —;
 - `group` — `<@templateOptionGroup>`; —; No; —; —; lovType=COMPONENT; —;
 - `sequence` — `<INTEGER>`; —; Yes; —; —; —; —;
-- `name` — `<STRING>`; —; Yes; —; —; maxLength=30; —;
-
-### subscription
-
-- `master` — `<@templateOption>`; —; No; —; —; lovType=COMPONENT; —;
 
 ### appearance
 
-- `cssClasses` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
+- `cssClasses` — `<STRING>`; —; Yes; —; —; acceptsArray, maxLength=255; —;
 
+### help
+
+- `helpText` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
+
+### advanced
+
+- `isAdvancedOption` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
+- `identifier` — `<STRING>`; —; No; —; —; maxLength=255; —;
+
+### subscription
+
+- `master` — `<@templateOption>`; —; No; —; —; lovType=COMPONENT; `?`;

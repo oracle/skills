@@ -1,0 +1,74 @@
+- u-max-width-50|u-mxw-50,u-max-inline-size-50|max-inline-size: var(--u-size-50, 3.125rem);|Sets max-inline size via size-50 token (3.125rem / 50px fallback)|true|default
+- u-max-width-500|u-mxw-500,u-max-inline-size-500|max-inline-size: var(--u-size-500, 31.25rem);|Sets max-inline size via size-500 token (31.25rem / 500px fallback)|true|default
+- u-max-width-510|u-mxw-510,u-max-inline-size-510|max-inline-size: var(--u-size-510, 31.875rem);|Sets max-inline size via size-510 token (31.875rem / 510px fallback)|true|default
+- u-max-width-520|u-mxw-520,u-max-inline-size-520|max-inline-size: var(--u-size-520, 32.5rem);|Sets max-inline size via size-520 token (32.5rem / 520px fallback)|true|default
+- u-max-width-530|u-mxw-530,u-max-inline-size-530|max-inline-size: var(--u-size-530, 33.125rem);|Sets max-inline size via size-530 token (33.125rem / 530px fallback)|true|default
+- u-max-width-540|u-mxw-540,u-max-inline-size-540|max-inline-size: var(--u-size-540, 33.75rem);|Sets max-inline size via size-540 token (33.75rem / 540px fallback)|true|default
+- u-max-width-550|u-mxw-550,u-max-inline-size-550|max-inline-size: var(--u-size-550, 34.375rem);|Sets max-inline size via size-550 token (34.375rem / 550px fallback)|true|default
+- u-max-width-560|u-mxw-560,u-max-inline-size-560|max-inline-size: var(--u-size-560, 35rem);|Sets max-inline size via size-560 token (35rem / 560px fallback)|true|default
+- u-max-width-570|u-mxw-570,u-max-inline-size-570|max-inline-size: var(--u-size-570, 35.625rem);|Sets max-inline size via size-570 token (35.625rem / 570px fallback)|true|default
+- u-max-width-580|u-mxw-580,u-max-inline-size-580|max-inline-size: var(--u-size-580, 36.25rem);|Sets max-inline size via size-580 token (36.25rem / 580px fallback)|true|default
+- u-max-width-590|u-mxw-590,u-max-inline-size-590|max-inline-size: var(--u-size-590, 36.875rem);|Sets max-inline size via size-590 token (36.875rem / 590px fallback)|true|default
+- u-max-width-6|u-mxw-6,u-max-inline-size-6|max-inline-size: var(--u-size-6, .375rem);|Sets max-inline size via size-6 token (.375rem /6px fallback)|true|default
+- u-max-width-60|u-mxw-60,u-max-inline-size-60|max-inline-size: var(--u-size-60, 3.75rem);|Sets max-inline size via size-60 token (3.75rem / 60px fallback)|true|default
+- u-max-width-600|u-mxw-600,u-max-inline-size-600|max-inline-size: var(--u-size-600, 37.5rem);|Sets max-inline size via size-600 token (37.5rem / 600px fallback)|true|default
+- u-max-width-610|u-mxw-610,u-max-inline-size-610|max-inline-size: var(--u-size-610, 38.125rem);|Sets max-inline size via size-610 token (38.125rem / 610px fallback)|true|default
+- u-max-width-620|u-mxw-620,u-max-inline-size-620|max-inline-size: var(--u-size-620, 38.75rem);|Sets max-inline size via size-620 token (38.75rem / 620px fallback)|true|default
+- u-max-width-630|u-mxw-630,u-max-inline-size-630|max-inline-size: var(--u-size-630, 39.375rem);|Sets max-inline size via size-630 token (39.375rem / 630px fallback)|true|default
+- u-max-width-640|u-mxw-640,u-max-inline-size-640|max-inline-size: var(--u-size-640, 40rem);|Sets max-inline size via size-640 token (40rem / 640px fallback)|true|default
+- u-max-width-650|u-mxw-650,u-max-inline-size-650|max-inline-size: var(--u-size-650, 40.625rem);|Sets max-inline size via size-650 token (40.625rem / 650px fallback)|true|default
+- u-max-width-660|u-mxw-660,u-max-inline-size-660|max-inline-size: var(--u-size-660, 41.25rem);|Sets max-inline size via size-660 token (41.25rem / 660px fallback)|true|default
+- u-max-width-670|u-mxw-670,u-max-inline-size-670|max-inline-size: var(--u-size-670, 41.875rem);|Sets max-inline size via size-670 token (41.875rem / 670px fallback)|true|default
+- u-max-width-680|u-mxw-680,u-max-inline-size-680|max-inline-size: var(--u-size-680, 42.5rem);|Sets max-inline size via size-680 token (42.5rem / 680px fallback)|true|default
+- u-max-width-690|u-mxw-690,u-max-inline-size-690|max-inline-size: var(--u-size-690, 43.125rem);|Sets max-inline size via size-690 token (43.125rem / 690px fallback)|true|default
+- u-max-width-70|u-mxw-70,u-max-inline-size-70|max-inline-size: var(--u-size-70, 4.375rem);|Sets max-inline size via size-70 token (4.375rem / 70px fallback)|true|default
+- u-max-width-700|u-mxw-700,u-max-inline-size-700|max-inline-size: var(--u-size-700, 43.75rem);|Sets max-inline size via size-700 token (43.75rem / 700px fallback)|true|default
+- u-max-width-710|u-mxw-710,u-max-inline-size-710|max-inline-size: var(--u-size-710, 44.375rem);|Sets max-inline size via size-710 token (44.375rem / 710px fallback)|true|default
+- u-max-width-720|u-mxw-720,u-max-inline-size-720|max-inline-size: var(--u-size-720, 45rem);|Sets max-inline size via size-720 token (45rem / 720px fallback)|true|default
+- u-max-width-730|u-mxw-730,u-max-inline-size-730|max-inline-size: var(--u-size-730, 45.625rem);|Sets max-inline size via size-730 token (45.625rem / 730px fallback)|true|default
+- u-max-width-740|u-mxw-740,u-max-inline-size-740|max-inline-size: var(--u-size-740, 46.25rem);|Sets max-inline size via size-740 token (46.25rem / 740px fallback)|true|default
+- u-max-width-750|u-mxw-750,u-max-inline-size-750|max-inline-size: var(--u-size-750, 46.875rem);|Sets max-inline size via size-750 token (46.875rem / 750px fallback)|true|default
+- u-max-width-760|u-mxw-760,u-max-inline-size-760|max-inline-size: var(--u-size-760, 47.5rem);|Sets max-inline size via size-760 token (47.5rem / 760px fallback)|true|default
+- u-max-width-770|u-mxw-770,u-max-inline-size-770|max-inline-size: var(--u-size-770, 48.125rem);|Sets max-inline size via size-770 token (48.125rem / 770px fallback)|true|default
+- u-max-width-780|u-mxw-780,u-max-inline-size-780|max-inline-size: var(--u-size-780, 48.75rem);|Sets max-inline size via size-780 token (48.75rem / 780px fallback)|true|default
+- u-max-width-790|u-mxw-790,u-max-inline-size-790|max-inline-size: var(--u-size-790, 49.375rem);|Sets max-inline size via size-790 token (49.375rem / 790px fallback)|true|default
+- u-max-width-8|u-mxw-8,u-max-inline-size-8|max-inline-size: var(--u-size-8, .5rem);|Sets max-inline size via size-8 token (.5rem / 8px fallback)|true|default
+- u-max-width-80|u-mxw-80,u-max-inline-size-80|max-inline-size: var(--u-size-80, 5rem);|Sets max-inline size via size-80 token (5rem / 80px fallback)|true|default
+- u-max-width-800|u-mxw-800,u-max-inline-size-800|max-inline-size: var(--u-size-800, 50rem);|Sets max-inline size via size-800 token (50rem / 800px fallback)|true|default
+- u-max-width-90|u-mxw-90,u-max-inline-size-90|max-inline-size: var(--u-size-90, 5.625rem);|Sets max-inline size via size-90 token (5.625rem / 90px fallback)|true|default
+- u-max-width-full|u-max-w-full,u-max-inline-size-full|max-inline-size: 100%;|Sets maximum width to 100%|true|default
+- u-max-width-lg|u-max-w-lg,u-max-inline-size-lg|max-inline-size: var(--u-size-max-lg, 32rem);|Sets maximum width to large (32rem)|true|default
+- u-max-width-md|u-max-w-md,u-max-inline-size-md|max-inline-size: var(--u-size-max-md, 28rem);|Sets maximum width to medium (28rem)|true|default
+- u-max-width-screen|u-max-w-screen,u-max-inline-size-screen|max-inline-size: 100dvw;|Sets max inline size to 100dvw (dynamic viewport unit)|true|default
+- u-max-width-sm|u-max-w-sm,u-max-inline-size-sm|max-inline-size: var(--u-size-max-sm, 24rem);|Sets maximum width to small (24rem)|true|default
+- u-max-width-xl|u-max-w-xl,u-max-inline-size-xl|max-inline-size: var(--u-size-max-xl, 36rem);|Sets maximum width to extra large (36rem)|true|default
+- u-max-width-xs|u-max-w-xs,u-max-inline-size-xs|max-inline-size: var(--u-size-max-xs, 20rem);|Sets maximum width to extra small (20rem)|true|default
+- u-min-height-0|u-min-h-0,u-min-block-size-0|min-block-size: 0;|Allows element to shrink below its content height|true|default
+- u-min-height-1|u-mnh-1,u-min-block-size-1|min-block-size: var(--u-size-1, .0625rem);|Sets min block size via size-1 token (0.0625rem / 1px fallback)|true|default
+- u-min-height-10|u-mnh-10,u-min-block-size-10|min-block-size: var(--u-size-10, .625rem);|Sets min block size via size-10 token (.625rem / 10px fallback)|true|default
+- u-min-height-12|u-mnh-12,u-min-block-size-12|min-block-size: var(--u-size-12, .75rem);|Sets min block size via size-12 token (.75rem / 12px fallback)|true|default
+- u-min-height-14|u-mnh-14,u-min-block-size-14|min-block-size: var(--u-size-14, .875rem);|Sets min block size via size-14 token (.875rem / 14px fallback)|true|default
+- u-min-height-16|u-mnh-16,u-min-block-size-16|min-block-size: var(--u-size-16, 1rem);|Sets min block size via size-16 token (1rem / 16px fallback)|true|default
+- u-min-height-2|u-mnh-2,u-min-block-size-2|min-block-size: var(--u-size-2, .125rem);|Sets min block size via size-2 token (0.125rem / 2px fallback)|true|default
+- u-min-height-20|u-mnh-20,u-min-block-size-20|min-block-size: var(--u-size-20, 1.25rem);|Sets min block size via size-20 token (1.25rem / 20px fallback)|true|default
+- u-min-height-30|u-mnh-30,u-min-block-size-30|min-block-size: var(--u-size-30, 1.875rem);|Sets min block size via size-30 token (1.875rem / 30px fallback)|true|default
+- u-min-height-4|u-mnh-4,u-min-block-size-4|min-block-size: var(--u-size-4, .25rem);|Sets min block size via size-4 token (.25rem / 4px fallback)|true|default
+- u-min-height-40|u-mnh-40,u-min-block-size-40|min-block-size: var(--u-size-40, 2.5rem);|Sets min block size via size-40 token (2.5rem / 40px fallback)|true|default
+- u-min-height-50|u-mnh-50,u-min-block-size-50|min-block-size: var(--u-size-50, 3.125rem);|Sets min block size via size-50 token (3.125rem / 50px fallback)|true|default
+- u-min-height-6|u-mnh-6,u-min-block-size-6|min-block-size: var(--u-size-6, .375rem);|Sets min block size via size-6 token (.375rem /6px fallback)|true|default
+- u-min-height-60|u-mnh-60,u-min-block-size-60|min-block-size: var(--u-size-60, 3.75rem);|Sets min block size via size-60 token (3.75rem / 60px fallback)|true|default
+- u-min-height-70|u-mnh-70,u-min-block-size-70|min-block-size: var(--u-size-70, 4.375rem);|Sets min block size via size-70 token (4.375rem / 70px fallback)|true|default
+- u-min-height-8|u-mnh-8,u-min-block-size-8|min-block-size: var(--u-size-8, .5rem);|Sets min block size via size-8 token (.5rem / 8px fallback)|true|default
+- u-min-height-80|u-mnh-80,u-min-block-size-80|min-block-size: var(--u-size-80, 5rem);|Sets min block size via size-80 token (5rem / 80px fallback)|true|default
+- u-min-height-full|u-min-h-full,u-min-block-size-full|min-block-size: 100%;|Sets minimum height to 100%|true|default
+- u-min-height-max|u-min-h-max,u-min-block-size-max|min-block-size: max-content;|Sets minimum height to max-content|true|default
+- u-min-height-min|u-min-h-min,u-min-block-size-min|min-block-size: min-content;|Sets minimum height to min-content|true|default
+- u-min-height-screen|u-min-h-screen,u-min-block-size-screen|min-block-size: 100dvh;|Sets min block size to 100dvh (dynamic viewport unit)|true|default
+- u-min-width-0|u-min-w-0,u-min-inline-size-0|min-inline-size: 0;|Allows element to shrink below its content width|true|default
+- u-min-width-1|u-mnw-1,u-min-inline-size-1|min-inline-size: var(--u-size-1, .0625rem);|Sets min-inline size via size-1 token (0.0625rem / 1px fallback)|true|default
+- u-min-width-10|u-mnw-10,u-min-inline-size-10|min-inline-size: var(--u-size-10, .625rem);|Sets min-inline size via size-10 token (.625rem / 10px fallback)|true|default
+- u-min-width-100|u-mnw-100,u-min-inline-size-100|min-inline-size: var(--u-size-100, 6.25rem);|Sets min-inline size via size-100 token (6.25rem / 100px fallback)|true|default
+- u-min-width-110|u-mnw-110,u-min-inline-size-110|min-inline-size: var(--u-size-110, 6.875rem);|Sets min-inline size via size-110 token (6.875rem / 110px fallback)|true|default
+- u-min-width-120|u-mnw-120,u-min-inline-size-120|min-inline-size: var(--u-size-120, 7.5rem);|Sets min-inline size via size-120 token (7.5rem / 120px fallback)|true|default
+- u-min-width-130|u-mnw-130,u-min-inline-size-130|min-inline-size: var(--u-size-130, 8.125rem);|Sets min-inline size via size-130 token (8.125rem / 130px fallback)|true|default
+- u-min-width-140|u-mnw-140,u-min-inline-size-140|min-inline-size: var(--u-size-140, 8.75rem);|Sets min-inline size via size-140 token (8.75rem / 140px fallback)|true|default

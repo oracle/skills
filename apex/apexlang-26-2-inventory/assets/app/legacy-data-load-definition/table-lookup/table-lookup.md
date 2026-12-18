@@ -2,17 +2,20 @@
 
 - componentType: `tableLookup`
 - identifierRequired: true
-- appliesWhen: `legacyDataLoadDefinition[validation.skipValidation] = N`
+- identifierProperty: `columnName`
+- appliesWhen: `legacyDataLoadDefinition[validation.skipValidation] = false`
 
 ## Properties
 
-### lookup
-
-- `returnColumn` — `<STRING>`; Select the name of the column returned by the table lookup. This value will be inserted into the load column specified, and is generally the key value of the parent in a foreign key relationship. For example: DEPTNO.; Yes; —; —; —; —;
-
 ### identification (direct group)
 
-- `columnName` — `<STRING>`; —; Yes; —; —; —; —;
+- `columnName` — `<STRING>`; —; Yes; —; —; declarationIdentifier; —;
+
+### source
+
+- `tableOwner` — `<STRING>`; —; Yes; —; —; —; —;
+- `tableName` — `<STRING>`; —; Yes; —; —; maxLength=128; —;
+- `whereClause` — `<STRING>`; The where clause will be used as part of the SQL used to retrieve the Return Column from the lookup table.; No; —; —; multiline, fenceLanguage=sql, maxLength=4000; —;
 
 ### compareUploadWith
 
@@ -20,17 +23,14 @@
 - `column2` — `<STRING>`; —; No; —; —; —; —;
 - `column3` — `<STRING>`; —; No; —; —; —; —;
 
-### advanced
+### lookup
 
-- `insertNewValue` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
+- `returnColumn` — `<STRING>`; Select the name of the column returned by the table lookup. This value will be inserted into the load column specified, and is generally the key value of the parent in a foreign key relationship. For example: DEPTNO.; Yes; —; —; —; —;
 
 ### error
 
-- `errorMessage` — `<STRING>`; The error message will be displayed to end users when an error occurs with trying to retrieve the return column from the lookup table using the lookup column(s) provided.; No; —; —; maxLength=4000; —;
+- `errorMessage` — `<STRING>`; The error message will be displayed to end users when an error occurs with trying to retrieve the return column from the lookup table using the lookup column(s) provided.; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
 
-### source
+### advanced
 
-- `tableOwner` — `<STRING>`; —; Yes; —; —; —; —;
-- `tableName` — `<STRING>`; —; Yes; —; —; maxLength=128; —;
-- `whereClause` — `<STRING>`; The where clause will be used as part of the SQL used to retrieve the Return Column from the lookup table.; No; —; —; maxLength=4000; —;
-
+- `insertNewValue` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;

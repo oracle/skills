@@ -1,0 +1,84 @@
+- u-aspect-16x9|u-aspect-widescreen,u-aspect-video|aspect-ratio: 16/9;|Creates a 16:9 video aspect ratio|true|default
+- u-aspect-1x1|u-aspect-square|aspect-ratio: 1/1;|Creates a square aspect ratio|true|default
+- u-aspect-21x9|u-aspect-ultrawide|aspect-ratio: 21/9;|Creates a 21:9 ultrawide aspect ratio|true|default
+- u-aspect-2x1|u-aspect-wide|aspect-ratio: 2/1;|Creates a 2:1 wide aspect ratio|true|default
+- u-aspect-3x2|u-aspect-landscape|aspect-ratio: 3/2;|Creates a 3:2 landscape aspect ratio|true|default
+- u-aspect-4x3|u-aspect-photo|aspect-ratio: 4/3;|Creates a 4:3 photo aspect ratio|true|default
+- u-aspect-9x16|u-aspect-portrait|aspect-ratio: 9/16;|Creates a 9:16 portrait aspect ratio|true|default
+- u-aspect-auto||aspect-ratio: auto;|Uses the element's natural aspect ratio|true|default
+- u-height-0|u-h-0,u-block-size-0|block-size: 0;|Sets height to 0|true|default
+- u-height-1|u-h-1,u-block-size-1|block-size: var(--u-size-1, .0625rem);|Sets block size via size-1 token (0.0625rem / 1px fallback)|true|default
+- u-height-1-2|u-h-1_2,u-block-size-1_2|block-size: var(--u-fr-1_2, 50%);|Sets height to 50%|true|default
+- u-height-1-3|u-h-1_3,u-block-size-1_3|block-size: var(--u-fr-1_3, 33.333%);|Sets height to 33.333%|true|default
+- u-height-1-4|u-h-1_4,u-block-size-1_4|block-size: var(--u-fr-1_4, 25%);|Sets height to 25%|true|default
+- u-height-1-5|u-h-1_5,u-block-size-1_5|block-size: var(--u-fr-1_5, 20%);|Sets block size via fr-1_5 token (20% fallback)|true|default
+- u-height-1-6|u-h-1_6,u-block-size-1_6|block-size: var(--u-fr-1_6, 16.667%);|Sets block size via fr-1_6 token (16.667% fallback)|true|default
+- u-height-10|u-h-10,u-block-size-10|block-size: var(--u-size-10, .625rem);|Sets block size via size-10 token (.625rem / 10px fallback)|true|default
+- u-height-100|u-h-100,u-block-size-100|block-size: var(--u-size-100, 6.25rem);|Sets block size via size-100 token (6.25rem / 100px fallback)|true|default
+- u-height-110|u-h-110,u-block-size-110|block-size: var(--u-size-110, 6.875rem);|Sets block size via size-110 token (6.875rem / 110px fallback)|true|default
+- u-height-12|u-h-12,u-block-size-12|block-size: var(--u-size-12, .75rem);|Sets block size via size-12 token (.75rem / 12px fallback)|true|default
+- u-height-120|u-h-120,u-block-size-120|block-size: var(--u-size-120, 7.5rem);|Sets block size via size-120 token (7.5rem / 120px fallback)|true|default
+- u-height-130|u-h-130,u-block-size-130|block-size: var(--u-size-130, 8.125rem);|Sets block size via size-130 token (8.125rem / 130px fallback)|true|default
+- u-height-14|u-h-14,u-block-size-14|block-size: var(--u-size-14, .875rem);|Sets block size via size-14 token (.875rem / 14px fallback)|true|default
+- u-height-140|u-h-140,u-block-size-140|block-size: var(--u-size-140, 8.75rem);|Sets block size via size-140 token (8.75rem / 140px fallback)|true|default
+- u-height-150|u-h-150,u-block-size-150|block-size: var(--u-size-150, 9.375rem);|Sets block size via size-150 token (9.375rem / 150px fallback)|true|default
+- u-height-16|u-h-16,u-block-size-16|block-size: var(--u-size-16, 1rem);|Sets block size via size-16 token (1rem / 16px fallback)|true|default
+- u-height-160|u-h-160,u-block-size-160|block-size: var(--u-size-160, 10rem);|Sets block size via size-160 token (10rem / 160px fallback)|true|default
+- u-height-170|u-h-170,u-block-size-170|block-size: var(--u-size-170, 10.625rem);|Sets block size via size-170 token (10.625rem / 170px fallback)|true|default
+- u-height-180|u-h-180,u-block-size-180|block-size: var(--u-size-180, 11.25rem);|Sets block size via size-180 token (11.25rem / 180px fallback)|true|default
+- u-height-190|u-h-190,u-block-size-190|block-size: var(--u-size-190, 11.875rem);|Sets block size via size-190 token (11.875rem / 190px fallback)|true|default
+- u-height-2|u-h-2,u-block-size-2|block-size: var(--u-size-2, .125rem);|Sets block size via size-2 token (0.125rem / 2px fallback)|true|default
+- u-height-2-3|u-h-2_3,u-block-size-2_3|block-size: var(--u-fr-2_3, 66.667%);|Sets block size via fr-2_3 token (66.667% fallback)|true|default
+- u-height-2-4|u-h-2_4,u-block-size-2_4|block-size: var(--u-fr-2_4, 50%);|Sets block size via fr-2_4 token (50% fallback)|true|default
+- u-height-2-6|u-h-2_6,u-block-size-2_6|block-size: var(--u-fr-2_6, 33.333%);|Sets block size via fr-2_6 token (33.333% fallback)|true|default
+- u-height-20|u-h-20,u-block-size-20|block-size: var(--u-size-20, 1.25rem);|Sets block size via size-20 token (1.25rem / 20px fallback)|true|default
+- u-height-200|u-h-200,u-block-size-200|block-size: var(--u-size-200, 12.5rem);|Sets block size via size-200 token (12.5rem / 200px fallback)|true|default
+- u-height-210|u-h-210,u-block-size-210|block-size: var(--u-size-210, 13.125rem);|Sets block size via size-210 token (13.125rem / 210px fallback)|true|default
+- u-height-220|u-h-220,u-block-size-220|block-size: var(--u-size-220, 13.75rem);|Sets block size via size-220 token (13.75rem / 220px fallback)|true|default
+- u-height-230|u-h-230,u-block-size-230|block-size: var(--u-size-230, 14.375rem);|Sets block size via size-230 token (14.375rem / 230px fallback)|true|default
+- u-height-240|u-h-240,u-block-size-240|block-size: var(--u-size-240, 15rem);|Sets block size via size-240 token (15rem / 240px fallback)|true|default
+- u-height-250|u-h-250,u-block-size-250|block-size: var(--u-size-250, 15.625rem);|Sets block size via size-250 token (15.625rem / 250px fallback)|true|default
+- u-height-260|u-h-260,u-block-size-260|block-size: var(--u-size-260, 16.25rem);|Sets block size via size-260 token (16.25rem / 260px fallback)|true|default
+- u-height-270|u-h-270,u-block-size-270|block-size: var(--u-size-270, 16.875rem);|Sets block size via size-270 token (16.875rem / 270px fallback)|true|default
+- u-height-280|u-h-280,u-block-size-280|block-size: var(--u-size-280, 17.5rem);|Sets block size via size-280 token (17.5rem / 280px fallback)|true|default
+- u-height-290|u-h-290,u-block-size-290|block-size: var(--u-size-290, 18.125rem);|Sets block size via size-290 token (18.125rem / 290px fallback)|true|default
+- u-height-3-4|u-h-3_4,u-block-size-3_4|block-size: var(--u-fr-3_4, 75%);|Sets block size via fr-3_4 token (75% fallback)|true|default
+- u-height-3-5|u-h-3_5,u-block-size-3_5|block-size: var(--u-fr-3_5, 60%);|Sets block size via fr-3_5 token (60% fallback)|true|default
+- u-height-3-6|u-h-3_6,u-block-size-3_6|block-size: var(--u-fr-3_6, 50%);|Sets block size via fr-3_6 token (50% fallback)|true|default
+- u-height-30|u-h-30,u-block-size-30|block-size: var(--u-size-30, 1.875rem);|Sets block size via size-30 token (1.875rem / 30px fallback)|true|default
+- u-height-300|u-h-300,u-block-size-300|block-size: var(--u-size-300, 18.75rem);|Sets block size via size-300 token (18.75rem / 300px fallback)|true|default
+- u-height-310|u-h-310,u-block-size-310|block-size: var(--u-size-310, 19.375rem);|Sets block size via size-310 token (19.375rem / 310px fallback)|true|default
+- u-height-320|u-h-320,u-block-size-320|block-size: var(--u-size-320, 20rem);|Sets block size via size-320 token (20rem / 320px fallback)|true|default
+- u-height-330|u-h-330,u-block-size-330|block-size: var(--u-size-330, 20.625rem);|Sets block size via size-330 token (20.625rem / 330px fallback)|true|default
+- u-height-340|u-h-340,u-block-size-340|block-size: var(--u-size-340, 21.25rem);|Sets block size via size-340 token (21.25rem / 340px fallback)|true|default
+- u-height-350|u-h-350,u-block-size-350|block-size: var(--u-size-350, 21.875rem);|Sets block size via size-350 token (21.875rem / 350px fallback)|true|default
+- u-height-360|u-h-360,u-block-size-360|block-size: var(--u-size-360, 22.5rem);|Sets block size via size-360 token (22.5rem / 360px fallback)|true|default
+- u-height-370|u-h-370,u-block-size-370|block-size: var(--u-size-370, 23.125rem);|Sets block size via size-370 token (23.125rem / 370px fallback)|true|default
+- u-height-380|u-h-380,u-block-size-380|block-size: var(--u-size-380, 23.75rem);|Sets block size via size-380 token (23.75rem / 380px fallback)|true|default
+- u-height-390|u-h-390,u-block-size-390|block-size: var(--u-size-390, 24.375rem);|Sets block size via size-390 token (24.375rem / 390px fallback)|true|default
+- u-height-4|u-h-4,u-block-size-4|block-size: var(--u-size-4, .25rem);|Sets block size via size-4 token (.25rem / 4px fallback)|true|default
+- u-height-4-5|u-h-4_5,u-block-size-4_5|block-size: var(--u-fr-4_5, 80%);|Sets block size via fr-4_5 token (80% fallback)|true|default
+- u-height-4-6|u-h-4_6,u-block-size-4_6|block-size: var(--u-fr-4_6, 66.667%);|Sets block size via fr-4_6 token (66.667% fallback)|true|default
+- u-height-40|u-h-40,u-block-size-40|block-size: var(--u-size-40, 2.5rem);|Sets block size via size-40 token (2.5rem / 40px fallback)|true|default
+- u-height-400|u-h-400,u-block-size-400|block-size: var(--u-size-400, 25rem);|Sets block size via size-400 token (25rem / 400px fallback)|true|default
+- u-height-410|u-h-410,u-block-size-410|block-size: var(--u-size-410, 25.625rem);|Sets block size via size-410 token (25.625rem / 410px fallback)|true|default
+- u-height-420|u-h-420,u-block-size-420|block-size: var(--u-size-420, 26.25rem);|Sets block size via size-420 token (26.25rem / 420px fallback)|true|default
+- u-height-430|u-h-430,u-block-size-430|block-size: var(--u-size-430, 26.875rem);|Sets block size via size-430 token (26.875rem / 430px fallback)|true|default
+- u-height-440|u-h-440,u-block-size-440|block-size: var(--u-size-440, 27.5rem);|Sets block size via size-440 token (27.5rem / 440px fallback)|true|default
+- u-height-450|u-h-450,u-block-size-450|block-size: var(--u-size-450, 28.125rem);|Sets block size via size-450 token (28.125rem / 450px fallback)|true|default
+- u-height-460|u-h-460,u-block-size-460|block-size: var(--u-size-460, 28.75rem);|Sets block size via size-460 token (28.75rem / 460px fallback)|true|default
+- u-height-470|u-h-470,u-block-size-470|block-size: var(--u-size-470, 29.375rem);|Sets block size via size-470 token (29.375rem / 470px fallback)|true|default
+- u-height-480|u-h-480,u-block-size-480|block-size: var(--u-size-480, 30rem);|Sets block size via size-480 token (30rem / 480px fallback)|true|default
+- u-height-490|u-h-490,u-block-size-490|block-size: var(--u-size-490, 30.625rem);|Sets block size via size-490 token (30.625rem / 490px fallback)|true|default
+- u-height-5-6|u-h-5_6,u-block-size-5_6|block-size: var(--u-fr-5_6, 83.333%);|Sets block size via fr-5_6 token (83.333% fallback)|true|default
+- u-height-50|u-h-50,u-block-size-50|block-size: var(--u-size-50, 3.125rem);|Sets block size via size-50 token (3.125rem / 50px fallback)|true|default
+- u-height-500|u-h-500,u-block-size-500|block-size: var(--u-size-500, 31.25rem);|Sets block size via size-500 token (31.25rem / 500px fallback)|true|default
+- u-height-510|u-h-510,u-block-size-510|block-size: var(--u-size-510, 31.875rem);|Sets block size via size-510 token (31.875rem / 510px fallback)|true|default
+- u-height-520|u-h-520,u-block-size-520|block-size: var(--u-size-520, 32.5rem);|Sets block size via size-520 token (32.5rem / 520px fallback)|true|default
+- u-height-530|u-h-530,u-block-size-530|block-size: var(--u-size-530, 33.125rem);|Sets block size via size-530 token (33.125rem / 530px fallback)|true|default
+- u-height-540|u-h-540,u-block-size-540|block-size: var(--u-size-540, 33.75rem);|Sets block size via size-540 token (33.75rem / 540px fallback)|true|default
+- u-height-550|u-h-550,u-block-size-550|block-size: var(--u-size-550, 34.375rem);|Sets block size via size-550 token (34.375rem / 550px fallback)|true|default
+- u-height-560|u-h-560,u-block-size-560|block-size: var(--u-size-560, 35rem);|Sets block size via size-560 token (35rem / 560px fallback)|true|default
+- u-height-570|u-h-570,u-block-size-570|block-size: var(--u-size-570, 35.625rem);|Sets block size via size-570 token (35.625rem / 570px fallback)|true|default
+- u-height-580|u-h-580,u-block-size-580|block-size: var(--u-size-580, 36.25rem);|Sets block size via size-580 token (36.25rem / 580px fallback)|true|default
+- u-height-590|u-h-590,u-block-size-590|block-size: var(--u-size-590, 36.875rem);|Sets block size via size-590 token (36.875rem / 590px fallback)|true|default

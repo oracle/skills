@@ -9,7 +9,7 @@
 ### files (direct group)
 
 - `concatenatedFileUrl` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `singleFileUrls` — `<STRING>`; —; Yes; —; —; maxLength=4000; —;
+- `singleFileUrls` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
 
 ### advanced
 
@@ -18,4 +18,3 @@
 ### config
 
 - `buildOption` — `<@buildOption>`; —; No; —; —; lovType=COMPONENT; —;
-

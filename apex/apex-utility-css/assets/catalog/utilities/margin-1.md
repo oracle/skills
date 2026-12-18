@@ -1,0 +1,31 @@
+- u-margin-0|u-m-0,u-margin-none|margin: 0;|Removes all margins|true|extended|||sm:u-margin-0,md:u-margin-0,lg:u-margin-0,xl:u-margin-0,xxl:u-margin-0
+- u-margin-0_5|u-m-0_5|margin: var(--u-space-0_5, .125rem);|Sets all sides margin via space-0_5 token (0.125rem fallback)|true|extended|||sm:u-margin-0_5,md:u-margin-0_5,lg:u-margin-0_5,xl:u-margin-0_5,xxl:u-margin-0_5
+- u-margin-1|u-m-1|margin: var(--u-space-1, .25rem);|Sets margin to 0.25rem on all sides|true|extended|||sm:u-margin-1,md:u-margin-1,lg:u-margin-1,xl:u-margin-1,xxl:u-margin-1
+- u-margin-10|u-m-10|margin: var(--u-space-10, 2.5rem);|Sets all sides margin via space-10 token (2.5rem fallback)|true|extended|||sm:u-margin-10,md:u-margin-10,lg:u-margin-10,xl:u-margin-10,xxl:u-margin-10
+- u-margin-11|u-m-11|margin: var(--u-space-11, 2.75rem);|Sets all sides margin via space-11 token (2.75rem fallback)|true|extended|||sm:u-margin-11,md:u-margin-11,lg:u-margin-11,xl:u-margin-11,xxl:u-margin-11
+- u-margin-12|u-m-12|margin: var(--u-space-12, 3rem);|Sets margin to 3rem on all sides|true|extended|||sm:u-margin-12,md:u-margin-12,lg:u-margin-12,xl:u-margin-12,xxl:u-margin-12
+- u-margin-14|u-m-14|margin: var(--u-space-14, 3.5rem);|Sets all sides margin via space-14 token (3.5rem fallback)|true|extended|||sm:u-margin-14,md:u-margin-14,lg:u-margin-14,xl:u-margin-14,xxl:u-margin-14
+- u-margin-16|u-m-16|margin: var(--u-space-16, 4rem);|Sets margin to 4rem on all sides|true|extended|||sm:u-margin-16,md:u-margin-16,lg:u-margin-16,xl:u-margin-16,xxl:u-margin-16
+- u-margin-1_5|u-m-1_5|margin: var(--u-space-1_5, .375rem);|Sets all sides margin via space-1_5 token (0.375rem fallback)|true|extended|||sm:u-margin-1_5,md:u-margin-1_5,lg:u-margin-1_5,xl:u-margin-1_5,xxl:u-margin-1_5
+- u-margin-2|u-m-2|margin: var(--u-space-2, .5rem);|Sets margin to 0.5rem on all sides|true|extended|||sm:u-margin-2,md:u-margin-2,lg:u-margin-2,xl:u-margin-2,xxl:u-margin-2
+- u-margin-20|u-m-20|margin: var(--u-space-20, 5rem);|Sets all sides margin via space-20 token (5rem fallback)|true|extended|||sm:u-margin-20,md:u-margin-20,lg:u-margin-20,xl:u-margin-20,xxl:u-margin-20
+- u-margin-24|u-m-24|margin: var(--u-space-24, 6rem);|Sets margin to 6rem on all sides|true|extended|||sm:u-margin-24,md:u-margin-24,lg:u-margin-24,xl:u-margin-24,xxl:u-margin-24
+- u-margin-28|u-m-28|margin: var(--u-space-28, 7rem);|Sets all sides margin via space-28 token (7rem fallback)|true|extended|||sm:u-margin-28,md:u-margin-28,lg:u-margin-28,xl:u-margin-28,xxl:u-margin-28
+- u-margin-2_5|u-m-2_5|margin: var(--u-space-2_5, .625rem);|Sets all sides margin via space-2_5 token (0.625rem fallback)|true|extended|||sm:u-margin-2_5,md:u-margin-2_5,lg:u-margin-2_5,xl:u-margin-2_5,xxl:u-margin-2_5
+- u-margin-3|u-m-3|margin: var(--u-space-3, .75rem);|Sets margin to 0.75rem on all sides|true|extended|||sm:u-margin-3,md:u-margin-3,lg:u-margin-3,xl:u-margin-3,xxl:u-margin-3
+- u-margin-32|u-m-32|margin: var(--u-space-32, 8rem);|Sets all sides margin via space-32 token (8rem fallback)|true|extended|||sm:u-margin-32,md:u-margin-32,lg:u-margin-32,xl:u-margin-32,xxl:u-margin-32
+- u-margin-36|u-m-36|margin: var(--u-space-36, 9rem);|Sets all sides margin via space-36 token (9rem fallback)|true|extended|||sm:u-margin-36,md:u-margin-36,lg:u-margin-36,xl:u-margin-36,xxl:u-margin-36
+- u-margin-3_5|u-m-3_5|margin: var(--u-space-3_5, .875rem);|Sets all sides margin via space-3_5 token (0.875rem fallback)|true|extended|||sm:u-margin-3_5,md:u-margin-3_5,lg:u-margin-3_5,xl:u-margin-3_5,xxl:u-margin-3_5
+- u-margin-4|u-m-4|margin: var(--u-space-4, 1rem);|Sets margin to 1rem on all sides|true|extended|||sm:u-margin-4,md:u-margin-4,lg:u-margin-4,xl:u-margin-4,xxl:u-margin-4
+- u-margin-40|u-m-40|margin: var(--u-space-40, 10rem);|Sets all sides margin via space-40 token (10rem fallback)|true|extended|||sm:u-margin-40,md:u-margin-40,lg:u-margin-40,xl:u-margin-40,xxl:u-margin-40
+- u-margin-48|u-m-48|margin: var(--u-space-48, 12rem);|Sets all sides margin via space-48 token (12rem fallback)|true|extended|||sm:u-margin-48,md:u-margin-48,lg:u-margin-48,xl:u-margin-48,xxl:u-margin-48
+- u-margin-5|u-m-5|margin: var(--u-space-5, 1.25rem);|Sets all sides margin via space-5 token (1.25rem fallback)|true|extended|||sm:u-margin-5,md:u-margin-5,lg:u-margin-5,xl:u-margin-5,xxl:u-margin-5
+- u-margin-56|u-m-56|margin: var(--u-space-56, 14rem);|Sets all sides margin via space-56 token (14rem fallback)|true|extended|||sm:u-margin-56,md:u-margin-56,lg:u-margin-56,xl:u-margin-56,xxl:u-margin-56
+- u-margin-6|u-m-6|margin: var(--u-space-6, 1.5rem);|Sets margin to 1.5rem on all sides|true|extended|||sm:u-margin-6,md:u-margin-6,lg:u-margin-6,xl:u-margin-6,xxl:u-margin-6
+- u-margin-64|u-m-64|margin: var(--u-space-64, 16rem);|Sets all sides margin via space-64 token (16rem fallback)|true|extended|||sm:u-margin-64,md:u-margin-64,lg:u-margin-64,xl:u-margin-64,xxl:u-margin-64
+- u-margin-7|u-m-7|margin: var(--u-space-7, 1.75rem);|Sets all sides margin via space-7 token (1.75rem fallback)|true|extended|||sm:u-margin-7,md:u-margin-7,lg:u-margin-7,xl:u-margin-7,xxl:u-margin-7
+- u-margin-72|u-m-72|margin: var(--u-space-72, 18rem);|Sets all sides margin via space-72 token (18rem fallback)|true|extended|||sm:u-margin-72,md:u-margin-72,lg:u-margin-72,xl:u-margin-72,xxl:u-margin-72
+- u-margin-8|u-m-8|margin: var(--u-space-8, 2rem);|Sets margin to 2rem on all sides|true|extended|||sm:u-margin-8,md:u-margin-8,lg:u-margin-8,xl:u-margin-8,xxl:u-margin-8
+- u-margin-80|u-m-80|margin: var(--u-space-80, 20rem);|Sets all sides margin via space-80 token (20rem fallback)|true|extended|||sm:u-margin-80,md:u-margin-80,lg:u-margin-80,xl:u-margin-80,xxl:u-margin-80
+- u-margin-9|u-m-9|margin: var(--u-space-9, 2.25rem);|Sets all sides margin via space-9 token (2.25rem fallback)|true|extended|||sm:u-margin-9,md:u-margin-9,lg:u-margin-9,xl:u-margin-9,xxl:u-margin-9
+- u-margin-96|u-m-96|margin: var(--u-space-96, 24rem);|Sets all sides margin via space-96 token (24rem fallback)|true|extended|||sm:u-margin-96,md:u-margin-96,lg:u-margin-96,xl:u-margin-96,xxl:u-margin-96

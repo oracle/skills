@@ -2,6 +2,7 @@
 
 - componentType: `legacyDataLoadDefinition`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `shared-components/legacy-data-load-definitions/<filename>.apx`
 
 ## Properties
@@ -15,31 +16,30 @@
 - `tableOwner` — `<STRING>`; —; No; —; —; —; —;
 - `tableName` — `<STRING>`; —; Yes; —; —; maxLength=128; —;
 
+### uniqueKeys
+
+- `uniqueColumn1` — `<STRING>`; —; Yes; —; —; —; —;
+- `isUk1CaseSensitive` — `<BOOLEAN>`; —; Yes; `false`; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] is present`;
+- `uniqueColumn2` — `<STRING>`; —; No; —; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] is present`;
+- `isUk2CaseSensitive` — `<BOOLEAN>`; —; Yes; `false`; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] is present` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn2] is present`;
+- `uniqueColumn3` — `<STRING>`; —; No; —; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] is present` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn2] is present`;
+- `isUk3CaseSensitive` — `<BOOLEAN>`; —; Yes; `false`; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] is present` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn2] is present` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn3] is present`;
+
+### validation
+
+- `skipValidation` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
+- `versionColumn` — `<STRING>`; —; No; —; —; —; `legacyDataLoadDefinition[validation.skipValidation] = false [explicit]`;
+
+### advanced
+
+- `columnAliasesLov` — `<@lov>`; —; No; —; —; lovType=COMPONENT; —;
+- `wizardPageIds` — `<STRING>`; —; No; —; —; —; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255, metadataValidation=`{"regExp":"^[^\t]+$","error":{"en":"Value cannot contain a tab character."}}`; —;
+
 ### subscription
 
 - `master` — `<@dataLoadDefinition>`; —; No; —; —; lovType=COMPONENT; —;
 
-### advanced
-
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `columnAliasesLov` — `<@lov>`; —; No; —; —; lovType=COMPONENT; —;
-- `wizardPageIds` — `<STRING>`; —; No; —; —; —; —;
-
-### validation
-
-- `skipValidation` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
-- `versionColumn` — `<STRING>`; —; No; —; —; —; `legacyDataLoadDefinition[validation.skipValidation] = N`;
-
-### uniqueKeys
-
-- `uniqueColumn1` — `<STRING>`; —; Yes; —; —; —; —;
-- `isUk1CaseSensitive` — `<BOOLEAN>`; —; Yes; `N`; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] = sample`;
-- `uniqueColumn2` — `<STRING>`; —; No; —; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] = sample`;
-- `isUk2CaseSensitive` — `<BOOLEAN>`; —; Yes; `N`; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] = sample` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn2] = sample`;
-- `uniqueColumn3` — `<STRING>`; —; No; —; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] = sample` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn2] = sample`;
-- `isUk3CaseSensitive` — `<BOOLEAN>`; —; Yes; `N`; —; —; `legacyDataLoadDefinition[uniqueKeys.uniqueColumn1] = sample` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn2] = sample` and `legacyDataLoadDefinition[uniqueKeys.uniqueColumn3] = sample`;
-
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

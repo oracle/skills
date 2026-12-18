@@ -8,13 +8,12 @@
 
 ### identification (direct group)
 
-- `name` — `<STRING>`; —; No; —; —; maxLength=255; —;
 - `parameterId` — `<STRING>`; —; Yes; —; —; —; —;
+- `name` — `<STRING>`; —; No; —; —; maxLength=255; —;
 
 ### parameter
 
 - `source` — `<STRING>`; —; Yes; —; `<enum:[item:"Item", staticValue:"Static Value", plsqlFunctionBody:"PL/SQL Function Body"]>`; —; —;
-- `item` — `<STRING>`; —; Yes; —; —; textCase=UPPER; `basicAuthenticationParameter[parameter.source] = item`;
 - `staticValue` — `<STRING>`; —; No; —; —; —; `basicAuthenticationParameter[parameter.source] = staticValue`;
-- `plsqlFunctionBody` — `<STRING>`; —; Yes; —; —; maxLength=4000; `basicAuthenticationParameter[parameter.source] = plsqlFunctionBody`;
-
+- `item` — `<STRING>`; —; Yes; —; —; textCase=UPPER; `basicAuthenticationParameter[parameter.source] = item`;
+- `plsqlFunctionBody` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=plsql, maxLength=4000; `basicAuthenticationParameter[parameter.source] = plsqlFunctionBody`;

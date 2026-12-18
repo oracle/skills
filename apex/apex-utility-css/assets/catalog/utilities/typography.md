@@ -1,0 +1,57 @@
+- u-line-clamp-1||display: -webkit-box; line-clamp: var(--u-line-clamp-1, 1); -webkit-line-clamp: var(--u-line-clamp-1, 1); -webkit-box-orient: vertical; overflow: hidden;|Limits text to 1 line with ellipsis|true|default
+- u-line-clamp-2||display: -webkit-box; line-clamp: var(--u-line-clamp-2, 2); -webkit-line-clamp: var(--u-line-clamp-2, 2); -webkit-box-orient: vertical; overflow: hidden;|Limits text to 2 lines with ellipsis|true|default
+- u-line-clamp-3||display: -webkit-box; line-clamp: var(--u-line-clamp-3, 3); -webkit-line-clamp: var(--u-line-clamp-3, 3); -webkit-box-orient: vertical; overflow: hidden;|Limits text to 3 lines with ellipsis|true|default
+- u-line-clamp-4||display: -webkit-box; line-clamp: var(--u-line-clamp-4, 4); -webkit-line-clamp: var(--u-line-clamp-4, 4); -webkit-box-orient: vertical; overflow: hidden;|Limits text to 4 lines with ellipsis|true|default
+- u-line-clamp-5||display: -webkit-box; line-clamp: var(--u-line-clamp-5, 5); -webkit-line-clamp: var(--u-line-clamp-5, 5); -webkit-box-orient: vertical; overflow: hidden;|Limits text to 5 lines with ellipsis|true|default
+- u-font-mono||font-family: var(--u-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);|Sets font to monospace system font stack|false|default
+- u-font-sans||font-family: var(--u-font-family-sans, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji");|Sets font to sans-serif system font stack|false|default
+- u-font-serif||font-family: var(--u-font-family-serif, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif);|Sets font to serif system font stack|false|default
+- u-text-2xl||font-size: var(--u-font-size-2xl, 1.5rem); line-height: var(--u-line-height-2xl, 2rem);|Sets font size to 2x large (1.5rem)|true|default
+- u-text-3xl||font-size: var(--u-font-size-3xl, 1.875rem); line-height: var(--u-line-height-3xl, 2.25rem);|Sets font size to 3x large (1.875rem)|true|default
+- u-text-4xl||font-size: var(--u-font-size-4xl, 2.25rem); line-height: var(--u-line-height-4xl, 2.5rem);|Sets font size to 4x large (2.25rem)|true|default
+- u-text-lg||font-size: var(--u-font-size-lg, 1.125rem); line-height: var(--u-line-height-lg, 1.75rem);|Sets font size to large (1.125rem)|true|default
+- u-text-md||font-size: var(--u-font-size-md, 1rem); line-height: var(--u-line-height-md, 1.5rem);|Sets font size to medium (1rem)|true|default
+- u-text-sm||font-size: var(--u-font-size-sm, .875rem); line-height: var(--u-line-height-sm, 1.25rem);|Sets font size to small (0.875rem)|true|default
+- u-text-xl||font-size: var(--u-font-size-xl, 1.25rem); line-height: var(--u-line-height-xl, 1.75rem);|Sets font size to extra large (1.25rem)|true|default
+- u-text-xs||font-size: var(--u-font-size-xs, .75rem); line-height: var(--u-line-height-xs, 1rem);|Sets font size to extra small (0.75rem)|true|default
+- u-text-xxs||font-size: var(--u-font-size-xxs, .5rem); line-height: var(--u-line-height-xxs, .75rem);|Sets font-size via font-size-xxs (0.5rem fallback); pairs line-height via line-height-tight (1.25 fallback)|true|default
+- u-font-style-italic||font-style: italic;|Sets font style to italic|true|default
+- u-font-style-normal||font-style: normal;|Sets font style to normal (removes italic)|true|default
+- u-font-black||font-weight: var(--u-font-weight-black, 900);|Sets font weight to black (900)|true|default
+- u-font-bold||font-weight: var(--u-font-weight-bold, 700);|Sets font weight to bold (700)|true|default
+- u-font-light||font-weight: var(--u-font-weight-light, 300);|Sets font weight to light (300)|true|default
+- u-font-normal||font-weight: var(--u-font-weight-normal, 400);|Sets font weight to normal (400)|true|default
+- u-font-semibold|u-font-medium|font-weight: var(--u-font-weight-semibold, 500);|Sets font weight to semibold (500)|true|default
+- u-font-thin||font-weight: var(--u-font-weight-thin, 100);|Sets font weight to thin (100)|true|default
+- u-hyphens-auto||hyphens: auto;|Enables automatic hyphenation|true|default
+- u-hyphens-manual||hyphens: manual;|Uses manual hyphenation (only at explicit hyphenation points)|true|default
+- u-hyphens-none||hyphens: none;|Disables automatic hyphenation|true|default
+- u-leading-loose||line-height: var(--u-line-height-loose, 2);|Sets loose line height (2)|true|default
+- u-leading-none||line-height: var(--u-line-height-none, 1);|Sets line height to 1 (no additional spacing)|true|default
+- u-leading-normal||line-height: var(--u-line-height-normal, 1.5);|Sets normal line height (1.5)|true|default
+- u-leading-relaxed||line-height: var(--u-line-height-relaxed, 1.625);|Sets relaxed line height (1.625)|true|default
+- u-leading-snug||line-height: var(--u-line-height-snug, 1.375);|Sets snug line height (1.375)|true|default
+- u-leading-tight||line-height: var(--u-line-height-tight, 1.25);|Sets tight line height (1.25)|true|default
+- u-truncate||overflow: hidden; text-overflow: ellipsis; white-space: nowrap;|Truncates single-line text with ellipsis|true|default
+- u-wrap-anywhere||overflow-wrap: anywhere;|Allows breaking within words at any point|true|default
+- u-wrap-break-word||overflow-wrap: break-word;|Breaks long words to prevent overflow|true|default
+- u-wrap-normal||overflow-wrap: normal;|Normal word wrapping behavior|true|default
+- u-text-center|u-text-align-center,u-textCenter,u-tC|text-align: center;|Centers text horizontally|true|default
+- u-text-end|u-text-align-end,u-text-align-right,u-text-right,u-textRight,u-tR,u-textEnd,u-tE|text-align: end;|Aligns text to the end (LTR: right, RTL: left)|true|default
+- u-text-justify||text-align: justify;|Justifies text to fill the width|true|default
+- u-text-start|u-text-align-start,u-text-align-left,u-text-left,u-textLeft,u-tL,u-textStart,u-tS|text-align: start;|Aligns text to the start (LTR: left, RTL: right)|true|default
+- u-no-underline|u-text-decoration-none|text-decoration: none;|Removes text decoration|true|default
+- u-line-through|u-text-decoration-line-through|text-decoration-line: line-through;|Adds line-through (strikethrough) decoration|true|default
+- u-underline|u-text-decoration-underline|text-decoration-line: underline;|Adds underline decoration|true|default
+- u-capitalize||text-transform: capitalize;|Capitalizes the first letter of each word|true|default
+- u-lowercase||text-transform: lowercase;|Converts text to lowercase|true|default
+- u-normal-case||text-transform: none;|Removes text transformation|true|default
+- u-uppercase||text-transform: uppercase;|Converts text to uppercase|true|default
+- u-white-space-normal||white-space: normal;|Normal whitespace handling (collapse spaces, wrap text)|true|default
+- u-white-space-nowrap||white-space: nowrap;|Prevents text wrapping and preserves spaces|true|default
+- u-white-space-pre||white-space: pre;|Preserves whitespace exactly as written|true|default
+- u-white-space-pre-line||white-space: pre-line;|Preserves line breaks, collapses other whitespace|true|default
+- u-white-space-pre-wrap||white-space: pre-wrap;|Preserves whitespace and line breaks, allows wrapping|true|default
+- u-break-all||word-break: break-all;|Breaks words at any character to prevent overflow|true|default
+- u-break-keep||word-break: keep-all;|Prevents word breaking|true|default
+- u-break-normal||word-break: normal;|Uses default word breaking rules|true|default

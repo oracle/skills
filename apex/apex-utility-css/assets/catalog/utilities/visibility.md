@@ -1,0 +1,2 @@
+- u-invisible||visibility: hidden;|Hides element but maintains space in layout|true|default
+- u-visible||visibility: visible;|Makes element visible (default state)|true|default
