@@ -2,17 +2,20 @@
 
 - componentType: `tableLookup`
 - identifierRequired: true
-- appliesWhen: `legacyDataLoadDefinition[validation.skipValidation] = N`
+- identifierProperty: `columnName`
+- appliesWhen: `legacyDataLoadDefinition[validation.skipValidation] = false`
 
 ## Properties
 
-### lookup
-
-- `returnColumn` — `<STRING>`; —; Yes; —; —; —; —;
-
 ### identification (direct group)
 
-- `columnName` — `<STRING>`; —; Yes; —; —; —; —;
+- `columnName` — `<STRING>`; —; Yes; —; —; declarationIdentifier; —;
+
+### source
+
+- `tableOwner` — `<STRING>`; —; No; —; —; —; —;
+- `tableName` — `<STRING>`; —; Yes; —; —; maxLength=128; —;
+- `whereClause` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=sql, maxLength=4000; —;
 
 ### compareUploadWith
 
@@ -20,17 +23,14 @@
 - `column2` — `<STRING>`; —; No; —; —; —; —;
 - `column3` — `<STRING>`; —; No; —; —; —; —;
 
-### advanced
+### lookup
 
-- `insertNewValue` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
+- `returnColumn` — `<STRING>`; —; Yes; —; —; —; —;
 
 ### error
 
-- `errorMessage` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `errorMessage` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
 
-### source
+### advanced
 
-- `tableOwner` — `<STRING>`; —; No; —; —; —; —;
-- `tableName` — `<STRING>`; —; Yes; —; —; maxLength=128; —;
-- `whereClause` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `insertNewValue` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;

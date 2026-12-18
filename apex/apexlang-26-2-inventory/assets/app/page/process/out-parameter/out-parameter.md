@@ -8,10 +8,9 @@
 
 ### identification (direct group)
 
-- `name` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
 - `parameterId` — `<STRING>`; —; Yes; —; —; —; —;
+- `name` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
 
 ### parameter
 
-- `items` — `<STRING>`; —; No; —; —; textCase=UPPER; —;
-
+- `items` — `<STRING>`; —; No; —; —; acceptsArray, textCase=UPPER; —;

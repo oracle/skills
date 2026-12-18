@@ -1,0 +1,76 @@
+- u-border-block-end||border-block-end-width: var(--u-border-w-1, .0625rem); border-block-end-style: solid;|Sets block-end border width (bottom in horizontal writing modes)|false|default
+- u-border-block-end-0|u-border-bottom-0,u-border-bottom-none|border-block-end-width: 0;|Removes block-end border|false|default
+- u-border-block-end-1|u-border-bottom-1|border-block-end-width: var(--u-border-w-1, .0625rem); border-block-end-style: solid;|Sets block-end border width to 1 unit|false|default
+- u-border-block-end-2|u-border-bottom-2|border-block-end-width: var(--u-border-w-2, .125rem); border-block-end-style: solid;|Sets block-end border width to 2 units|false|default
+- u-border-block-end-4|u-border-bottom-4|border-block-end-width: var(--u-border-w-4, .25rem); border-block-end-style: solid;|Sets block-end border width to 4 units|false|default
+- u-border-bottom||border-block-end-width: var(--u-border-w-1, .0625rem); border-block-end-style: solid;|Sets bottom border width (physical alias)|false|default
+- u-border-block-start||border-block-start-width: var(--u-border-w-1, .0625rem); border-block-start-style: solid;|Sets block-start border width (top in horizontal writing modes)|false|default
+- u-border-block-start-0|u-border-top-0,u-border-top-none|border-block-start-width: 0;|Removes block-start border|false|default
+- u-border-block-start-1|u-border-top-1|border-block-start-width: var(--u-border-w-1, .0625rem); border-block-start-style: solid;|Sets block-start border width to 1 unit|false|default
+- u-border-block-start-2|u-border-top-2|border-block-start-width: var(--u-border-w-2, .125rem); border-block-start-style: solid;|Sets block-start border width to 2 units|false|default
+- u-border-block-start-4|u-border-top-4|border-block-start-width: var(--u-border-w-4, .25rem); border-block-start-style: solid;|Sets block-start border width to 4 units|false|default
+- u-border-top||border-block-start-width: var(--u-border-w-1, .0625rem); border-block-start-style: solid;|Sets top border width (physical alias)|false|compat||Legacy compatibility for existing APEX markup.
+- u-border-block||border-block-width: var(--u-border-w-1, .0625rem); border-block-style: solid;|Sets block axis border width (top and bottom in horizontal writing modes)|false|compat||Legacy compatibility for existing APEX markup.
+- u-border-block-0|u-border-block-none|border-block-width: 0;|Removes block axis borders|false|default
+- u-border-block-1||border-block-width: var(--u-border-w-1, .0625rem); border-block-style: solid;|Sets block axis border width to 1 unit|false|default
+- u-border-block-2||border-block-width: var(--u-border-w-2, .125rem); border-block-style: solid;|Sets block axis border width to 2 units|false|default
+- u-border-block-4||border-block-width: var(--u-border-w-4, .25rem); border-block-style: solid;|Sets block axis border width to 4 units|false|default
+- u-border-block-thin||border-block-width: var(--u-border-w-1, .0625rem); border-block-style: solid;|Sets thin block axis border width|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-br|u-border-bottom-right|border-end-end-radius: var(--u-radius-md, .5rem);|Rounds bottom-right corner (physical)|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-br-0|u-rounded-bottom-right-none,u-border-bottom-right-none|border-end-end-radius: 0;|Removes rounding on the bottom-right corner|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-bl|u-border-bottom-left|border-end-start-radius: var(--u-radius-md, .5rem);|Rounds bottom-left corner (physical)|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-bl-0|u-rounded-bottom-left-none,u-border-bottom-left-none|border-end-start-radius: 0;|Removes rounding on the bottom-left corner|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-block-end|u-rounded-bottom|border-end-start-radius: var(--u-radius-md, .5rem); border-end-end-radius: var(--u-radius-md, .5rem);|Rounds block-end edge corners|false|compat||Legacy compatibility for existing APEX markup.
+- u-border-inline-end||border-inline-end-width: var(--u-border-w-1, .0625rem); border-inline-end-style: solid;|Sets inline-end border width (right in horizontal LTR writing modes)|false|default
+- u-border-inline-end-0|u-border-right-0,u-border-right-none|border-inline-end-width: 0;|Removes inline-end border|false|default
+- u-border-inline-end-1|u-border-right-1|border-inline-end-width: var(--u-border-w-1, .0625rem); border-inline-end-style: solid;|Sets inline-end border width to 1 unit|false|default
+- u-border-inline-end-2|u-border-right-2|border-inline-end-width: var(--u-border-w-2, .125rem); border-inline-end-style: solid;|Sets inline-end border width to 2 units|false|default
+- u-border-inline-end-4|u-border-right-4|border-inline-end-width: var(--u-border-w-4, .25rem); border-inline-end-style: solid;|Sets inline-end border width to 4 units|false|default
+- u-border-right||border-inline-end-width: var(--u-border-w-1, .0625rem); border-inline-end-style: solid;|Sets right border width (physical alias)|false|default
+- u-border-inline-start||border-inline-start-width: var(--u-border-w-1, .0625rem); border-inline-start-style: solid;|Sets inline-start border width (left in horizontal LTR writing modes)|false|default
+- u-border-inline-start-0|u-border-left-0,u-border-left-none|border-inline-start-width: 0;|Removes inline-start border|false|default
+- u-border-inline-start-1|u-border-left-1|border-inline-start-width: var(--u-border-w-1, .0625rem); border-inline-start-style: solid;|Sets inline-start border width to 1 unit|false|default
+- u-border-inline-start-2|u-border-left-2|border-inline-start-width: var(--u-border-w-2, .125rem); border-inline-start-style: solid;|Sets inline-start border width to 2 units|false|default
+- u-border-inline-start-4|u-border-left-4|border-inline-start-width: var(--u-border-w-4, .25rem); border-inline-start-style: solid;|Sets inline-start border width to 4 units|false|default
+- u-border-left||border-inline-start-width: var(--u-border-w-1, .0625rem); border-inline-start-style: solid;|Sets left border width (physical alias)|false|default
+- u-border-inline||border-inline-width: var(--u-border-w-1, .0625rem); border-inline-style: solid;|Sets inline axis border width (left and right in horizontal writing modes)|false|default
+- u-border-inline-0|u-border-inline-none|border-inline-width: 0;|Removes inline axis borders|false|default
+- u-border-inline-1||border-inline-width: var(--u-border-w-1, .0625rem); border-inline-style: solid;|Sets inline axis border width to 1 unit|false|default
+- u-border-inline-2||border-inline-width: var(--u-border-w-2, .125rem); border-inline-style: solid;|Sets inline axis border width to 2 units|false|default
+- u-border-inline-4||border-inline-width: var(--u-border-w-4, .25rem); border-inline-style: solid;|Sets inline axis border width to 4 units|false|default
+- u-border-inline-md||border-inline-width: var(--u-border-w-2, .125rem); border-inline-style: solid;|Sets medium inline axis border width|false|default
+- u-border-inline-thin||border-inline-width: var(--u-border-w-1, .0625rem); border-inline-style: solid;|Sets thin inline axis border width|false|default
+- u-rounded-2xl||border-radius: var(--u-radius-2xl, 1.5rem);|Sets 2x extra large border radius|false|default
+- u-rounded-3xl||border-radius: var(--u-radius-3xl, 2rem);|Sets 3x extra large border radius|false|default
+- u-rounded-full|u-rounded-circle|border-radius: var(--u-radius-full, 624.9375rem);|Sets fully rounded border radius (circle/ellipse)|false|default
+- u-rounded-lg||border-radius: var(--u-radius-lg, .75rem);|Sets large border radius|false|default
+- u-rounded-md||border-radius: var(--u-radius-md, .5rem);|Sets medium border radius|false|default
+- u-rounded-none|u-border-radius-none|border-radius: 0;|Removes border radius (square corners)|false|default
+- u-rounded-sm||border-radius: var(--u-radius-sm, .25rem);|Sets small border radius|false|default
+- u-rounded-xl||border-radius: var(--u-radius-xl, 1rem);|Sets extra large border radius|false|default
+- u-rounded-xs||border-radius: var(--u-radius-xs, .125rem);|Sets extra small border radius|false|default
+- u-rounded-inline-end|u-rounded-right|border-start-end-radius: var(--u-radius-md, .5rem); border-end-end-radius: var(--u-radius-md, .5rem);|Rounds inline-end edge corners|false|default
+- u-rounded-tr|u-border-top-right|border-start-end-radius: var(--u-radius-md, .5rem);|Rounds top-right corner (physical)|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-tr-0|u-rounded-top-right-none|border-start-end-radius: 0;|Removes rounding on the top-right corner|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-block-start|u-rounded-top|border-start-start-radius: var(--u-radius-md, .5rem); border-start-end-radius: var(--u-radius-md, .5rem);|Rounds block-start edge corners|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-inline-start|u-rounded-left|border-start-start-radius: var(--u-radius-md, .5rem); border-end-start-radius: var(--u-radius-md, .5rem);|Rounds inline-start edge corners|false|default
+- u-rounded-tl|u-border-top-left|border-start-start-radius: var(--u-radius-md, .5rem);|Rounds top-left corner (physical)|false|compat||Legacy compatibility for existing APEX markup.
+- u-rounded-tl-0|u-rounded-top-left-none|border-start-start-radius: 0;|Removes rounding on the top-left corner|false|compat||Legacy compatibility for existing APEX markup.
+- u-border-style-dashed|u-border-dashed|border-style: dashed;|Sets border style to dashed|false|default
+- u-border-style-dotted|u-border-dotted|border-style: dotted;|Sets border style to dotted|false|default
+- u-border-style-double|u-border-double|border-style: double;|Sets border style to double|false|default
+- u-border-style-none||border-style: none;|Removes border style|false|default
+- u-border-style-solid|u-border-solid|border-style: solid;|Sets border style to solid|false|default
+- u-border|u-border-sm,u-border-thin|border-width: var(--u-border-w-1, .0625rem); border-style: solid;|Sets default border width using token with fallback|false|default
+- u-border-0||border-width: 0;|Removes border (0 width)|false|default
+- u-border-1||border-width: var(--u-border-w-1, .0625rem); border-style: solid;|Sets border width to 1 unit (0.0625rem)|false|default
+- u-border-2||border-width: var(--u-border-w-2, .125rem); border-style: solid;|Sets border width to 2 units (0.125rem)|false|default
+- u-border-4||border-width: var(--u-border-w-4, .25rem); border-style: solid;|Sets border width to 4 units (0.25rem)|false|default
+- u-border-lg||border-width: var(--u-border-w-4, .25rem); border-style: solid;|Sets large border width|false|default
+- u-border-md||border-width: var(--u-border-w-2, .125rem); border-style: solid;|Sets medium border width|false|default
+- u-corner-shape-bevel|u-corner-bevel|corner-shape: bevel;|Sets all corners to beveled corner-shape|false|default
+- u-corner-shape-notch|u-corner-notch|corner-shape: notch;|Sets all corners to notched corner-shape|false|default
+- u-corner-shape-round|u-corner-round|corner-shape: round;|Sets all corners to the default rounded corner-shape|false|default
+- u-corner-shape-scoop|u-corner-scoop|corner-shape: scoop;|Sets all corners to scooped corner-shape|false|default
+- u-corner-shape-square|u-corner-square|corner-shape: square;|Sets all corners to square via corner-shape|false|default
+- u-corner-shape-squircle|u-corner-squircle|corner-shape: squircle;|Sets all corners to squircle corner-shape|false|default

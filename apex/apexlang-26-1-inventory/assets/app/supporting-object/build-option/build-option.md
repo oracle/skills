@@ -9,4 +9,3 @@
 ### config (direct group)
 
 - `buildOption` — `<@buildOption>`; —; Yes; —; —; lovType=COMPONENT; —;
-

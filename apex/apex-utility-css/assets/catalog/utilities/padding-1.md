@@ -1,0 +1,31 @@
+- u-padding-0|u-p-0,u-padding-none|padding: 0;|Removes all padding|true|extended|||sm:u-padding-0,md:u-padding-0,lg:u-padding-0,xl:u-padding-0,xxl:u-padding-0
+- u-padding-0_5|u-p-0_5|padding: var(--u-space-0_5, .125rem);|Sets all sides padding via space-0_5 token (0.125rem fallback)|true|extended|||sm:u-padding-0_5,md:u-padding-0_5,lg:u-padding-0_5,xl:u-padding-0_5,xxl:u-padding-0_5
+- u-padding-1|u-p-1|padding: var(--u-space-1, .25rem);|Sets padding to 0.25rem on all sides|true|extended|||sm:u-padding-1,md:u-padding-1,lg:u-padding-1,xl:u-padding-1,xxl:u-padding-1
+- u-padding-10|u-p-10|padding: var(--u-space-10, 2.5rem);|Sets all sides padding via space-10 token (2.5rem fallback)|true|extended|||sm:u-padding-10,md:u-padding-10,lg:u-padding-10,xl:u-padding-10,xxl:u-padding-10
+- u-padding-11|u-p-11|padding: var(--u-space-11, 2.75rem);|Sets all sides padding via space-11 token (2.75rem fallback)|true|extended|||sm:u-padding-11,md:u-padding-11,lg:u-padding-11,xl:u-padding-11,xxl:u-padding-11
+- u-padding-12|u-p-12|padding: var(--u-space-12, 3rem);|Sets padding to 3rem on all sides|true|extended|||sm:u-padding-12,md:u-padding-12,lg:u-padding-12,xl:u-padding-12,xxl:u-padding-12
+- u-padding-14|u-p-14|padding: var(--u-space-14, 3.5rem);|Sets all sides padding via space-14 token (3.5rem fallback)|true|extended|||sm:u-padding-14,md:u-padding-14,lg:u-padding-14,xl:u-padding-14,xxl:u-padding-14
+- u-padding-16|u-p-16|padding: var(--u-space-16, 4rem);|Sets padding to 4rem on all sides|true|extended|||sm:u-padding-16,md:u-padding-16,lg:u-padding-16,xl:u-padding-16,xxl:u-padding-16
+- u-padding-1_5|u-p-1_5|padding: var(--u-space-1_5, .375rem);|Sets all sides padding via space-1_5 token (0.375rem fallback)|true|extended|||sm:u-padding-1_5,md:u-padding-1_5,lg:u-padding-1_5,xl:u-padding-1_5,xxl:u-padding-1_5
+- u-padding-2|u-p-2|padding: var(--u-space-2, .5rem);|Sets padding to 0.5rem on all sides|true|extended|||sm:u-padding-2,md:u-padding-2,lg:u-padding-2,xl:u-padding-2,xxl:u-padding-2
+- u-padding-20|u-p-20|padding: var(--u-space-20, 5rem);|Sets all sides padding via space-20 token (5rem fallback)|true|extended|||sm:u-padding-20,md:u-padding-20,lg:u-padding-20,xl:u-padding-20,xxl:u-padding-20
+- u-padding-24|u-p-24|padding: var(--u-space-24, 6rem);|Sets padding to 6rem on all sides|true|extended|||sm:u-padding-24,md:u-padding-24,lg:u-padding-24,xl:u-padding-24,xxl:u-padding-24
+- u-padding-28|u-p-28|padding: var(--u-space-28, 7rem);|Sets all sides padding via space-28 token (7rem fallback)|true|extended|||sm:u-padding-28,md:u-padding-28,lg:u-padding-28,xl:u-padding-28,xxl:u-padding-28
+- u-padding-2_5|u-p-2_5|padding: var(--u-space-2_5, .625rem);|Sets all sides padding via space-2_5 token (0.625rem fallback)|true|extended|||sm:u-padding-2_5,md:u-padding-2_5,lg:u-padding-2_5,xl:u-padding-2_5,xxl:u-padding-2_5
+- u-padding-3|u-p-3|padding: var(--u-space-3, .75rem);|Sets padding to 0.75rem on all sides|true|extended|||sm:u-padding-3,md:u-padding-3,lg:u-padding-3,xl:u-padding-3,xxl:u-padding-3
+- u-padding-32|u-p-32|padding: var(--u-space-32, 8rem);|Sets all sides padding via space-32 token (8rem fallback)|true|extended|||sm:u-padding-32,md:u-padding-32,lg:u-padding-32,xl:u-padding-32,xxl:u-padding-32
+- u-padding-36|u-p-36|padding: var(--u-space-36, 9rem);|Sets all sides padding via space-36 token (9rem fallback)|true|extended|||sm:u-padding-36,md:u-padding-36,lg:u-padding-36,xl:u-padding-36,xxl:u-padding-36
+- u-padding-3_5|u-p-3_5|padding: var(--u-space-3_5, .875rem);|Sets all sides padding via space-3_5 token (0.875rem fallback)|true|extended|||sm:u-padding-3_5,md:u-padding-3_5,lg:u-padding-3_5,xl:u-padding-3_5,xxl:u-padding-3_5
+- u-padding-4|u-p-4|padding: var(--u-space-4, 1rem);|Sets padding to 1rem on all sides|true|extended|||sm:u-padding-4,md:u-padding-4,lg:u-padding-4,xl:u-padding-4,xxl:u-padding-4
+- u-padding-40|u-p-40|padding: var(--u-space-40, 10rem);|Sets all sides padding via space-40 token (10rem fallback)|true|extended|||sm:u-padding-40,md:u-padding-40,lg:u-padding-40,xl:u-padding-40,xxl:u-padding-40
+- u-padding-48|u-p-48|padding: var(--u-space-48, 12rem);|Sets all sides padding via space-48 token (12rem fallback)|true|extended|||sm:u-padding-48,md:u-padding-48,lg:u-padding-48,xl:u-padding-48,xxl:u-padding-48
+- u-padding-5|u-p-5|padding: var(--u-space-5, 1.25rem);|Sets all sides padding via space-5 token (1.25rem fallback)|true|extended|||sm:u-padding-5,md:u-padding-5,lg:u-padding-5,xl:u-padding-5,xxl:u-padding-5
+- u-padding-56|u-p-56|padding: var(--u-space-56, 14rem);|Sets all sides padding via space-56 token (14rem fallback)|true|extended|||sm:u-padding-56,md:u-padding-56,lg:u-padding-56,xl:u-padding-56,xxl:u-padding-56
+- u-padding-6|u-p-6|padding: var(--u-space-6, 1.5rem);|Sets padding to 1.5rem on all sides|true|extended|||sm:u-padding-6,md:u-padding-6,lg:u-padding-6,xl:u-padding-6,xxl:u-padding-6
+- u-padding-64|u-p-64|padding: var(--u-space-64, 16rem);|Sets all sides padding via space-64 token (16rem fallback)|true|extended|||sm:u-padding-64,md:u-padding-64,lg:u-padding-64,xl:u-padding-64,xxl:u-padding-64
+- u-padding-7|u-p-7|padding: var(--u-space-7, 1.75rem);|Sets all sides padding via space-7 token (1.75rem fallback)|true|extended|||sm:u-padding-7,md:u-padding-7,lg:u-padding-7,xl:u-padding-7,xxl:u-padding-7
+- u-padding-72|u-p-72|padding: var(--u-space-72, 18rem);|Sets all sides padding via space-72 token (18rem fallback)|true|extended|||sm:u-padding-72,md:u-padding-72,lg:u-padding-72,xl:u-padding-72,xxl:u-padding-72
+- u-padding-8|u-p-8|padding: var(--u-space-8, 2rem);|Sets padding to 2rem on all sides|true|extended|||sm:u-padding-8,md:u-padding-8,lg:u-padding-8,xl:u-padding-8,xxl:u-padding-8
+- u-padding-80|u-p-80|padding: var(--u-space-80, 20rem);|Sets all sides padding via space-80 token (20rem fallback)|true|extended|||sm:u-padding-80,md:u-padding-80,lg:u-padding-80,xl:u-padding-80,xxl:u-padding-80
+- u-padding-9|u-p-9|padding: var(--u-space-9, 2.25rem);|Sets all sides padding via space-9 token (2.25rem fallback)|true|extended|||sm:u-padding-9,md:u-padding-9,lg:u-padding-9,xl:u-padding-9,xxl:u-padding-9
+- u-padding-96|u-p-96|padding: var(--u-space-96, 24rem);|Sets all sides padding via space-96 token (24rem fallback)|true|extended|||sm:u-padding-96,md:u-padding-96,lg:u-padding-96,xl:u-padding-96,xxl:u-padding-96

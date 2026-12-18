@@ -1,0 +1,58 @@
+- u-align-content-around||align-content: space-around;|Distributes flex lines with equal space around each line|true|default
+- u-align-content-between||align-content: space-between;|Distributes flex lines with equal space between them|true|default
+- u-align-content-center||align-content: center;|Centers flex lines along the cross axis|true|default
+- u-align-content-end||align-content: end;|Aligns flex lines to the alignment container's end edge on the cross axis|true|default
+- u-align-content-evenly||align-content: space-evenly;|Distributes flex lines with equal space around and between them|true|default
+- u-align-content-flex-end||align-content: flex-end;|Aligns flex lines to the flex container's cross-end edge|true|default
+- u-align-content-flex-start||align-content: flex-start;|Aligns flex lines to the flex container's cross-start edge|true|default
+- u-align-content-start||align-content: start;|Aligns flex lines to the alignment container's start edge on the cross axis|true|default
+- u-align-items-baseline||align-items: baseline;|Aligns flex items along their baselines|true|default
+- u-align-items-center||align-items: center;|Centers flex items along the cross axis|true|default
+- u-align-items-end||align-items: end;|Aligns flex items to the alignment container's end edge on the cross axis|true|default
+- u-align-items-flex-end||align-items: flex-end;|Aligns flex items to the flex container's cross-end edge|true|default
+- u-align-items-flex-start||align-items: flex-start;|Aligns flex items to the flex container's cross-start edge|true|default
+- u-align-items-start||align-items: start;|Aligns flex items to the alignment container's start edge on the cross axis|true|default
+- u-align-items-stretch||align-items: stretch;|Stretches flex items to fill the cross axis|true|default
+- u-align-self-auto||align-self: auto;|Uses the default alignment specified by align-items|true|default
+- u-align-self-baseline||align-self: baseline;|Aligns the flex item along its baseline|true|default
+- u-align-self-center||align-self: center;|Centers the flex item along the cross axis|true|default
+- u-align-self-end||align-self: end;|Aligns the flex item to the alignment container's end edge on the cross axis|true|default
+- u-align-self-flex-end||align-self: flex-end;|Aligns the flex item to the flex container's cross-end edge|true|default
+- u-align-self-flex-start||align-self: flex-start;|Aligns the flex item to the flex container's cross-start edge|true|default
+- u-align-self-start||align-self: start;|Aligns the flex item to the alignment container's start edge on the cross axis|true|default
+- u-align-self-stretch||align-self: stretch;|Stretches the flex item to fill the cross axis|true|default
+- u-flex-1||flex: 1 1 0%;|Sets flex-grow to 1, flex-shrink to 1, flex-basis to 0%|true|default
+- u-flex-auto|u-flex-item|flex: 1 1 auto;|Sets flex-grow to 1, flex-shrink to 1, flex-basis to auto|true|default
+- u-flex-initial||flex: 0 1 auto;|Sets flex-grow to 0, flex-shrink to 1, flex-basis to auto|true|default
+- u-flex-none||flex: none;|Disables flexing (equivalent to flex: 0 0 auto)|true|default
+- u-flex-basis-0||flex-basis: 0;|Sets flex-basis to 0 (ignores intrinsic content size)|true|default
+- u-flex-basis-1_2||flex-basis: 50%;|Sets flex-basis to 50% of the container width|true|default
+- u-flex-basis-1_3||flex-basis: 33.333%;|Sets flex-basis to approximately 33.333% of the container width|true|default
+- u-flex-basis-1_4||flex-basis: 25%;|Sets flex-basis to 25% of the container width|true|default
+- u-flex-basis-auto||flex-basis: auto;|Sets flex-basis to auto (content-based base size)|true|default
+- u-flex-basis-full|u-basis-100,u-flex-basis-100|flex-basis: 100%;|Sets flex-basis to 100% of the container width|true|default
+- u-flex-col|u-flex-column,u-direction-column,u-flex-direction-column|flex-direction: column;|Arranges flex items vertically from top to bottom|true|default
+- u-flex-col-reverse|u-direction-column-reverse,u-flex-direction-column-reverse|flex-direction: column-reverse;|Arranges flex items vertically from bottom to top|true|default
+- u-flex-row|u-direction-row,u-flex-direction-row|flex-direction: row;|Arranges flex items horizontally from left to right|true|default
+- u-flex-row-reverse|u-direction-row-reverse,u-flex-direction-row-reverse|flex-direction: row-reverse;|Arranges flex items horizontally from right to left|true|default
+- u-grow|u-flex-grow-1|flex-grow: 1;|Allows flex item to grow to fill available space|true|default
+- u-grow-0|u-flex-grow-0|flex-grow: 0;|Prevents flex item from growing|true|default
+- u-shrink|u-flex-shrink-1|flex-shrink: 1;|Allows flex item to shrink if necessary|true|default
+- u-shrink-0|u-flex-shrink-0|flex-shrink: 0;|Prevents flex item from shrinking|true|default
+- u-flex-nowrap|u-flex-wrap-nowrap|flex-wrap: nowrap;|Prevents flex items from wrapping (single line)|true|default
+- u-flex-wrap||flex-wrap: wrap;|Allows flex items to wrap to multiple lines|true|default
+- u-flex-wrap-reverse||flex-wrap: wrap-reverse;|Allows flex items to wrap in reverse order|true|default
+- u-justify-around|u-justify-content-space-around|justify-content: space-around;|Distributes flex items with equal space around each item|true|default
+- u-justify-between|u-justify-content-space-between|justify-content: space-between;|Distributes flex items with equal space between them|true|default
+- u-justify-center|u-justify-content-center|justify-content: center;|Centers items along the main axis|true|default
+- u-justify-end|u-justify-content-end|justify-content: end;|Justifies items at the alignment container's end edge along the main axis|true|default
+- u-justify-evenly||justify-content: space-evenly;|Distributes flex items with equal space around and between them|true|default
+- u-justify-flex-end|u-justify-content-flex-end|justify-content: flex-end;|Justifies items at the flex container's main-end edge|true|default
+- u-justify-flex-start|u-justify-content-flex-start|justify-content: flex-start;|Justifies items at the flex container's main-start edge|true|default
+- u-justify-start|u-justify-content-start|justify-content: start;|Justifies items at the alignment container's start edge along the main axis|true|default
+- u-justify-stretch|u-justify-content-stretch|justify-content: stretch;|Stretches auto-sized grid tracks or multicolumn columns; behaves as flex-start in flexbox.|true|default
+- u-order-1||order: 1;|Sets the item's order to 1|true|default
+- u-order-2||order: 2;|Sets the item's order to 2|true|default
+- u-order-3||order: 3;|Sets the item's order to 3|true|default
+- u-order-4||order: 4;|Sets the item's order to 4|true|default
+- u-order-5||order: 5;|Sets the item's order to 5|true|default

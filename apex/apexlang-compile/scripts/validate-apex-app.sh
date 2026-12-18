@@ -11,8 +11,9 @@ if [[ $# -ne 1 ]]; then
 fi
 
 # Require the caller to explicitly choose the SQLcl binary to run.
-if [[ -z "${SQLCL_BIN:-}" ]]; then
-  echo "SQLCL_BIN must be set to the absolute path of the SQLcl executable." >&2
+SQLCL_BIN=${SQLCL_BIN:-$(command -v sql || true)}
+if [[ -z "$SQLCL_BIN" ]]; then
+  echo "Set SQLCL_BIN to an executable SQLcl, or add sql to PATH." >&2
   exit 2
 fi
 

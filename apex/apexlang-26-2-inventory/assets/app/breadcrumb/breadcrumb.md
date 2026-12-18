@@ -2,6 +2,7 @@
 
 - componentType: `breadcrumb`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `shared-components/breadcrumbs/<filename>.apx`
 
 ## Properties
@@ -12,9 +13,8 @@
 
 ### advanced
 
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255, metadataValidation=`{"regExp":"^[^\t]+$","error":{"en":"Value cannot contain a tab character."}}`; —;
 
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

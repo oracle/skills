@@ -1,0 +1,220 @@
+- size / 1|--u-size-1|0.0625rem
+- size / 10|--u-size-10|0.625rem
+- size / 100|--u-size-100|6.25rem
+- size / 110|--u-size-110|6.875rem
+- size / 112|--u-size-112|7rem
+- size / 12|--u-size-12|0.75rem
+- size / 120|--u-size-120|7.5rem
+- size / 128|--u-size-128|8rem
+- size / 130|--u-size-130|8.125rem
+- size / 14|--u-size-14|0.875rem
+- size / 140|--u-size-140|8.75rem
+- size / 144|--u-size-144|9rem
+- size / 150|--u-size-150|9.375rem
+- size / 16|--u-size-16|1rem
+- size / 160|--u-size-160|10rem
+- size / 170|--u-size-170|10.625rem
+- size / 176|--u-size-176|11rem
+- size / 180|--u-size-180|11.25rem
+- size / 190|--u-size-190|11.875rem
+- size / 192|--u-size-192|12rem
+- size / 196|--u-size-196|12.25rem
+- size / 2|--u-size-2|0.125rem
+- size / 20|--u-size-20|1.25rem
+- size / 200|--u-size-200|12.5rem
+- size / 210|--u-size-210|13.125rem
+- size / 22|--u-size-22|1.375rem
+- size / 220|--u-size-220|13.75rem
+- size / 230|--u-size-230|14.375rem
+- size / 24|--u-size-24|1.5rem
+- size / 240|--u-size-240|15rem
+- size / 250|--u-size-250|15.625rem
+- size / 26|--u-size-26|1.625rem
+- size / 260|--u-size-260|16.25rem
+- size / 270|--u-size-270|16.875rem
+- size / 28|--u-size-28|1.75rem
+- size / 280|--u-size-280|17.5rem
+- size / 290|--u-size-290|18.125rem
+- size / 30|--u-size-30|1.875rem
+- size / 300|--u-size-300|18.75rem
+- size / 310|--u-size-310|19.375rem
+- size / 32|--u-size-32|2rem
+- size / 320|--u-size-320|20rem
+- size / 330|--u-size-330|20.625rem
+- size / 34|--u-size-34|2.125rem
+- size / 340|--u-size-340|21.25rem
+- size / 350|--u-size-350|21.875rem
+- size / 36|--u-size-36|2.25rem
+- size / 360|--u-size-360|22.5rem
+- size / 370|--u-size-370|23.125rem
+- size / 38|--u-size-38|2.375rem
+- size / 380|--u-size-380|23.75rem
+- size / 390|--u-size-390|24.375rem
+- size / 4|--u-size-4|0.25rem
+- size / 40|--u-size-40|2.5rem
+- size / 400|--u-size-400|25rem
+- size / 410|--u-size-410|25.625rem
+- size / 420|--u-size-420|26.25rem
+- size / 430|--u-size-430|26.875rem
+- size / 440|--u-size-440|27.5rem
+- size / 450|--u-size-450|28.125rem
+- size / 460|--u-size-460|28.75rem
+- size / 470|--u-size-470|29.375rem
+- size / 48|--u-size-48|3rem
+- size / 480|--u-size-480|30rem
+- size / 490|--u-size-490|30.625rem
+- size / 50|--u-size-50|3.125rem
+- size / 500|--u-size-500|31.25rem
+- size / 510|--u-size-510|31.875rem
+- size / 520|--u-size-520|32.5rem
+- size / 530|--u-size-530|33.125rem
+- size / 540|--u-size-540|33.75rem
+- size / 550|--u-size-550|34.375rem
+- size / 560|--u-size-560|35rem
+- size / 570|--u-size-570|35.625rem
+- size / 580|--u-size-580|36.25rem
+- size / 590|--u-size-590|36.875rem
+- size / 6|--u-size-6|0.375rem
+- size / 60|--u-size-60|3.75rem
+- size / 600|--u-size-600|37.5rem
+- size / 610|--u-size-610|38.125rem
+- size / 620|--u-size-620|38.75rem
+- size / 630|--u-size-630|39.375rem
+- size / 64|--u-size-64|4rem
+- size / 640|--u-size-640|40rem
+- size / 650|--u-size-650|40.625rem
+- size / 660|--u-size-660|41.25rem
+- size / 670|--u-size-670|41.875rem
+- size / 680|--u-size-680|42.5rem
+- size / 690|--u-size-690|43.125rem
+- size / 70|--u-size-70|4.375rem
+- size / 700|--u-size-700|43.75rem
+- size / 710|--u-size-710|44.375rem
+- size / 720|--u-size-720|45rem
+- size / 730|--u-size-730|45.625rem
+- size / 740|--u-size-740|46.25rem
+- size / 750|--u-size-750|46.875rem
+- size / 760|--u-size-760|47.5rem
+- size / 770|--u-size-770|48.125rem
+- size / 780|--u-size-780|48.75rem
+- size / 790|--u-size-790|49.375rem
+- size / 8|--u-size-8|0.5rem
+- size / 80|--u-size-80|5rem
+- size / 800|--u-size-800|50rem
+- size / 90|--u-size-90|5.625rem
+- size / 96|--u-size-96|6rem
+- size / col-lg|--u-size-col-lg|24rem
+- size / col-md|--u-size-col-md|20rem
+- size / col-sm|--u-size-col-sm|16rem
+- size / col-xl|--u-size-col-xl|28rem
+- size / max-2xl|--u-size-max-2xl|42rem
+- size / max-lg|--u-size-max-lg|32rem
+- size / max-md|--u-size-max-md|28rem
+- size / max-sm|--u-size-max-sm|24rem
+- size / max-xl|--u-size-max-xl|36rem
+- size / max-xs|--u-size-max-xs|20rem
+- size / min|--u-size-min|10rem
+- size / px|--u-size-px|1px
+- size / screen-h|--u-size-screen-h|100dvh
+- size / screen-w|--u-size-screen-w|100dvw
+- spacing / 0|--u-space-0|0rem
+- spacing / 0_5|--u-space-0_5|0.125rem
+- spacing / 1|--u-space-1|0.25rem
+- spacing / 10|--u-space-10|2.5rem
+- spacing / 11|--u-space-11|2.75rem
+- spacing / 12|--u-space-12|3rem
+- spacing / 14|--u-space-14|3.5rem
+- spacing / 16|--u-space-16|4rem
+- spacing / 1_5|--u-space-1_5|0.375rem
+- spacing / 2|--u-space-2|0.5rem
+- spacing / 20|--u-space-20|5rem
+- spacing / 24|--u-space-24|6rem
+- spacing / 28|--u-space-28|7rem
+- spacing / 2_5|--u-space-2_5|0.625rem
+- spacing / 3|--u-space-3|0.75rem
+- spacing / 32|--u-space-32|8rem
+- spacing / 36|--u-space-36|9rem
+- spacing / 3_5|--u-space-3_5|0.875rem
+- spacing / 4|--u-space-4|1rem
+- spacing / 40|--u-space-40|10rem
+- spacing / 48|--u-space-48|12rem
+- spacing / 5|--u-space-5|1.25rem
+- spacing / 56|--u-space-56|14rem
+- spacing / 6|--u-space-6|1.5rem
+- spacing / 64|--u-space-64|16rem
+- spacing / 7|--u-space-7|1.75rem
+- spacing / 72|--u-space-72|18rem
+- spacing / 8|--u-space-8|2rem
+- spacing / 80|--u-space-80|20rem
+- spacing / 9|--u-space-9|2.25rem
+- spacing / 96|--u-space-96|24rem
+- spacing / px|--u-space-px|1px
+- state-danger-background-low|--u-state-danger-background-low|#fff1ef
+- state-danger-background-strong|--u-state-danger-background-strong|#d63b25
+- state-danger-background-subtle|--u-state-danger-background-subtle|#ff9d90
+- state-danger-border|--u-state-danger-border|rgba(22, 21, 19, .08)
+- state-danger-icon|--u-state-danger-icon|#d63b25
+- state-danger-text|--u-state-danger-text|#a22c1c
+- state-info-background-low|--u-state-info-background-low|#edf6f9
+- state-info-background-strong|--u-state-info-background-strong|#227e9e
+- state-info-background-subtle|--u-state-info-background-subtle|#8fbfd0
+- state-info-border|--u-state-info-border|rgba(22, 21, 19, .08)
+- state-info-icon|--u-state-info-icon|#227e9e
+- state-info-text|--u-state-info-text|#025e7e
+- state-neutral-background-low|--u-state-neutral-background-low|#F5F4F2
+- state-neutral-background-strong|--u-state-neutral-background-strong|#7a736e
+- state-neutral-background-subtle|--u-state-neutral-background-subtle|#bcb6b1
+- state-neutral-border|--u-state-neutral-border|rgba(22, 21, 19, .08)
+- state-neutral-icon|--u-state-neutral-icon|#7a736e
+- state-neutral-text|--u-state-neutral-text|#312D2A
+- state-success-background-low|--u-state-success-background-low|#ebf8de
+- state-success-background-strong|--u-state-success-background-strong|#508223
+- state-success-background-subtle|--u-state-success-background-subtle|#8ac94f
+- state-success-border|--u-state-success-border|rgba(22, 21, 19, .08)
+- state-success-icon|--u-state-success-icon|#508223
+- state-success-text|--u-state-success-text|#3c601a
+- state-warning-background-low|--u-state-warning-background-low|#fdf2e5
+- state-warning-background-strong|--u-state-warning-background-strong|#ac630c
+- state-warning-background-subtle|--u-state-warning-background-subtle|#f0a957
+- state-warning-border|--u-state-warning-border|rgba(22, 21, 19, .08)
+- state-warning-icon|--u-state-warning-icon|#ac630c
+- state-warning-text|--u-state-warning-text|#814909
+- surface-alt|--u-surface-alt|#F5F4F2
+- surface-base|--u-surface-base|#fff
+- surface-canvas|--u-surface-canvas|#e4e1dd
+- surface-card|--u-surface-card|#fff
+- surface-dialog|--u-surface-dialog|#fff
+- surface-editor|--u-surface-editor|#F1EFED
+- surface-field|--u-surface-field|#fff
+- surface-footer|--u-surface-footer|#F5F4F2
+- surface-header|--u-surface-header|#F1EFED
+- surface-overlay|--u-surface-overlay|#F5F4F2
+- surface-popup|--u-surface-popup|#fff
+- surface-raised|--u-surface-raised|#fff
+- surface-region|--u-surface-region|#FBF9F8
+- surface-scaffold|--u-surface-scaffold|#FBF9F8
+- surface-sidebar|--u-surface-sidebar|#F5F4F2
+- surface-subtle|--u-surface-subtle|#FBF9F8
+- surface-sunken|--u-surface-sunken|#F1EFED
+- surface-toolbar-global|--u-surface-toolbar-global|#F5F4F2
+- surface-toolbar-local|--u-surface-toolbar-local|#FBF9F8
+- text-body|--u-text-body|#161513
+- text-caption|--u-text-caption|rgba(22, 21, 19, .6)
+- text-disabled|--u-text-disabled|rgba(22, 21, 19, .4)
+- text-heading|--u-text-heading|#161513
+- text-inverse-disabled|--u-text-inverse-disabled|hsla(0, 0%, 100%, .4)
+- text-inverse-link|--u-text-inverse-link|#5fa2ba
+- text-inverse-link-active|--u-text-inverse-link-active|#5fa2ba
+- text-inverse-link-hover|--u-text-inverse-link-hover|#5fa2ba
+- text-inverse-muted|--u-text-inverse-muted|hsla(0, 0%, 100%, .6)
+- text-inverse-placeholder|--u-text-inverse-placeholder|hsla(0, 0%, 100%, .5)
+- text-inverse-primary|--u-text-inverse-primary|#fff
+- text-inverse-secondary|--u-text-inverse-secondary|hsla(0, 0%, 100%, .7)
+- text-label|--u-text-label|rgba(22, 21, 19, .7)
+- text-link|--u-text-link|#00688c
+- text-link-active|--u-text-link-active|#00688c
+- text-link-hover|--u-text-link-hover|#00688c
+- text-muted|--u-text-muted|rgba(22, 21, 19, .6)
+- text-placeholder|--u-text-placeholder|rgba(22, 21, 19, .5)
+- text-primary|--u-text-primary|#161513
+- text-secondary|--u-text-secondary|rgba(22, 21, 19, .7)

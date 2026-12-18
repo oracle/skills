@@ -1,0 +1,21 @@
+## Template options
+
+- `u-colors` — Apply Theme Colors; -;
+- Style
+  - `t-BadgeList--circular` — Circular; -;
+  - `t-BadgeList--dash` — Grid; -;
+- Layout
+  - `t-BadgeList--stacked` — Stacked; Stack badges on top of each other;
+  - `t-BadgeList--cols` — 2 Column Grid; Arrange badges in a two column grid;
+  - `t-BadgeList--cols t-BadgeList--3cols` — 3 Column Grid; Arrange badges in a 3 column grid;
+  - `t-BadgeList--cols t-BadgeList--4cols` — 4 Column Grid; Arrange badges in 4 column grid;
+  - `t-BadgeList--cols t-BadgeList--5cols` — 5 Column Grid; Arrange badges in a 5 column grid;
+  - `t-BadgeList--fixed` — Span Horizontally; Span badges horizontally;
+  - `t-BadgeList--float` — Float Items; Float badges to left;
+  - `t-BadgeList--flex` — Flexible Box; Use flexbox to arrange items;
+- Badge Size
+  - `t-BadgeList--small` — 32px; -;
+  - `t-BadgeList--medium` — 48px; -;
+  - `t-BadgeList--large` — 64px; -;
+  - `t-BadgeList--xlarge` — 96px; -;
+  - `t-BadgeList--xxlarge` — 128px; -;

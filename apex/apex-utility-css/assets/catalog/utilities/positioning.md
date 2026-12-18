@@ -1,0 +1,25 @@
+- u-inset-0||inset: 0;|Sets all insets to 0|true|default
+- u-inset-auto||inset: auto;|Sets all insets to auto|true|default
+- u-inset-block-0||inset-block: 0;|Sets block inset to 0|true|default
+- u-inset-block-end-0||inset-block-end: 0;|Positions element at block end (bottom in horizontal writing)|true|default
+- u-inset-block-end-1_2||inset-block-end: var(--u-fr-1_2, 50%);|Positions element at 50% from block end|true|default
+- u-inset-block-end-full||inset-block-end: 100%;|Positions element at block start (top in horizontal writing)|true|default
+- u-sticky-bottom|u-sticky-block-end|inset-block-end: 0; position: sticky;|Makes element stick to the bottom of viewport when scrolling|true|default
+- u-inset-block-start-0||inset-block-start: 0;|Positions element at block start (top in horizontal writing)|true|default
+- u-inset-block-start-1_2||inset-block-start: var(--u-fr-1_2, 50%);|Positions element at 50% from block start|true|default
+- u-inset-block-start-full||inset-block-start: 100%;|Positions element at block end (bottom in horizontal writing)|true|default
+- u-sticky-top|u-sticky-block-start|inset-block-start: 0; position: sticky;|Makes element stick to the top of viewport when scrolling|true|default
+- u-inset-inline-0||inset-inline: 0;|Sets inline inset to 0|true|default
+- u-inset-inline-end-0||inset-inline-end: 0;|Positions element at inline end (right in LTR)|true|default
+- u-inset-inline-end-1_2||inset-inline-end: var(--u-fr-1_2, 50%);|Positions element at 50% from inline end|true|default
+- u-inset-inline-end-full||inset-inline-end: 100%;|Positions element at inline start (left in LTR)|true|default
+- u-sticky-right|u-sticky-inline-end|inset-inline-end: 0; position: sticky;|Makes element stick to the right of viewport when scrolling|true|default
+- u-inset-inline-start-0||inset-inline-start: 0;|Positions element at inline start (left in LTR)|true|default
+- u-inset-inline-start-1_2||inset-inline-start: var(--u-fr-1_2, 50%);|Positions element at 50% from inline start|true|default
+- u-inset-inline-start-full||inset-inline-start: 100%;|Positions element at inline end (right in LTR)|true|default
+- u-sticky-left|u-sticky-inline-start|inset-inline-start: 0; position: sticky;|Makes element stick to the left of viewport when scrolling|true|default
+- u-position-absolute|u-absolute|position: absolute;|Positions element relative to nearest positioned ancestor|true|default
+- u-position-fixed|u-fixed|position: fixed;|Positions element relative to viewport|true|default
+- u-position-relative|u-relative|position: relative;|Positions element relative to its normal position|true|default
+- u-position-static|u-static|position: static;|Default positioning (elements flow in document)|true|default
+- u-position-sticky|u-sticky|position: sticky;|Positions element based on scroll position|true|default

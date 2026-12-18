@@ -1,0 +1,13 @@
+- u-overscroll-none||overscroll-behavior: none;|Prevents scroll chaining in all directions|false|default
+- u-overscroll-x-none||overscroll-behavior-x: none;|Prevents horizontal scroll chaining|false|default
+- u-overscroll-y-none||overscroll-behavior-y: none;|Prevents vertical scroll chaining|false|default
+- u-snap-align-center||scroll-snap-align: center;|Snaps element to the center of scroll container|false|default
+- u-snap-align-end||scroll-snap-align: end;|Snaps element to the end of scroll container|false|default
+- u-snap-align-start||scroll-snap-align: start;|Snaps element to the start of scroll container|false|default
+- u-snap-stop-always||scroll-snap-stop: always;|Forces scroll to stop at each snap point|false|default
+- u-snap-stop-normal||scroll-snap-stop: normal;|Allows scrolling past snap points (default behavior)|false|default
+- u-snap-both||scroll-snap-type: both mandatory;|Enables mandatory scroll snapping in both directions|false|default
+- u-snap-x||scroll-snap-type: x mandatory;|Enables mandatory horizontal scroll snapping|false|default
+- u-snap-y||scroll-snap-type: y mandatory;|Enables mandatory vertical scroll snapping|false|default
+- u-scrollbar-none||scrollbar-width: none;|Hides scrollbars (Firefox)|false|default
+- u-scrollbar-thin||scrollbar-width: thin;|Makes scrollbars thinner (Firefox)|false|default

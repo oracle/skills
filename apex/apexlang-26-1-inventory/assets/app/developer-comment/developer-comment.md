@@ -8,6 +8,5 @@
 
 ### comments (direct group)
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-- `pages` — `<INTEGER>`; —; No; —; —; —; —;
-
+- `pages` — `<INTEGER>`; —; No; —; —; acceptsArray; —;
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

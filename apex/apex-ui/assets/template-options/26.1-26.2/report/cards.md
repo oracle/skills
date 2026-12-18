@@ -1,0 +1,30 @@
+## Template options
+
+- `u-colors` — Apply Theme Colors; -;
+- `t-Cards--displaySubtitle` — Display Subtitle; -;
+- Style — Determines the overall style for the component.
+  - `t-Cards--basic` — Basic; -;
+  - `t-Cards--compact` — Compact; Use this option when you want to show smaller cards.;
+  - `t-Cards--featured force-fa-lg` — Featured; -;
+  - `t-Cards--featured t-Cards--block force-fa-lg` — Block; -;
+- Icons — Controls how to handle icons in the report.
+  - `t-Cards--displayIcons` — Display Icons; -;
+  - `t-Cards--displayInitials` — Display Initials; -;
+- Layout — Determines the layout of Cards in the report.
+  - `t-Cards--cols` — 2 Columns; -;
+  - `t-Cards--3cols` — 3 Columns; -;
+  - `t-Cards--4cols` — 4 Columns; -;
+  - `t-Cards--5cols` — 5 Columns; -;
+  - `t-Cards--float` — Float; -;
+  - `t-Cards--spanHorizontally` — Span Horizontally; -;
+- Body Text — Determines the height of the card body.
+  - `t-Cards--desc-2ln` — 2 Lines; -;
+  - `t-Cards--desc-3ln` — 3 Lines; -;
+  - `t-Cards--desc-4ln` — 4 Lines; -;
+  - `t-Cards--hideBody` — Hidden; This option hides the card body which contains description and subtext.;
+- Icon Shape — Determines the shape of the icon.
+  - `t-Cards--iconsRounded` — Rounded Corners; The icons are displayed within a square with rounded corners.;
+  - `t-Cards--iconsSquare` — Square; The icons are displayed within a square shape.;
+- Animation — Sets the hover and focus animation.
+  - `t-Cards--animColorFill` — Color Fill; -;
+  - `t-Cards--animRaiseCard` — Raise Card; -;

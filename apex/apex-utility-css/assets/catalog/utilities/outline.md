@@ -1,0 +1,5 @@
+- u-outline-offset||outline-offset: var(--u-base-outline-offset, 2px);|Sets outline-offset via base token with fallback (adds space between outline and element edge)|false|default
+- u-outline-dashed||outline-style: dashed;|Sets outline-style to dashed|false|default
+- u-outline-dotted||outline-style: dotted;|Sets outline-style to dotted|false|default
+- u-outline-solid||outline-style: solid;|Sets outline-style to solid|false|default
+- u-outline-none||outline-width: 0; outline-style: none;|Removes the outline (outline-style: none; outline-width: 0). Use only when providing an accessible alternative focus indication|false|default

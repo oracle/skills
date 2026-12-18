@@ -2,7 +2,7 @@
 
 - componentType: `groupByColumn`
 - identifierRequired: false
-- appliesWhen: `savedReport[view.groupBy] = Y` and `region[identification.type] = interactiveReport`
+- appliesWhen: `savedReport[view.groupBy] = true` and `region[identification.type] = interactiveReport`
 
 ## Properties
 
@@ -13,4 +13,3 @@
 ### layout
 
 - `sequence` — `<NUMBER>`; —; Yes; —; —; —; —;
-

@@ -1,0 +1,5 @@
+- u-border-collapse||border-collapse: collapse;|Merges adjacent table cell borders into a single border|false|default
+- u-border-separate||border-collapse: separate;|Keeps table cell borders separate (allows border-spacing)|false|default
+- u-border-spacing-0||border-spacing: 0 0;|Sets border spacing to 0 (only works with border-collapse: separate)|false|default
+- u-table-auto||table-layout: auto;|Table columns sized based on content (default behavior)|false|default
+- u-table-fixed||table-layout: fixed;|Table columns sized based on table width and column widths|false|default

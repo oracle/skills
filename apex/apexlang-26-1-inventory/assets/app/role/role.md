@@ -2,6 +2,7 @@
 
 - componentType: `role`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `shared-components/acl-roles.apx`
 
 ## Properties
@@ -10,15 +11,14 @@
 
 - `name` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
 
-### subscription
+### description
 
-- `master` — `<@role>`; —; No; —; —; lovType=COMPONENT; —;
+- `description` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
 
 ### advanced
 
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
 
-### description
+### subscription
 
-- `description` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `master` — `<@role>`; —; No; —; —; lovType=COMPONENT; —;

@@ -8,22 +8,21 @@
 ### identification (direct group)
 
 - `name` — `<STRING>`; Name of this workflow participant.; Yes; —; —; maxLength=255; —;
-- `type` — `<STRING>`; —; Yes; `OWNER`; `<enum:[owner:"Workflow Owner", admin:"Workflow Administrator"]>`; —; —;
+- `type` — `<STRING>`; —; Yes; `owner`; `<enum:[owner:"Workflow Owner", admin:"Workflow Administrator"]>`; —; —;
 
 ### value
 
-- `type` — `<STRING>`; —; Yes; `STATIC`; `<enum:[staticValue:"Static Value", sqlQuery:"SQL Query", expression:"Expression", functionBody:"Function Body"]>`; —; —;
-- `staticValue` — `<STRING>`; —; Yes; —; —; maxLength=4000; `participant[value.type] = staticValue`;
-- `sqlQuery` — `<STRING>`; —; Yes; —; —; maxLength=4000; `participant[value.type] = sqlQuery`;
-- `language` — `<STRING>`; —; Yes; `PLSQL`; `<enum:[sql:"SQL", plsql:"PL/SQL", javaScript-mle:"JavaScript (MLE)"]>`; —; `participant[value.type] = expression`;
-- `language` — `<STRING>`; —; Yes; `PLSQL`; `<enum:[plsql:"PL/SQL", javaScript-mle:"JavaScript (MLE)"]>`; —; `participant[value.type] = functionBody`;
-- `sqlExpression` — `<STRING>`; —; Yes; —; —; maxLength=4000; `participant[value.type] = expression` and `participant[value.language] = sql`;
-- `plsqlExpression` — `<STRING>`; —; Yes; —; —; maxLength=4000; `participant[value.type] = expression` and `participant[value.language] = plsql`;
-- `javaScriptExpression` — `<STRING>`; —; Yes; —; —; maxLength=4000; `participant[value.type] = expression` and `participant[value.language] = javaScript-mle`;
-- `plsqlFunctionBody` — `<STRING>`; —; Yes; —; —; maxLength=4000; `participant[value.type] = functionBody` and `participant[value.language] = plsql`;
-- `javaScriptFunctionBody` — `<STRING>`; —; Yes; —; —; maxLength=4000; `participant[value.type] = functionBody` and `participant[value.language] = javaScript-mle`;
+- `type` — `<STRING>`; —; Yes; `staticValue`; `<enum:[staticValue:"Static Value", sqlQuery:"SQL Query", expression:"Expression", functionBody:"Function Body"]>`; —; —;
+- `staticValue` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=none, maxLength=4000; `participant[value.type] = staticValue [explicit]`;
+- `sqlQuery` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=sql, maxLength=4000; `participant[value.type] = sqlQuery [explicit]`;
+- `language` — `<STRING>`; —; Yes; `plsql`; `<enum:[sql:"SQL", plsql:"PL/SQL", javaScript-mle:"JavaScript (MLE)"]>`; —; `participant[value.type] = expression [explicit]`;
+- `sqlExpression` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=sql, maxLength=4000; `participant[value.type] = expression [explicit]` and `participant[value.language] = sql [explicit]`;
+- `plsqlExpression` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=plsql, maxLength=4000; `participant[value.type] = expression [explicit]` and `participant[value.language] = plsql [explicit]`;
+- `javaScriptExpression` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=javascript-mle or javascript, maxLength=4000; `participant[value.type] = expression [explicit]` and `participant[value.language] = javaScript-mle [explicit]`;
+- `language` — `<STRING>`; —; Yes; `plsql`; `<enum:[plsql:"PL/SQL", javaScript-mle:"JavaScript (MLE)"]>`; —; `participant[value.type] = functionBody [explicit]`;
+- `plsqlFunctionBody` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=plsql, maxLength=4000; `participant[value.type] = functionBody [explicit]` and `participant[value.language] = plsql [explicit]`;
+- `javaScriptFunctionBody` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=javascript-mle or javascript, maxLength=4000; `participant[value.type] = functionBody [explicit]` and `participant[value.language] = javaScript-mle [explicit]`;
 
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

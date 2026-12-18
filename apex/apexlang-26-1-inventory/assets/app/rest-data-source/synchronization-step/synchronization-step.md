@@ -2,24 +2,24 @@
 
 - componentType: `synchronizationStep`
 - identifierRequired: true
-- appliesWhen: `restDataSource[synchronization.localTableName] = sample`
+- identifierProperty: `staticId`
+- appliesWhen: `restDataSource[synchronization.localTableName] is present`
 
 ## Properties
 
 ### identification (direct group)
 
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
 
 ### execution
 
-- `active` — `<BOOLEAN>`; —; Yes; `Y`; —; —; —;
 - `sequence` — `<NUMBER>`; —; Yes; —; —; —; —;
+- `active` — `<BOOLEAN>`; —; Yes; `true`; —; —; —;
 
 ### externalFilter
 
-- `filter` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `filter` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
 
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

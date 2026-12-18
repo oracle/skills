@@ -20,23 +20,38 @@ Use this sequence when creating or editing an APEXlang application:
 
 1. Start with the application layout and create `application.apx` with an `app` component.
 2. Select a component from this catalog and open its linked document under `assets/`.
-3. Use the document's `componentType` and `identifierRequired` bullets to write the component declaration. Use the documented `filePath` only when the component is the root of its own `.apx` file.
-4. Add the documented properties using their group names. A `(direct group)` is flattened into the component; other groups use `{ ... }`. Complex properties use `property: { ... }`, arrays use `property: [ ... ]`, and nested components use `componentType identifier ( ... )`.
+3. Use the document's `componentType` and identifier guidance to write the component declaration. Use the documented `filePath` only when the component is the root of its own `.apx` file.
+4. Add documented properties using their group names, except a `declarationIdentifier` already supplied in the declaration. A `(direct group)` is flattened into the component; other groups use `{ ... }`. Complex properties use `property: { ... }`, arrays use `property: [ ... ]`, and nested components use `componentType identifier ( ... )`. For every property you emit, including optional properties, read its complete row in the matching group and context: type, description, requiredness, default, enum, constraints, and applicability. If filtering a reference, include the group header and full row; do not rely on property names or partial rows. For nested object fields, also consult their schema or linked reference when available.
 5. Follow the catalog hierarchy for containment. Select `plugin-variants/<plugin-name>` or `template-component/<name>` only after checking the parent or ancestor selector and its applicability condition.
-6. Validate the completed application before deploying it.
+6. Before repeating a component pattern or code template, implement one intended representative in the application tree, or use an existing equivalent in the relevant context, with its required parents, children, and references. Validate that application using the available APEXLang validation workflow and resolve diagnostics affecting the representative before replicating it. Preserve the intended behavior during repair. If validation is unavailable or other errors prevent checking the representative, report the concrete blocker and do not replicate the unverified pattern.
+7. Validate the complete application after replication and before deployment; check per-instance applicability and identifier uniqueness.
 
-Every property, array value, group member, and nested component member must be on its own physical line. Use APEXlang-visible enum values and component references, not internal metadata or display labels.
+Start each property, array value, group member, and nested component member on its own physical line. A fenced multiline value may span lines when the property supports it. Use APEXlang-visible enum values and component references, not internal metadata or display labels.
 
 Use the component document as the source of truth for authoring:
 
 - Use its `componentType` bullet as the APEXlang declaration keyword. The directory name, link text, and node path are routing labels and may differ from that value.
-- Use `identifierRequired` to decide whether the declaration needs an identifier.
-- Treat every property bullet as one property line. Use the documented property name, and use the documented APEXlang enum value rather than its descriptive label.
+- `identifierRequired` is a metadata-based reference constraint, not a parser rule requiring a declaration identifier. Prefer an explicit identifier where needed for references. `identifierProperty` names its backing property; its constraints, including casing, apply to the declaration identifier. When omitting the identifier, check the backing property and defaults and validate the component.
+- Treat property bullets as property lines, except `declarationIdentifier`: its value belongs in the component declaration when an identifier is present. Do not repeat it inside that component. Use documented APEXlang enum values rather than descriptive labels.
 - Treat `filePath` as the location of the component in the application, not as a property to emit inside the component.
 - Treat `appliesWhen` as a selection condition for the component, based on the required parent or ancestor values; it is not an APEXlang property to emit.
 - In an `appliesWhen` or property condition, `component[group.property]` identifies a property on another component. For example, `menu[identification.type]` and `menu[behavior.type]` are different properties even though both are named `type`. Conditions joined by `and` must all be true; alternatives joined by `or` are separate valid choices. Parentheses group choices when an `or` expression is combined with `and`.
 
 For a plugin-specific component, inspect the relevant parent or ancestor component's type property and applicability conditions, then follow the matching `plugin-variants/<plugin-name>` node. For a template component, inspect the relevant parent or ancestor component and current-theme applicability, then follow `template-component/<name>`; its APEXlang plugin value is `themeTemplateComponent/<name>`. The `componentType` bullet in the referenced Markdown file is authoritative.
+
+In a plugin reference, use the main Properties section for the selected plugin. The Properties excluded for this plug-in section preserves property occurrences that compiler-derived rules rule out for this plugin; do not use those occurrences as authoring guidance. A property with the same name may still appear in the main section under a different applicable context. The Required child components section gives minimum counts and compiler-derived conditions; inspect the linked child reference and add children only when the stated condition applies.
+
+Feature names such as `SOURCE_HTML` are compiler metadata, not APEXLang values. A selected plug-in's value is shown when its feature condition is known. General references list known bundled plug-in values and retain the feature condition as an alternative for other matching plug-ins.
+
+`Conditional` requiredness depends on context; inspect `requiredWhen` when present or the unresolved `metadataRequired` rule, then validate. A `FEATURE_IS_REQUIRED` rule means the selected plug-in determines whether the named feature is required. In conditions, `?` marks an unresolved alternative or part of a rule, not a value to emit.
+
+Some feature, negative, or complex metadata conditions cannot be represented completely in the reference. A missing condition does not prove a property is unconditional, and a retained property may still depend on settings or features. Use a release-matched example and validate when applicability is unclear.
+
+[explicit] on a condition means write that property in APEXlang source; a metadata default does not satisfy the compiler's source-presence requirement.
+
+In conditions, `is present` and `is absent` refer to the parameter available to the compiler. Defaults and applicability can affect whether a parameter is present.
+
+complexFields lists nested APEXlang member names, types, defaults, values, requiredness, and applicability. KEY-VALUES members use source-defined mapping keys. In nested conditions, [present] means a value must be available; the compiler may supply a declared default.
 
 # Minimal Application Layout Template
 The following directory tree defines a minimal structure of an APEX application specified in APEXLang. Based on the selected components the structure will be implicitly extended through the definition of the filePaths of the individual components.
@@ -120,6 +135,7 @@ subcontent-array ::= array-quoted-prefix | array-unquoted-content ;
 
 ml-escape ::= "\\```" ;
 
+(* The lexer uses the first unescaped closing triple backtick; a language label may follow the opening fence. *)
 multiline-string ::= "```" { ml-escape | any-code-point } "```" ;
 
 newline ::= gap line-feed ;
@@ -272,15 +288,15 @@ complex-type-subcontent ::=
 
 Use these rules when converting a component reference into APEXlang:
 
-- A property bullet maps to one property line in the form `name: value`.
-- A Markdown group marked `(direct group)` is not emitted as a block. Emit its properties directly, for example `name: Orders`.
+- A property bullet maps to one property line in the form `name: value`, except a `declarationIdentifier` property is supplied by the declaration identifier when present and must not be repeated as a property.
+- A Markdown group marked `(direct group)` is not emitted as a block. Emit its other properties directly, for example `name: Orders` on a region.
 - Any other Markdown group is a property group. Its name has no colon, for example `layout {` followed by its properties.
 - A property documented as `<COMPLEX>` is an object-valued property. Its name has a colon before the opening brace, for example `target: {` followed by its properties.
 - An array-valued property also has a colon, for example `templateOptions: [` followed by one value per line.
 - A nested component is another declaration, such as `region CONTENT (`; it is not a property group or an object.
 - Opening braces and brackets may share the line with their property or group name, but their contents must start on the next line.
-- Every property, array value, and nested member must be on its own physical line. Closing braces, brackets, and component parentheses must be on their own line.
-- A scalar property contains exactly one scalar value on one physical line.
+- Start each property, array value, and nested member on its own physical line. Closing braces, brackets, and component parentheses must be on their own line.
+- A scalar property contains exactly one value. Use one physical line for a normal scalar; a property marked `multiline` also accepts a fenced value spanning multiple lines.
 
 ## Invalid Examples
 
@@ -791,8 +807,14 @@ Read the matching component reference under `assets/` before authoring a compone
 - Each component reference is stored in a slugified directory and file. Use the `componentType` bullet in the referenced Markdown file as the authoritative compiler component type. `plugin-variants/` and `template-component/` are routing categories, not component types.
 - The component reference files use this property format:
   - `name` — `type`; `description`; `Yes|No`; `default`; `<enum:[option:"Description", ...]>`; `constraints`; `nestedCondition`
-  - Yes means required and No means optional. An em dash means the field is not applicable or is omitted. Only fields that apply to a property are included.
+  - Yes means required when applicable; No means optional. Conditional means requiredness depends on metadata or context, and `metadataRequired` preserves that rule. Check the selected context and validate rather than assuming it is optional. A declaration identifier supplies its marked property when present. An em dash means the field is not applicable or is omitted. Fields appear in the listed order, with an em dash for an unavailable or inapplicable value.
   - Enum entries use APEXlang values; descriptions are included when available. Property values follow APEXlang syntax.
+  - `declarationIdentifier` marks the property represented by the component's declaration identifier. Its type and constraints apply to that identifier. Do not repeat it as a property when the identifier is present; when omitted, the property or a default may supply it, subject to validation.
+  - `acceptsArray` means the property also accepts an array of values, written using APEXlang array syntax.
+  - `multiline` means the property supports fenced multiline text. Fence language annotations are optional; when used, choose a documented `fenceLanguage` value. `fenceLanguage=none` means no annotation is allowed.
+  - `metadataValidation` is JSON preserving the compiler metadata's Java regular expression and localized diagnostics. Decode JSON escapes; when the compiler applies a valid expression, it matches the entire normalized string. The expression is authoritative if a diagnostic is less precise. Semicolons inside the code span are part of the JSON, not column separators.
+  - `requiredWhen` describes the condition under which a property becomes required; it is distinct from whether the property applies. For a selected plug-in, the required column shows the compiler-evaluated result when the rule can be resolved. Original translated conditions and defaults are retained in the optional metadata details section. Linked help text is also retained there as `metadataHelp` when its original HTML contains a link. Unresolved `metadataRequired` and `metadataDefault` preserve raw compiler metadata; they are not necessarily APEXlang values to emit. The default field shows a public value when it can be resolved.
+  - `internalValues` identifies metadata-marked internal entries. Entries appear in the enum when the compiler accepts them or their applicability is uncertain; check the exact context before using internal entries. `deprecatedValues` identifies deprecated entries.
 - Before selecting a plugin variant, inspect the relevant parent or ancestor component's type property and the variant's appliesWhen condition. For template components, the selected `app[userInterface.currentTheme]` must satisfy the template component's appliesWhen condition.
 - Use this hierarchy with a lazy-loading approach: read only the component references required for the current APX file.
 
