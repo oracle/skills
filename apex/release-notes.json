@@ -9,34 +9,69 @@
   "releases": [
     {
       "version": "2026.12.21",
-      "summary": "This release adds shared APEX design and styling workflows and release-matched API references for APEX 26.1 and 26.2, and makes component applicability, values, identifiers, plug-in attributes, and child requirements clearer in the inventories.",
+      "summary": "Adds shared APEX design, UI, utility CSS, and API skills, updates the shared authoring workflows, and improves both release inventories.",
       "sections": [
         {
-          "title": "APEX 26.1",
+          "title": "Design Guidance (apex-design-guidance)",
           "items": [
-            "Added release-matched JavaScript and PL/SQL API references, with focused guidance for APEX URLs, substitution strings, template directives, and ORDS integration.",
-            "Expanded the component inventory with readable applicability and requiredness, declaration and identifier guidance, APEXLang defaults and allowed values, multiline and fenced text, array and nested-object details, native plug-in attributes and help text, required child components, and deterministic property and enum ordering. Authoring guidance directs models to read complete property rows and validate a representative component before repeating a pattern."
+            "Provides shared guidance for application requirements, security, user experience, accessibility, and navigation, with required, preferred, and advisory priorities."
           ]
         },
         {
-          "title": "APEX 26.2",
+          "title": "User Interface Workflow (apex-ui)",
           "items": [
-            "Added release-matched JavaScript and PL/SQL API references, with focused guidance for APEX URLs, substitution strings, template directives, and ORDS integration.",
-            "Expanded the component inventory with readable applicability and requiredness, declaration and identifier guidance, APEXLang defaults and allowed values, multiline and fenced text, array and nested-object details, native plug-in attributes and help text, required child components, and deterministic property and enum ordering. Authoring guidance directs models to read complete property rows and validate a representative component before repeating a pattern."
+            "Guides planning and implementation of user-facing APEX pages and flows, including native APEX and Universal Theme choices, template options, navigation, interactions, icons, responsive behavior, and accessibility."
           ]
         },
         {
-          "title": "Shared APEX UI and Design Skills",
+          "title": "Utility CSS Catalog (apex-utility-css)",
           "items": [
-            "Added shared guidance for application requirements, security, user experience, accessibility, and navigation, plus a workflow for planning user-facing pages and flows.",
-            "Added release-matched Universal Theme template-option and icon references, and a utility CSS catalog for classes, aliases, responsive variants, and tokens."
+            "Catalogs supported utility classes, aliases, responsive variants, and tokens, and explains where to apply them and how to verify them in the target runtime."
           ]
         },
         {
-          "title": "Validation and Deployment Guidance",
+          "title": "APEXLang API Skills",
           "items": [
-            "Clarified complete-application validation and the distinction between compile, import, and runtime evidence.",
-            "Clarified deployment target selection, connection handling, full imports, and supported selected-file imports for eligible development environments."
+            "The apexlang-26-1-api skill provides APEX 26.1 JavaScript and PL/SQL references plus APEX URLs, substitution strings, template directives, and ORDS integration guidance.",
+            "The apexlang-26-2-api skill provides the matching API and integration references for APEX 26.2."
+          ]
+        },
+        {
+          "title": "APEXLang Inventory Skills Update",
+          "items": [
+            "Updates the apexlang-26-1-inventory and apexlang-26-2-inventory component authoring specifications with readable applicability and requiredness, declaration and identifier rules, APEXLang defaults and values, required children, nested fields, multiline and fenced-text details, native plug-in attributes and help text, and deterministic property and enum ordering.",
+            "The inventories direct authors to read complete property rows and validate a representative component before reusing a pattern."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2026.11.18",
+      "summary": "Flattened APEXLang skills to make each skill independently discoverable and stay within MCP Skills limits.",
+      "sections": [
+        {
+          "title": "Flattened Skills and Inventory Refresh (PR #141)",
+          "items": [
+            "Flattened the nested release and skill hierarchy because MCP Skills applies its 512-file and 16-MiB limits to parent skills as well as nested skills. The parent skill also counts as a skill, so the hierarchy could exceed per-skill limits even when child skills were within them.",
+            "Shared compile and deploy skills across APEX 26.1 and 26.2 and removed the legacy apexlang-generation skill.",
+            "Refreshed both component inventories, reducing their packaged size from about 16 MB to about 8 MB.",
+            "Updated example-0 for both releases as the recommended starting application and aligned skill names and references with the flattened layout."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2026.10.06",
+      "summary": "Introduced release-specific APEXLang skill sets and component authoring inventories for APEX 26.1 and 26.2.",
+      "sections": [
+        {
+          "title": "Version-Specific Skills (PR #134)",
+          "items": [
+            "Split APEXLang into release-specific skill sets for APEX 26.1 and 26.2, with version-aware routing and per-release entry points.",
+            "Renamed and moved the existing APEXLang generation skill into the 26.1 set as apexlang-generation because its implementation targeted APEX 26.1; the skill was removed later in PR #141.",
+            "Added release-matched compile, deploy, inventory, and example-application skills for both releases.",
+            "Added a release-matched apexlang-inventory for each version as the component authoring specification for generating APEXLang source. It describes the supported component hierarchy and declarations, identifiers, property groups and types, defaults, allowed values, applicability, requiredness, constraints, and required children.",
+            "Updated release-note links to follow the versioned skill layout."
           ]
         }
       ]
