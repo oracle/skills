@@ -1,24 +1,24 @@
-# Spatial Vector Data aka Geometries managed in the Oracle Database
+# Oracle Spatial: Vector Data with SDO_GEOMETRY
 
 ## Overview
 
-The Oracle Database has comprehensive data types, models, services, and tools for advanced spatial data management, analytics, and visualization. The spatial features (also known as Oracle Spatial) benefit from Oracle Database enterprise scalability, security, and performance. Oracle Spatial does not require an extra
-cost license. Its features can be used for development and deployment purposes with all on-prem Oracle Database editions and Oracle Cloud Database Services. Oracle Spatial is fully integrated with SQL and PL/SQL, enabling spatial queries to participate in joins, aggregations, and query optimizations.
+The **Oracle AI Database** has comprehensive data types, models, services, and tools for advanced spatial data management, analytics, and visualization. The spatial features (also known as **Oracle Spatial**) benefit from Oracle AI Database enterprise scalability, security, and performance. Oracle Spatial does not require an extra
+cost license. Its features can be used for development and deployment purposes with all on-prem Oracle AI Database editions and Oracle Cloud Database Services. Oracle Spatial is fully integrated with SQL and PL/SQL, enabling spatial queries to participate in joins, aggregations, and query optimizations.
 
 All Database objects related to Oracle Spatial are located  inside the `MDSYS` schema.  
 Additional features and tools meant to work with spatial data are available, such as
 
 * inside `$ORACLE_HOME/md/demo/examples`after installing the *Oracle AI Database Examples*
-* as *Oracle Spatial Studio*, a self-service, no-code web application that allows you to visualize, explore, and analyze geospatial data. It can be downloaded from [here](https://www.oracle.com/database/technologies/spatial-studio/oracle-spatial-studio-downloads.html) and used without any licensing costs.
+* as **Oracle Spatial Studio**, a self-service, no-code web application that allows you to visualize, explore, and analyze geospatial data. It can be downloaded from [here](https://www.oracle.com/database/technologies/spatial-studio/oracle-spatial-studio-downloads.html) and used without any licensing costs.
 
 This document focuses on the support for **vector data** in Oracle Spatial introduced with Oracle Database version 8i via the object-relational data type `SDO_GEOMETRY`.  
 Vector data are also known as geometries or features, representing spatial objects that can be points, lines, polygons, curves, and combinations of these.
 
 The Oracle Spatial support for vector data is conformant with the **Open Geospatial Consortium (OGC) Simple Features Specification 1.1.1**.
 
-## SDO_GEOMETRY object type used for vector data
+## SDO_GEOMETRY object type
 
-`SDO_GEOMETRY` is the data type to store vector data in the Oracle Database. A description of the object type definition and its associated methods can be retrieved using
+`SDO_GEOMETRY` is the data type to store vector data in the Oracle AI Database. A description of the object type definition and its associated methods can be retrieved using
 
 ### SDO_GEOMETRY object type definition
 
@@ -36,11 +36,11 @@ SDO_ELEM_INFO       MDSYS.SDO_ELEM_INFO_ARRAY() Array of numbers that contain in
 SDO_ORDINATES       MDSYS.SDO_ORDINATE_ARRAY()  Array of numbers that stores the coordinate values of all ordinates in a geometry
 ```
 
-#### SDO_GTYPE
+### SDO_GTYPE
 
 `SDO_GTYPE` is a numeric encoding for the type of the geometry (point, line, polygon, ...).
 
-##### List of most common geometry types
+#### List of most common geometry types
 
 | Constant | SDO_GTYPE | Description |
 |---|---|---|
@@ -52,8 +52,8 @@ SDO_ORDINATES       MDSYS.SDO_ORDINATE_ARRAY()  Array of numbers that stores the
 | SDO_LINESTRING3D | 3002 | A geometry that contains a 3D straight line string |
 | SDO_POLYGON2D | 2003 | A geometry that contains a 2D polygon |
 | SDO_POLYGON3D | 3003 | A geometry that contains a 3D polygon |
-| SDO_COLLECTION2D | 2004 | A hetergenous collection of 2D geometries |
-| SDO_COLLECTION3D | 3004 | A hetergenous collection of 3D geometries |
+| SDO_COLLECTION2D | 2004 | A heterogeneous collection of 2D geometries |
+| SDO_COLLECTION3D | 3004 | A heterogeneous collection of 3D geometries |
 | SDO_MULTIPOINT2D | 2005 | A geometry with one or more 2D points |
 | SDO_MULTIPOINT3D | 3005 | A geometry with one or more 3D points |
 | SDO_MULTICURVE2D | 2006 | A geometry that contains one or more 2D circular arc segments |
@@ -65,9 +65,9 @@ SDO_ORDINATES       MDSYS.SDO_ORDINATE_ARRAY()  Array of numbers that stores the
 
 Further geometry types include solids and multi-solids.
 
-Note: The constants were introduced with Oracle Database version 23ai.
+**Note:** The constants were introduced with Oracle AI Database 26ai.
 
-#### SDO_SRID
+### SDO_SRID
 
 **Coordinate systems**, or **Coordinate Reference Systems**, identified by their Spatial Reference ID (SRID), are used to precisely define locations on the Earth´s surface.
 
@@ -79,7 +79,7 @@ There are two main types of coordinate systems:
 | Type of coordinate systems | Description | Measured in | Example |
 |---|---|---|---|
 | Geographic Coordinate System | A global coordinate system that locates points on a 3D, spherical model of the Earth. | Decimal degrees (latitude, longitude) | World-Geodetic System 1984 (WGS 84) |
-| Projected Coordinate System | A global coordinate system used to map the Earth on a flat plane by dividing it into 60 longitudinal zones. | Linear units (such as meters or feet) | Universal Transverse Mercator (UTM) |
+| Projected Coordinate System | A coordinate system that maps the Earth onto a flat plane using a map projection, for example Universal Transverse Mercator (60 zones) or Web Mercator. | Linear units (such as meters or feet) | Universal Transverse Mercator (UTM) |
 
 The `SDO_GEOMETRY` type is used for geometries of both types of coordinate systems.
 
@@ -92,7 +92,7 @@ This typically means that the coordinates are stored as latitude and longitude o
 
 A Geodetic Coordinate System is closely related to the term Geographic Coordinate System, but focuses more on the mathematical/geodetic definition of the coordinates.
 
-##### Coordinate systems information
+#### Coordinate systems information
 
 Information about all registered coordinate systems can be retrieved using public views owned by user `MDSYS`. The most basic view is `CS_SRS`. Among other information, it returns a human-readable summary as Well-Known Text (WKT).
 
@@ -100,7 +100,11 @@ Information about all registered coordinate systems can be retrieved using publi
 SELECT * FROM cs_srs ORDER BY srid;
 ```
 
-The WKT description for SRID=4326 is as follows:
+The WKT description for SRID=4326 can be retrieved using:
+
+```sql
+SELECT wktext FROM cs_srs WHERE srid = 4326;
+```
 
 ```txt
 GEOGCS [ "WGS 84", DATUM ["World Geodetic System 1984 (EPSG ID 6326)", SPHEROID ["WGS 84 (EPSG ID 7030)", 6378137.0, 298.257223563]], PRIMEM [ "Greenwich", 0.000000000 ], UNIT ["Decimal Degree", 0.0174532925199433]]
@@ -150,7 +154,7 @@ UNIT_OF_MEAS_NAME
 metre
 ```
 
-##### List of most common coordinate systems
+#### List of most common coordinate systems
 
 | SDO_SRID | Constant | Name | Description |
 |---|---|---|---|
@@ -162,14 +166,40 @@ metre
 
 Notes:
 
-* The constants were introduced with Oracle Database version 23ai.
-* The coordinate system with SRID=8307 is an Oracle-defined coordinate system and equivalent with SRID=4326. It was defined when the Spatial support was added to the Oracle Database. It is recommended to use 4326 instead of 8307.
+* The constants were introduced with Oracle AI Database 26ai.
+* The coordinate system with SRID=8307 is an Oracle-defined coordinate system and equivalent with SRID=4326. It was defined when the Spatial support was added to the Oracle AI Database. It is recommended to use 4326 instead of 8307.
 
-#### SDO_POINT
+#### Transform geometries between coordinate systems
+
+Use `SDO_CS.TRANSFORM` to convert a geometry into another coordinate system, for example from WGS 84 (4326) to Web Mercator (3857) for web maps, or to a UTM zone for metric calculations. The source geometry must have an `SDO_SRID`. Use `SDO_CS.TRANSFORM_LAYER` to transform all geometries of a table.
+
+```sql
+-- Convert a store location from WGS 84 (4326) to Web Mercator (3857)
+SELECT
+  SDO_CS.TRANSFORM(
+    s.geom,
+    3857
+  ) AS location_web_mercator
+FROM
+  store_locations s
+WHERE
+  s.store_id = 1;
+
+-- Check which coordinate systems are used by the stored geometries
+SELECT
+  s.geom.sdo_srid AS srid,
+  COUNT(*)
+FROM
+  store_locations s
+GROUP BY
+  s.geom.sdo_srid;
+```
+
+### SDO_POINT
 
 The `SDO_POINT` attribute is defined using the `SDO_POINT_TYPE` object type, which has the attributes X, Y, and Z, all of type `NUMBER`.
 
-### SDO_POINT_TYPE object type definition
+#### SDO_POINT_TYPE object type definition
 
 ```sql
 DESCRIBE MDSYS.SDO_POINT_TYPE;
@@ -183,10 +213,10 @@ Y          NUMBER
 Z          NUMBER
 ```
 
-#### SDO_ELEM_INFO
+### SDO_ELEM_INFO
 
 The `SDO_ELEM_INFO` attribute, defined using the `SDO_ELEM_INFO_ARRAY` object type, is a number array of varying length. It gives instructions how to interpret the ordinates stored in the `SDO_ORDINATES` attribute.  
-Each triplet set of numbers in the array is asscoiated with the following attributes:
+Each triplet set of numbers in the array is associated with the following attributes:
 
 * `SDO_STARTING_OFFSET`: Indicates the offset within the SDO_ORDINATES array where the first ordinate for this element is stored. Offset values start at 1 and not at 0.
 * `SDO_ETYPE`: Indicates the type of the element.
@@ -197,7 +227,7 @@ Each triplet set of numbers in the array is asscoiated with the following attrib
 
 The combinations of `SDO_ETYPE` and `SDO_INTERPRETATION` need to be valid. It means that the values and semantics in `SDO_ELEM_INFO` follows what is defined and documented in the Spatial Developer´s Guide.
 
-##### SDO_ELEM_INFO examples
+#### SDO_ELEM_INFO examples
 
 | SDO_ETYPE | SDO_INTERPRETATION | Meaning
 |---|---|---|
@@ -208,7 +238,7 @@ The combinations of `SDO_ETYPE` and `SDO_INTERPRETATION` need to be valid. It me
 | 1003 or 2003 | 1 | Simple polygon whose vertices are connected by straight line segments. |
 | 1003 or 2003 | 3 | Rectangle type ( aka "optimized rectangle"). A bounding rectangle represented by 2 vertices, the lower-left and the upper-right. |
 
-#### SDO_ORDINATES
+### SDO_ORDINATES
 
 The `SDO_ORDINATES` attribute is defined using a varying length number array (1048576). It stores the coordinate values that make up the boundary of a geometry, where the boundary is made up by vertices. This array must always be used in conjunction with the `SDO_ELEM_INFO` varying length array. The values in the array are interpreted based on the dimensionality. For 2D data, each pair of numbers is associated with the two coordinate values of a geometry vertex. For a 3D geometry, each triplet of numbers is associated with the three coordinate values of a geometry vertex.
 
@@ -228,16 +258,15 @@ For geometry consistency, the following constraints apply for the specific geome
 
 ### Insert vector data into a database table
 
-Before inserting any geometries into the Oracle Database, create a table with a column of type `SDO_GEOMETRY`.  
+Before inserting any geometries into the Oracle AI Database, create a table with a column of type `SDO_GEOMETRY`.  
 Note, that a table can have one or more columns of type `SDO_GEOMETRY`. This makes sense, for example, if geometries need to be persisted in more than one coordinate system.
 
 ```sql
 -- Create a geometry table meant to store a mix of geometries
 CREATE TABLE geometries (
-  id          NUMBER NOT NULL,
+  id          NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   geom        SDO_GEOMETRY,
-  description VARCHAR2(100),
-  CONSTRAINT geometries_pk PRIMARY KEY (id)
+  description VARCHAR2(100)
 );
 ```
 
@@ -246,12 +275,13 @@ The `geom` column can contain geometries of arbitrary geometry types. However, i
 ```sql
 -- Create a geometry table meant to store 2D points with SRID = 4326.
 CREATE TABLE points2d (
-  id            NUMBER NOT NULL,
-  geom_4326     SDO_GEOMETRY,
-  description   VARCHAR2(100),
-  CONSTRAINT points2d_pk PRIMARY KEY (id)
+  id            NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  geom          SDO_GEOMETRY,
+  description   VARCHAR2(100)
 );
 ```
+
+Create similarly other tables such as `points3d`, `lines2d`, or `polygons2d`.
 
 There are several ways to insert or load geometries into a table. Using SQL INSERT statements, here are some examples, assuming the specified tables were created in advance:
 
@@ -261,27 +291,27 @@ There are several ways to insert or load geometries into a table. Using SQL INSE
 --
 
 -- Simplest signature: SDO_GEOMETRY (lon, lat)
--- Oracle Database versions: 23ai and higher
+-- Oracle AI Database 26ai and higher
 INSERT INTO points2D (
-  geom_4326,
+  geom,
   description
 )
 VALUES (
-  SDO_GEOMETRY (13.4050, 52.5200),
+  SDO_GEOMETRY (13.4050, 52.5200),  -- The 2-argument constructor does not require the NULL as value for the 3rd dimension
   'Berlin City Center, Germany'
 );
 
 -- Full signature as described in chapter "SDO_GEOMETRY object type definition"
--- All supported Oracle Database versions
+-- All supported Oracle AI Database versions
 INSERT INTO points2D (
-  geom_4326,
+  geom,
   description
 )
 VALUES (
   SDO_GEOMETRY (
     2001,
     4326,
-    SDO_POINT_TYPE (-3.0094, 16.7758, NULL),  -- Requires the NULL as value for the 3rd dimension
+    SDO_POINT_TYPE (-3.0094, 16.7758, NULL),  -- 3-argument constructor requires to specify NULL as 3rd dimension
     NULL,
     NULL
   ),
@@ -289,18 +319,23 @@ VALUES (
 );
 
 -- Signature with constants for SDO_GTYPE and SDO_SRID
--- Oracle Database versions: 23ai and higher
-INSERT INTO points2D (geom_4326, description)
+-- Oracle AI Database 26ai and higher
+INSERT INTO points2D (
+  geom,
+  description
+)
 VALUES (
   SDO_GEOMETRY (
     SDO_POINT2D,
     SDO_LONLAT,
-    SDO_POINT_TYPE (151,2099, -33.8651),     -- No value for the 3rd dimension
+    SDO_POINT_TYPE (151.2099, -33.8651, NULL),
     NULL,
     NULL
-  )
-  , 'Sydney City Center, Australia'
+  ),
+  'Sydney City Center, Australia'
 );
+
+COMMIT;
 ```
 
 ```sql
@@ -309,7 +344,7 @@ VALUES (
 --
 
 -- Full signature as described in chapter "SDO_GEOMETRY object type definition"
--- All supported Oracle Database versions
+-- All supported Oracle AI Database versions
 INSERT INTO points3D (
   geom,
   description
@@ -320,13 +355,13 @@ VALUES (
     4979,                                   -- 3D equivalent of 4326
     SDO_POINT_TYPE (-74.064, 4.624, 2640),  -- 3rd dimension is the altitude
     NULL,
-    NULL,
+    NULL
   ),
   'Bogotá, Colombia'
 );
 
 -- Signature with constants for SDO_GTYPE
--- Oracle Database versions: 23ai and higher
+-- Oracle AI Database 26ai and higher
 INSERT INTO points3D (
   geom,
   description
@@ -341,6 +376,8 @@ VALUES (
   ),
   'Mount Logan, Canada'
 );
+
+COMMIT;
 ```
 
 ```sql
@@ -417,17 +454,34 @@ VALUES (
     )
   )
 );
+
+-- Optimized rectangle defined by 2 adjacent corners
+INSERT INTO polygons2d (
+  geom
+)
+VALUES (
+  SDO_GEOMETRY (
+    2003,                             -- 2D - Can also be defined using the constant SDO_POLYGON2D
+    4326,                             -- WGS 84 - Can also be defined using the constant SDO_LONLAT
+    NULL,                             -- Always NULL if the geometry type is other than a point
+    SDO_ELEM_INFO_ARRAY(1, 1003, 3),  -- 3 = Optimized rectangle
+    SDO_ORDINATE_ARRAY(
+      -122.45, 37.75,                 -- SW corner
+      -122.40, 37.80                  -- NE corner
+    )
+  )
+);
 ```
 
 ## Geometry metadata
 
-**Every SDO_GEOMETRY column in a table must be registered as metadata**. Only then a spatial index can be created which helps to efficiently query spatial data. The geometry (aka spatial) metadata describe the dimensions, lower and upper bounds, and tolerance in each dimension. It is stored in a global table owned by `MDSYS`. This global table is accessible via the `USER_SDO_GEOM_METADATA` updatable view.
+**Every SDO_GEOMETRY column in a table must be registered as metadata** (automatic in 26ai, see the notes below). Only then a spatial index can be created which helps to efficiently query spatial data. The geometry (aka spatial) metadata describe the dimensions, lower and upper bounds, and tolerance in each dimension. It is stored in a global table owned by `MDSYS`. This global table is accessible via the `USER_SDO_GEOM_METADATA` updatable view.
 
 Notes:
 
 * The tolerance value defines the distance two points representing vertices on lines or polygons can be apart and still be considered the same. It must be a positive number.
 * All geometries in a `SDO_GEOMETRY` column must have the same `SDO_SRID` value. Otherwise the spatial index creation will fail.
-* Effective with Oracle AI Database 23ai, the geometry metadata is automatically created in `USER_SDO_GEOM_METADATA` once a spatial index is created on a geometry column.
+* Effective with Oracle AI Database 26ai, if no metadata exists for a geometry column, it is created automatically in `USER_SDO_GEOM_METADATA` when a spatial index is created on that column, using a default tolerance of 0.05. The table must contain at least one non-NULL geometry. Insert the metadata yourself if you need a different tolerance or explicit bounds. On earlier releases, the metadata must be inserted before creating the spatial index.
 
 ### USER_SDO_GEOM_METADATA definition
 
@@ -462,9 +516,11 @@ The number of dimensions reflected in the `DIMINFO` information must match the n
 
 `SDO_TOLERANCE` is used to associate a level of precision with vector data. The tolerance reflects the distance that two points can be apart and still be considered the same. The tolerance value must be a positive number greater than zero. The smaller the tolerance value, the more precision is to be associated with the data.
 
-For geometries in a **Geographic Coordinate Systems** such as WGS 84, the tolerance value is in unit-spheres, where 1 unit-sphere is a sphere with a radius of 1.0. Hence, choose the right tolerance value that is matching the precision of your vector data using the following table. I The recommended tolerance value is 0.005 (5 millimeters). The smallest supported tolerance value is 0.001 (1 millimeter).
+For geometries in a **geodetic (geographic) coordinate system** such as WGS 84, the tolerance value is expressed in **meters**. For example, 0.05 is 5 centimeters, which is also the default used when Oracle AI Database 26ai creates the metadata automatically. A tolerance of 0.001 is 1 millimeter. Specifying a tolerance of less than 1 millimeter for geodetic data can result in a loss of precision in the internal geodetic calculations.
 
-For **Projected Coordinate System** the tolerance value is expressed in meters.
+For a **projected or other non-geodetic coordinate system**, the tolerance value is expressed in the unit of measurement associated with the coordinate system, usually meters.
+
+**Note:** the `SDO_TOLERANCE` *function* returns the tolerance of geodetic geometries in unit-spheres (a sphere with a radius of 1.0). This does not change how you specify the tolerance in the metadata.
 
 ### USER_SDO_GEOM_METADATA examples
 
@@ -477,14 +533,14 @@ INSERT INTO USER_SDO_GEOM_METADATA (
   srid
 )
 VALUES (
-  'points2d',
-  'geom_4326',
+  'POINTS2D',                                   -- Table and column names are stored in uppercase
+  'GEOM',
   SDO_DIM_ARRAY(
-    SDO_DIM_ELEMENT('Longitude', -180, 180, 1),
-    SDO_DIM_ELEMENT('Latitude', -90, 90, 1)
+    SDO_DIM_ELEMENT('Longitude', -180, 180, 0.05),  -- Tolerance in meters for geodetic data
+    SDO_DIM_ELEMENT('Latitude', -90, 90, 0.05)
   ),
   4326                                          -- WGS 84
-)
+);
 
 -- Example POINTS3D table
 INSERT INTO USER_SDO_GEOM_METADATA (
@@ -494,12 +550,12 @@ INSERT INTO USER_SDO_GEOM_METADATA (
   srid
 )
 VALUES (
-  'points3d',
-  'geom',
+  'POINTS3D',
+  'GEOM',
   SDO_DIM_ARRAY(
-    SDO_DIM_ELEMENT('Longitude', -180, 180, 1),
-    SDO_DIM_ELEMENT('Latitude', -90, 90, 1),
-    SDO_DIM_ELEMENT('Height', -10, 9000, 1)
+    SDO_DIM_ELEMENT('Longitude', -180, 180, 0.05),
+    SDO_DIM_ELEMENT('Latitude', -90, 90, 0.05),
+    SDO_DIM_ELEMENT('Height', -10, 9000, 0.05)
   ),
   4979                                          -- WGS 84 (3D)
 );
@@ -546,7 +602,7 @@ SELECT
   sdo_lb,
   sdo_ub
 FROM
-  USER_SDO_GEOM_METADAta,
+  USER_SDO_GEOM_METADATA,
   TABLE (diminfo)
 WHERE
   sdo_lb > sdo_ub
@@ -556,18 +612,23 @@ ORDER BY
 
 ## Spatial indexes
 
-A spatial index typically enables efficient performance when querying vector data. A spatial index can be created as:
+A spatial index typically enables efficient performance when querying vector data.
 
-* R-tree index (Rectangle tree)
+Spatial index types:
+
+* R-tree index (Rectangle tree), the default
 * CBTREE index (Composite B-Tree index, optimized for large point datasets)
-* Cross-schema spatial index
-* Partitioned spatial index
+
+Options that apply to spatial indexes:
+
+* Cross-schema spatial index (index on a table owned by another schema)
+* Partitioned (`LOCAL`) spatial index on a partitioned table
 
 It is a best practice to create a spatial index for each geometry column in a table.
 
 Effective with the Oracle Database release 12.2 spatial indexes can be system-managed by specifying `INDEXTYPE=MDSYS.SPATIAL_INDEX_V2` at index creation. You are strongly encouraged to use this index type for all new spatial indexes created, regardless of whether the spatial table or the spatial index is partitioned.  
 The main benefit is a simplified spatial index management. This is most beneficial in cases of partitioning, because this new index type eliminates the need for most, if not all, index
-partitioning management operations. Full support is provided for almost all Oracle Database base table partitioning models, including:
+partitioning management operations. Full support is provided for almost all Oracle AI Database base table partitioning models, including:
 
 * Single-level partitioning: range, hash, list
 * Composite partitioning: range-range, range-hash, range-list, list-range, list-hash, list-list,
@@ -637,17 +698,17 @@ CREATE INDEX polygons2d_geom_sidx ON polygons2d (geom)
 INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2 PARALLEL (4);
 
 -- Create a CBTREE index for 2D data => Specify index parameters. Constrain data POINT as the geometry type and CBTREE as index type.
-CREATE INDEX points2d_geom_4326_cb_sidx ON points2d (geom_4326)
-INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2 ('layer_gtype=POINT cbtree_index=true');
+CREATE INDEX points2d_geom_cb_sidx ON points2d (geom)
+INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2 PARAMETERS ('layer_gtype=POINT cbtree_index=true');
 
 -- Create a partitioned R-Tree index on 2D data => Use the LOCAL keyword
 CREATE INDEX polygons2d_geom_part_sidx ON polygons2d (geom)
-INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2 LOCAL;
+INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2 LOCAL;   -- Local requires a partitioned table
 
 -- Create an R-Tree index on 3D data
 CREATE INDEX polygons3d_geom_sidx ON polygons3d (geom)
 INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2 PARAMETERS ('sdo_indx_dims=3');
--- Note: `sdo_indx_dims=2` is the default and does not need to be specified explicitly.
+-- **Note:** `sdo_indx_dims=2` is the default and does not need to be specified explicitly.
 
 -- Delete a spatial index
 DROP INDEX polygons3d_geom_sidx;
@@ -784,7 +845,7 @@ FROM
   user_indexes
 WHERE
   index_type = 'DOMAIN'
-  AND ityp_name = 'SPATIAL_INDEX'
+  AND ityp_name IN ('SPATIAL_INDEX','SPATIAL_INDEX_V2')
   AND domidx_opstatus = 'FAILED'
 ORDER BY
   table_name;
@@ -830,14 +891,14 @@ Spatial operators, procedures, and functions are used to efficiently query spati
 The following performance-related guidelines apply to the use of spatial operators, procedures, and functions:
 
 * If an operator and a procedure or function perform comparable operations, and if the operator satisfies your requirements, use the operator. For example, unless you need to do otherwise, use `SDO_RELATE` instead of `SDO_GEOM.RELATE`, and use `SDO_WITHIN_DISTANCE` instead of `SDO_GEOM.WITHIN_DISTANCE`.
-* Starting from *Oracle AI Database 26ai*, the conditions used with operators in the `WHERE` clause of a Spatial query can be boolean expressions that evaluate to TRUE. For example, the condition `SDO_WITHIN_DISTANCE(arg1, arg2, 'distance = <some_dist_val>')` must return `TRUE` when included in the `WHERE` clause. However, the old syntax of specifying the condition in the form `SDO_WITHIN_DISTANCE(arg1, arg2, 'distance = <some_dist_val>') = 'TRUE'` (with `TRUE` in uppercase only) continues to be supported.
-* With operators, use the `/*+ ORDERED */` optimizer hint if the query window comes from a table. The hint must be used hint if multiple windows come from a table.
+* Starting from *Oracle AI Database 26ai*, the conditions used with operators in the `WHERE` clause of a Spatial query can be boolean expressions that evaluate to TRUE. For example, the condition `SDO_WITHIN_DISTANCE(arg1, arg2, 'distance = <some_dist_val>')` must return `TRUE` when included in the `WHERE` clause. However, the old syntax of specifying the condition in the form `SDO_WITHIN_DISTANCE(arg1, arg2, 'distance = <some_dist_val>') = 'TRUE'` (with `TRUE` in uppercase only) continues to be supported. On Oracle Database 19c, the `= 'TRUE'` form is required. Both forms are used in the examples below.
+* With operators, use the `/*+ ORDERED */` optimizer hint if the query window comes from a table. The hint must be used if multiple windows come from a table.
 
-### Spatial Operators
+## Spatial Operators
 
 Oracle Spatial uses **operators** (not functions) for primary spatial predicates. Spatial operators perform most efficiently when the geometry column in the first parameter has a spatial index defined on it. The optimizer uses these operators to leverage the spatial index.
 
-#### Topological Relationships
+### Topological Relationships
 
 The spatial operator `SDO_RELATE` categorizes the topological relationship between two geometries (points, lines, polygons) using a 9-intersection model (DE-9IM).
 
@@ -857,7 +918,7 @@ Oracle Spatial identifies the following relationships:
 |`ON` | The interior and boundary of one object is on the boundary of the other object. This relationship occurs, for example, when a line is on the boundary of a polygon. |
 |`ANYINTERACT` | The objects are non-disjoint. |
 
-##### SDO_RELATE query examples
+#### SDO_RELATE query examples
 
 ```sql
 -- Find all stores within a district boundary polygon
@@ -870,8 +931,8 @@ FROM
 WHERE
   d.district_name = 'Bay Area'
   AND SDO_RELATE(
-    s.location,          -- geometry 1 (indexed column)
-    d.boundary,          -- geometry 2
+    s.geom,          -- geometry 1 (indexed column)
+    d.geom,          -- geometry 2
     'mask=inside'        -- relationship mask
   ) = 'TRUE';
 
@@ -895,8 +956,8 @@ SELECT
   *
 FROM (
   SELECT
-    c.name AS city,
-    s.name AS state,
+    c.city AS city,
+    s.state AS state,
     SDO_GEOM.RELATE(
       c.geom,
       'determine',
@@ -909,19 +970,20 @@ FROM (
   );
 ```
 
-##### SDO_DISJOINT query examples
+#### Disjoint (anti-join) pattern
 
 ```sql
--- True DISJOINT but returning wrong results: Find cities that do not interact with California
+-- mask=DISJOINT: correct results, but the spatial index cannot be used efficiently. Prefer the NOT IN pattern below.
+-- Find cities that do not interact with California
 SELECT
   c.city,
-  c.state,
+  s.state,
   c.geom
 FROM
   us_cities c,
   us_states s
 WHERE
-  c.state = 'CA'
+  s.state = 'California'
   AND SDO_RELATE(
     c.geom,
     s.geom,
@@ -930,8 +992,7 @@ WHERE
 
 -- Best approach for DISJOINT: Find cities that do not interact with California
 SELECT
-  c.name,
-  c.state,
+  c.city AS city,
   c.geom
 FROM
   us_cities c
@@ -947,54 +1008,57 @@ WHERE
         c.geom,
         s.geom
       ) = 'TRUE'
-      AND c.state = 'CA'
+      AND s.state = 'California'
   );
 ```
 
-##### SDO_TOUCH query examples
+#### SDO_TOUCH query examples
 
 ```sql
+-- Use SDO_RELATE and the SDO_TOUCH as masking operator
 SELECT
-  s2.name AS state
+  s2.state AS state
 FROM
   us_states s1,
   us_states s2
 WHERE
-  s1.name = 'California'
+  s1.state = 'California'
   AND SDO_RELATE(
     s2.geom,
     s1.geom,
     'mask=touch'
   ) = 'TRUE';
 
+-- Use SDO_TOUCH directly
 SELECT
-  s2.name AS state
+  s2.state AS state
 FROM
   us_states s1,
   us_states s2
 WHERE
-  s1.name = 'California'
-  AND sdo_touch(
+  s1.state = 'California'
+  AND SDO_TOUCH(
     s2.geom,
     s1.geom
   );
 ```
 
-##### SDO_ANYINTERACT query examples
+#### SDO_ANYINTERACT query examples
 
 ```sql
 -- ANYINTERACT: Find any geometries that TOUCH, OVERLAP, or CONTAIN each other
 SELECT
   s.store_id,
-  s.store_name
+  s.store_name,
+  f.zone_name
 FROM
   store_locations s,
   flood_zones f
 WHERE
   f.risk_level = 'HIGH'
   AND SDO_RELATE(
-    s.location,
-    f.boundary,
+    s.geom,
+    f.geom,
     'mask=anyinteract'
   ) = 'TRUE';
 
@@ -1007,12 +1071,12 @@ FROM
 WHERE
   f.risk_level = 'HIGH'
   AND SDO_ANYINTERACT(
-    s.location,
-    f.boundary
+    s.geom,
+    f.geom
   );
 ```
 
-##### OVERLAPBDYINTERSECT query examples
+#### OVERLAPBDYINTERSECT query examples
 
 ```sql
 SELECT
@@ -1039,7 +1103,7 @@ WHERE
   );
 ```
 
-##### SDO_CONTAINS query examples
+#### SDO_CONTAINS query examples
 
 ```sql
 -- Find all stores that are contained in a territory
@@ -1052,12 +1116,12 @@ FROM
 WHERE
   t.territory_id = 7
   AND SDO_CONTAINS(
-    t.boundary,
-    s.location
+    t.geom,
+    s.geom
   ) = 'TRUE';
 ```
 
-##### SDO_INSIDE query examples
+#### SDO_INSIDE query examples
 
 ```sql
 -- Find the territory in which a store is located. SDO_INSIDE is the reverse of SDO_CONTAINS.
@@ -1069,26 +1133,27 @@ FROM
 WHERE
   s.store_id = 42
   AND SDO_INSIDE(
-    s.location,
-    t.boundary
+    s.geom,
+    t.geom
   ) = 'TRUE';
 
 -- Find all counties inside Colorado
 SELECT
-  county,
-  c.state
+  c.county
 FROM
   us_states s,
   us_counties c
 WHERE
   s.state = 'Colorado'
-  AND sdo_inside(
+  AND SDO_INSIDE(
     c.geom,
     s.geom
-  ) = 'TRUE';
+  ) = 'TRUE'
+ORDER BY
+  county;
 ```
 
-##### SDO_OVERLAPS query examples
+#### SDO_OVERLAPS query examples
 
 ```sql
 -- Find all parks that overlap the state of Wyoming
@@ -1099,7 +1164,7 @@ FROM
   us_states s
 WHERE
   s.state = 'Wyoming'
-  AND sdo_overlaps(
+  AND SDO_OVERLAPS(
     p.geom,
     s.geom
   ) = 'TRUE'
@@ -1107,16 +1172,16 @@ ORDER BY
   p.name;
 ```
 
-#### Spatial joins
+### Spatial joins
 
 `SDO_JOIN` is a table function that performs a spatial join based on one or more topological relationships. It is recommended to use when full table scans are performed.
 
 Notes:
 
-* The two geometries columns must have the same SRID value and the same number of dimensions.
-* For best performance, use the /*+ ORDERED */ optimizer hint, and specify the SDO_JOIN table function first in the FROM clause.
+* The two geometries columns must have the same `SRID` value and the same number of dimensions.
+* For best performance, use the `/*+ ORDERED */` optimizer hint, and specify the `SDO_JOIN` table function first in the `FROM` clause.
 
-##### SDO_JOIN query examples
+#### SDO_JOIN query examples
 
 ```sql
 BEGIN
@@ -1127,7 +1192,7 @@ BEGIN
       TABLE(
         SDO_JOIN(
           'US_CITIES',           -- Name of the first table to be used in the spatial join operation
-          'LOCATION',            -- Name of the SDO_GEOMETRY column in the first table. It must have an R-Tree index.
+          'GEOM',                -- Name of the SDO_GEOMETRY column in the first table. It must have an R-Tree index.
           'US_COUNTIES',         -- Name of the second table to be used in the spatial join operation
           'GEOM',                -- Name of the SDO_GEOMETRY column in the second table. It must have an R-Tree index.
           'MASK=ANYINTERACT'     -- Masking operator for the topological relationship
@@ -1138,9 +1203,9 @@ BEGIN
     UPDATE
       us_cities ci
     SET
-      county_id = (
+      county_fips = (
         SELECT
-          id
+          fipsstco
         FROM
           us_counties co
         WHERE
@@ -1151,13 +1216,13 @@ BEGIN
   END LOOP;
 END;
 /
+```
 
-
-#### Proximity Search
+### Proximity Search
 
 The `SDO_WITHIN_DISTANCE` operator identifies spatial objects that are within some specified distance of a given object, such as an area of interest or point of interest.
 
-##### SDO_WITHIN_DISTANCE query examples
+#### SDO_WITHIN_DISTANCE query examples
 
 ```sql
 -- Find stores within 5 km of a given point (e.g., customer location)
@@ -1169,7 +1234,7 @@ FROM
   store_locations s
 WHERE
   SDO_WITHIN_DISTANCE(
-    s.location,              -- spatially indexed geometry
+    s.geom,                  -- spatially indexed geometry
     SDO_GEOMETRY(
       2001,
       4326,
@@ -1188,7 +1253,7 @@ SELECT
   s.store_id,
   s.store_name,
   SDO_GEOM.SDO_DISTANCE(
-      s.location,
+      s.geom,
       SDO_GEOMETRY(
         2001,
         4326,
@@ -1206,7 +1271,7 @@ FROM
   store_locations s
 WHERE
   SDO_WITHIN_DISTANCE(
-    s.location,
+    s.geom,
     SDO_GEOMETRY(
       2001,
       4326,
@@ -1224,9 +1289,8 @@ ORDER BY
 
 -- Find cities within distance from interstate
 SELECT
-  c.city,
-  c.state,
-  c.geom
+  c.city AS city,
+  c.state_name AS state
 FROM
   us_interstates i,
   us_cities c
@@ -1238,11 +1302,13 @@ WHERE
     'distance=15 unit=mile'
   ) = 'TRUE';
 
--- Find cities NOT within distance from interstate: correct results, but inefficient
+-- Find cities NOT within distance from interstate: NOT SUPPORTED per documentation.
+-- The operator condition must evaluate to TRUE (see the SDO_WITHIN_DISTANCE usage notes).
+-- The query may run without an error, but it cannot use the spatial index as intended and the results are not guaranteed.
+-- Use the NOT IN pattern below instead.
 SELECT
-  c.city,
-  c.state,
-  c.geom
+  c.city AS city,
+  c.state_name AS state
 FROM
   us_interstates i,
   us_cities c
@@ -1253,11 +1319,10 @@ WHERE
     i.geom,'distance=15 unit=mile'
   ) <> 'TRUE';
 
--- Find cities NOT within distance from interstate: better approach
+-- Find cities NOT within distance from interstate: recommended approach
 SELECT
-  c.city,
-  c.state,
-  c.geom
+  c.city AS city,
+  c.state_name AS state
 FROM
   us_cities c
 WHERE
@@ -1282,11 +1347,12 @@ SELECT
 FROM
   (
     SELECT
-      c.city,
-      c.state,
+      c.city AS city,
+      c.state_name AS state,
       SDO_GEOM.SDO_DISTANCE(
         c.geom,
-        i.geom, 0.5,
+        i.geom,
+        0.5,
         'unit=mile') distance
     FROM
       us_interstates i,
@@ -1306,8 +1372,8 @@ ORDER BY
 
 -- Cities within 15 miles and 30 miles from interstate - another option
 SELECT
-  c.city,
-  c.state,
+  c.city AS city,
+  c.state_name AS state,
   SDO_GEOM.SDO_DISTANCE(
     c.geom,
     i.geom,
@@ -1333,16 +1399,16 @@ ORDER BY
   distance;
 ```
 
-#### Point-In-Polygon searches
+### Point-In-Polygon searches
 
 The parallel-enabled Point-In-Polygon table function is the optimized approach to find points in polygons. It takes an arbitrary set of rows whose first column is a point’s x-coordinate value and the second column is a point’s y-coordinate value and returns the rows that match the selection criteria.
 
 ```sql
 -- List all cities and the states in which they are located
 SELECT /*+ parallel(2) */
-  t.name AS city,
-  s.name AS state,
-  t.pt_long,
+  t.city AS city,
+  s.state AS state,
+  t.pt_lon,
   t.pt_lat,
   t.id
 FROM
@@ -1351,10 +1417,10 @@ FROM
     SDO_POINTINPOLYGON(
       CURSOR (
         SELECT
-          c.geom.sdo_point.x AS pt_long,
+          c.geom.sdo_point.x AS pt_lon,
           c.geom.sdo_point.y AS pt_lat,
           id,
-          name
+          city
         FROM
           us_cities c
       ),
@@ -1363,11 +1429,11 @@ FROM
     )
   ) t;
 
--- List all cities in Wisonsin
+-- List all cities in Wisconsin
 SELECT /*+ parallel(2) */
-  t.name AS city,
-  s.name AS state,
-  t.pt_long,
+  t.city AS city,
+  s.state AS state,
+  t.pt_lon,
   t.pt_lat,
   t.id
 FROM
@@ -1376,10 +1442,10 @@ FROM
     SDO_POINTINPOLYGON(
       CURSOR (
         SELECT
-          c.geom.sdo_point.x AS pt_long,
+          c.geom.sdo_point.x AS pt_lon,
           c.geom.sdo_point.y AS pt_lat,
           id,
-          name
+          city
         FROM
           us_cities c
       ),
@@ -1388,16 +1454,17 @@ FROM
     )
   ) t
 WHERE
-  s.name = 'Wisconsin'
+  s.state = 'Wisconsin'
+ORDER BY
+  s.state;
 ```
 
-#### Nearest neighbor search
+### Nearest neighbor search
 
 ```sql
--- Find the five nearest cities to the boundaries of California. This query returns 5 random cities in California.
+-- Return the five nearest cities to the boundaries of California. By using SDO_NUM_RES inside SDO_NN, the query returns the 5 first found cities in California.
 SELECT
-  c.city,
-  c.state
+  c.city AS city
 FROM
   us_states s,
   us_cities c
@@ -1411,8 +1478,7 @@ WHERE
 
 -- Find the five nearest cities to the boundaries of California. This query returns the right results.
 SELECT
-  c.city,
-  c.state
+  c.city AS city
 FROM
   us_states s,
   us_cities c
@@ -1422,10 +1488,11 @@ WHERE
     c.geom,
     s.geom,
     'sdo_batch_size=0',
-    1                         -- correlation number (must match SDO_NN_DISTANCE ancillary operator)
+    1                         -- Correlation number (must match SDO_NN_DISTANCE ancillary operator)
   ) = 'TRUE'
-  AND SDO_NN_DISTANCE(1) > 0  -- Ancillary operator in the ORDER BY clause to have the results returned in distance order
-  AND ROWNUM <= 5;
+ORDER BY
+  SDO_NN_DISTANCE(1)          -- Ancillary operator: return the results in distance order
+FETCH FIRST 5 ROWS ONLY;
 
 -- Find the 3 nearest stores to a customer location
 SELECT
@@ -1436,7 +1503,7 @@ FROM
   store_locations s
 WHERE
   SDO_NN(
-    s.location,
+    s.geom,
     SDO_GEOMETRY(
       2001,
       4326,
@@ -1463,7 +1530,7 @@ FROM
   store_locations s
 WHERE
   SDO_NN(
-    s.location,
+    s.geom,
     SDO_GEOMETRY(
       2001,
       4326,
@@ -1475,7 +1542,7 @@ WHERE
       NULL,
       NULL
     ),
-    'sdo_num_res=10',
+    'sdo_batch_size=0',      -- Use sdo_batch_size, not sdo_num_res, when other predicates filter rows of the same table
     1
   ) = 'TRUE'
   AND is_open = 'Y'
@@ -1484,18 +1551,150 @@ ORDER BY
 FETCH FIRST 3 ROWS ONLY;
 ```
 
-### Spatial functions and procedures
+## Spatiotemporal queries on point data
 
-The `SDO_GEOM` package contains subprograms for working with geometries. They can be categorized into:
+Requires Oracle AI Database 26ai, Release Update 23.26.3 or later. For earlier releases, see "Fallback for earlier releases" at the end of this chapter.
+
+Many spatial workloads track *moving points* such as vehicles, vessels, aircraft, mobile devices, or IoT sensors. Each observation records the location of an object at a specific instant. The ordered observations of one object form its trajectory. Typical questions combine space and time, for example "which vehicles were within 200 meters of this road between 07:00 and 11:00 on June 1?".
+
+### Data model
+
+Store one row per observation, either as `(object_id, longitude, latitude, timestamp)` or as `(object_id, geometry, timestamp)`. Use the geometry form so that a CBTREE spatial index can be created. Store the point in the `SDO_POINT` attribute so that the index parameter `sdo_point_field_only=true` can be used.
+
+```sql
+CREATE TABLE vehicle_positions (
+  obs_id      NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  vehicle_id  NUMBER        NOT NULL,
+  obs_time    TIMESTAMP     NOT NULL,
+  speed_kmh   NUMBER,
+  geom        SDO_GEOMETRY  NOT NULL
+);
+
+-- The 2-argument constructor sets SRID 4326 and stores the point in SDO_POINT
+INSERT INTO vehicle_positions (vehicle_id, obs_time, speed_kmh, geom)
+VALUES (42, TIMESTAMP '2026-06-01 07:15:00', 38, SDO_GEOMETRY(-73.9857, 40.7484));
+
+COMMIT;
+```
+
+### Spatiotemporal index: CBTREE with FILTER BY
+
+A CBTREE spatial index accepts a `FILTER BY` list of scalar columns. Predicates on these columns are evaluated inside the domain index operation, together with the spatial predicate, instead of afterwards on the candidate rows.
+
+```sql
+CREATE INDEX vehicle_positions_sidx ON vehicle_positions (geom)
+INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2
+FILTER BY obs_time, vehicle_id
+PARAMETERS ('cbtree_index=true layer_gtype=point sdo_point_field_only=true')
+PARALLEL 4;
+
+-- Reset the degree of parallelism so that queries do not inherit it
+ALTER INDEX vehicle_positions_sidx NOPARALLEL;
+
+-- Gather optimizer statistics
+BEGIN
+  DBMS_STATS.GATHER_TABLE_STATS(USER, 'VEHICLE_POSITIONS', cascade => TRUE);
+END;
+/
+```
+
+Rules for `FILTER BY`:
+
+* It applies only when `cbtree_index=true`, that is, to point layers (`layer_gtype=point`).
+* Only scalar column types are supported, such as `NUMBER`, `VARCHAR2`, `DATE`, or `TIMESTAMP`.
+* Predicates that can be evaluated inside the index are `<`, `<=`, `=`, `>=`, `>`, `LIKE`, and `BETWEEN` on the filtered columns.
+* Specify `sdo_point_field_only=true` only if all points are stored in the `SDO_POINT` attribute.
+
+### Spatiotemporal query examples
+
+```sql
+-- All observations inside a query window during a time range
+SELECT /*+ DOMAIN_INDEX_FILTER(p vehicle_positions_sidx) */
+  p.vehicle_id,
+  p.obs_time,
+  p.geom
+FROM
+  vehicle_positions p
+WHERE
+  SDO_FILTER(p.geom, :query_window) = 'TRUE'
+  AND p.obs_time BETWEEN :t_from AND :t_to;
+
+-- Vehicles within 200 meters of a route in a time range
+SELECT /*+ DOMAIN_INDEX_FILTER(p vehicle_positions_sidx) */
+  DISTINCT p.vehicle_id
+FROM
+  vehicle_positions p
+WHERE
+  SDO_WITHIN_DISTANCE(p.geom, :route_geom, 'distance=200 unit=meter') = 'TRUE'
+  AND p.obs_time >= TIMESTAMP '2026-06-01 07:00:00'
+  AND p.obs_time <  TIMESTAMP '2026-06-01 11:00:00';
+
+-- Trajectory of one vehicle within a query window and time range, in time order
+SELECT
+  p.obs_time,
+  p.geom.sdo_point.x AS lon,
+  p.geom.sdo_point.y AS lat,
+  p.speed_kmh
+FROM
+  vehicle_positions p
+WHERE
+  SDO_FILTER(p.geom, :query_window) = 'TRUE'
+  AND p.vehicle_id = 42
+  AND p.obs_time BETWEEN :t_from AND :t_to
+ORDER BY
+  p.obs_time;
+```
+
+The documentation example uses `SDO_FILTER`. The `SDO_WITHIN_DISTANCE` variant follows the Oracle blog example listed in the sources. Check the execution plan as shown below to confirm that the time predicate is evaluated inside the index.
+
+### Verify the execution plan
+
+Use `EXPLAIN PLAN` or `DBMS_XPLAN.DISPLAY_CURSOR`. The scalar predicates must appear as a filter on the `DOMAIN INDEX` row source:
+
+```txt
+|* 3 |    DOMAIN INDEX           | VEHICLE_POSITIONS_SIDX |
+
+   3 - access("MDSYS"."SDO_FILTER"(...)=TRUE)
+       filter("OBS_TIME">=:T_FROM AND "OBS_TIME"<=:T_TO)
+```
+
+If the scalar predicates appear on a later step, such as `TABLE ACCESS`, they are evaluated after the index operation.
+
+### Spatiotemporal best practices
+
+* **Gather optimizer statistics.** With statistics, the `DOMAIN_INDEX_FILTER` hint is not required.
+* **On Autonomous AI Database, hints are ignored by default.** Rely on statistics, or enable hints for the session with `ALTER SESSION SET OPTIMIZER_IGNORE_HINTS = FALSE`.
+* **The largest gain comes when each predicate is selective on its own and more selective combined**, for example a small area and a short time window.
+* **Replace the older two-index design**, a CBTREE index on the geometry plus a separate B-tree index on the timestamp, and drop the separate timestamp index if nothing else uses it.
+* **Do not apply functions to filtered columns.** `TRUNC(obs_time) = DATE '2026-06-01'` cannot be evaluated inside the index. Use a range on the column instead.
+* **Do not use `SDO_JOIN`** on a table with a CBTREE spatial index (see "Mistake 6").
+
+### Fallback for earlier releases
+
+On Oracle Database 19c and earlier 26ai Release Updates, create a spatial index on the geometry and a separate B-tree index on the timestamp. The results are correct, but the time predicate is evaluated after the spatial index operation, which is slower when both predicates are selective.
+
+```sql
+CREATE INDEX vehicle_positions_sidx ON vehicle_positions (geom)
+INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2
+PARAMETERS ('cbtree_index=true layer_gtype=point');
+
+CREATE INDEX vehicle_positions_time_ix ON vehicle_positions (obs_time);
+```
+
+On 19c, insert the `USER_SDO_GEOM_METADATA` entry before creating the spatial index, and use the 5-argument constructor `SDO_GEOMETRY(2001, 4326, SDO_POINT_TYPE(lon, lat, NULL), NULL, NULL)`.
+
+## Spatial functions and procedures
+
+The `SDO_GEOM` and `SDO_UTIL` packages contain subprograms for working with geometries. They can be categorized into:
 
 * Relationship (True/False) between two geometries, such as `SDO_GEOM.RELATE`, or `SDO_GEOM.WITHIN_DISTANCE`
 * Validate and rectify geometries, such as `SDO_GEOM.VALIDATE_GEOMETRY_WITH_CONTEXT`, `SDO_GEOM.VALIDATE_LAYER_WITH_CONTEXT`, `SDO_UTIL.RECTIFY_GEOMETRY` or `SDO_GEOM.SDO_SELF_UNION`
 * Single-geometry operations, such as `SDO_GEOM.SDO_CENTROID`, `SDO_GEOM.SDO_POINTONSURFACE`, or `SDO_GEOM.SDO_VOLUME`
 * Two-geometry operations, such as `SDO_GEOM.SDO_DISTANCE`, `SDO_GEOM.SDO_UNION`, `SDO_GEOM.SDO_DIFFERENCE`, or `SDO_GEOM.SDO_MAXDISTANCE`
 
-#### Validate and fix geometries
+### Validate and fix geometries
 
-Geometries stored in the Oracle Database have to be compliant to the Open Geospatial Consortium simple features specification.  All geometry data should be validated. Any validation errors should be fixed before performing any spatial operations on the data. The recommended procedure for validating spatial data is as follows:
+Geometries stored in the Oracle AI Database have to be compliant to the Open Geospatial Consortium simple features specification.  All geometry data should be validated. Any validation errors should be fixed before performing any spatial operations on the data. The recommended procedure for validating spatial data is as follows:
 
 * Use `SDO_GEOM.VALIDATE_GEOMETRY_WITH_CONTEXT` or `SDO_GEOM.VALIDATE_LAYER_WITH_CONTEXT` procedure on all spatial data loaded into the database.
 * For any geometries that are invalid, use `SDO_UTIL.RECTIFY_GEOMETRY` to fix them.
@@ -1510,7 +1709,7 @@ Here is what happens behind the scenes:
 * If it detects any uncorrectable error, it fails with an exception.
 * It repeats the process until there are no more errors or it finds an uncorrectable error.
 
-##### Example to validate geometries and fix invalid geometry
+#### Example to validate geometries and fix invalid geometry
 
 ```sql
 DECLARE
@@ -1520,23 +1719,25 @@ DECLARE
   PRAGMA exception_init(cannot_rectify, -13199);
   v_geometry_fixed SDO_GEOMETRY;
 BEGIN
-  -- Process the invalid geometries
+  -- Process the invalid geometries.
+  -- Prerequisite: a backup table created with
+  --   CREATE TABLE us_counties_bkp AS SELECT * FROM us_counties WHERE 1 = 0;
   FOR e IN (
     SELECT
       rowid,
-      geometry
+      geom
     FROM
       us_counties
     WHERE
       SDO_GEOM.VALIDATE_GEOMETRY_WITH_CONTEXT(
-        geometry,
+        geom,
         0.05
       ) <> 'TRUE'
   )
   LOOP
   -- Try and rectify the geometry. Throws an exception if it cannot be corrected.
   BEGIN
-    v_geometry_fixed := SDO_UTIL.RECTIFY_GEOMETRY(e.geometry, 0.05);
+    v_geometry_fixed := SDO_UTIL.RECTIFY_GEOMETRY(e.geom, 0.05);
 
     EXCEPTION
       WHEN cannot_rectify THEN
@@ -1544,11 +1745,15 @@ BEGIN
     END;
 
     IF v_geometry_fixed IS NOT NULL THEN
+      -- Keep a copy of the original row before changing it
+      INSERT INTO us_counties_bkp
+        SELECT * FROM us_counties WHERE rowid = e.rowid;
+
       -- Update the base table with the rectified geometry
       UPDATE
         us_counties
       SET
-        geometry = v_geometry_fixed
+        geom = v_geometry_fixed
       WHERE
         rowid = e.rowid;
 
@@ -1583,7 +1788,7 @@ END;
 /
 ```
 
-#### Measure single geometries
+### Measure single geometries
 
 ```sql
 -- Return the volume of a solid geometry
@@ -1598,16 +1803,16 @@ WHERE
 -- Return the perimeter of a county in kilometers
 SELECT
   c.county,
-  SDO_GEOM.SDO_LENGTH(c.geometry, m.diminfo, 'unit=km') AS perimeter_km
+  SDO_GEOM.SDO_LENGTH(c.geom, m.diminfo, 'unit=km') AS perimeter_km
 FROM
   us_counties c,
   user_sdo_geom_metadata m
 WHERE
   c.county = 'Kauai'
   AND m.table_name = 'US_COUNTIES'
-  AND m.column_name = 'GEOMETRY'
+  AND m.column_name = 'GEOM';
 
--- Find the length in miles of a river in each county it traverses
+-- Find the length in kilometers of a river in each county it traverses
 SELECT
   c.county,
   c.state,
@@ -1627,7 +1832,7 @@ WHERE
   SDO_ANYINTERACT (c.geom, r.geom) = 'TRUE'
   AND r.name = 'North Platte';
 
--- Find the length in miles of a river in each county it traverses and roll it up by state
+-- Find the length in kilometers of a river in each county it traverses and roll it up by state
 SELECT
   c.state,
   SUM(
@@ -1654,19 +1859,38 @@ GROUP BY
 SELECT
   c.county,
   c.state,
-  SDO_GEOM.SDO_CENTROID(c.geometry, m.diminfo) AS centroid_pt
+  SDO_GEOM.SDO_CENTROID(c.geom, m.diminfo) AS centroid_pt
 FROM
   us_counties c,
   user_sdo_geom_metadata m
 WHERE
   c.county = 'Orange'
   AND m.table_name = 'US_COUNTIES'
-  AND m.column_name = 'GEOMETRY'
+  AND m.column_name = 'GEOM'
 ORDER BY
   c.state;
 ```
 
-#### Measure two geometries
+### Buffer a geometry
+
+`SDO_GEOM.SDO_BUFFER` returns a polygon that represents all points within a given distance of a geometry, for example a 5 km catchment area around a store.
+
+```sql
+-- Create a 5 km buffer around a store location
+SELECT
+  SDO_GEOM.SDO_BUFFER(
+    s.geom,
+    5,              -- distance
+    0.05,           -- tolerance (meters for geodetic data)
+    'unit=km'
+  ) AS five_km_buffer
+FROM
+  store_locations s
+WHERE
+  s.store_id = 1;
+```
+
+### Measure two geometries
 
 ```sql
 -- Calculate distance between two points
@@ -1693,7 +1917,26 @@ FROM
   DUAL;
 ```
 
-#### Aggregate geometries
+### Aggregate geometries
+
+Spatial aggregate functions such as `SDO_AGGR_UNION`, `SDO_AGGR_MBR`, and `SDO_AGGR_CENTROID` work on a set of geometries, like `SUM` or `COUNT` work on numbers. The `SDO_GEOM` functions further below combine exactly two geometries.
+
+```sql
+-- Union of all counties per state (aggregate)
+SELECT
+  c.state,
+  SDO_AGGR_UNION(SDOAGGRTYPE(c.geom, 0.05)) AS state_geom
+FROM
+  us_counties c
+GROUP BY
+  c.state;
+
+-- Minimum bounding rectangle of all stores (aggregate)
+SELECT
+  SDO_AGGR_MBR(s.geom) AS stores_mbr
+FROM
+  store_locations s;
+```
 
 ```sql
 -- Union of two geometries
@@ -1701,8 +1944,8 @@ SELECT
   SDO_GEOM.SDO_UNION(geom_a, geom_b, 0.001) AS aggr_geom
 FROM (
   SELECT
-    a.boundary AS geom_a,
-    b.boundary AS geom_b
+    a.geom AS geom_a,
+    b.geom AS geom_b
   FROM
     sales_territories a,
     sales_territories b
@@ -1786,11 +2029,11 @@ FROM
   user_sdo_geom_metadata m2
 WHERE
   m1.table_name = 'US_PARKS'
-  AND m.column_name = 'GEOM'
+  AND m1.column_name = 'GEOM'
   AND m2.table_name = 'US_STATES'
-  AND m.column_name = 'GEOM'
+  AND m2.column_name = 'GEOM'
   AND p.name = 'Yellowstone NP'
-  AND s.name = 'Wyoming';
+  AND s.state = 'Wyoming';
 ```
 
 ## Getting started
@@ -1803,7 +2046,7 @@ Here is the sample workflow to walk through before querying the data:
 4. Validate the geometries.
 5. Create the spatial indexes.
 
-The following scripts work with basic table defintions and randomly generated sample data.
+The following scripts work with basic table definitions and randomly generated sample data.
 
 ```sql
 --
@@ -1813,7 +2056,7 @@ The following scripts work with basic table defintions and randomly generated sa
 -- Create the points table
 CREATE TABLE locations (
   id          NUMBER PRIMARY KEY,
-  location    SDO_GEOMETRY
+  geom        SDO_GEOMETRY
 );
 
 -- Create the polygons table
@@ -1844,7 +2087,7 @@ BEGIN
 
   -- Fetch the last id
   SELECT
-    nvl(max(id),1) + 1
+    NVL(MAX(id),0)+1
   INTO
     l_lastid
   FROM
@@ -1859,7 +2102,7 @@ BEGIN
 
     l_tab.extend;
     l_tab(l_tab.last).id := l_lastid;
-    l_tab(l_tab.last).location := l_geom;
+    l_tab(l_tab.last).geom := l_geom;
 
     l_lastid := l_lastid + 1;
 
@@ -1882,10 +2125,10 @@ DECLARE
   l_lastid NUMBER;
 
   -- X = longitude, Y = latitude
-  l_min_lon CONSTANT NUMBER := 45;
-  l_max_lon CONSTANT NUMBER := 54;
-  l_min_lat CONSTANT NUMBER := 6;
-  l_max_lat CONSTANT NUMBER := 27;
+  l_min_lon CONSTANT NUMBER := 6;
+  l_max_lon CONSTANT NUMBER := 27;
+  l_min_lat CONSTANT NUMBER := 45;
+  l_max_lat CONSTANT NUMBER := 54;
 
   l_x1 NUMBER;
   l_y1 NUMBER;
@@ -1945,7 +2188,7 @@ END;
 INSERT INTO user_sdo_geom_metadata (table_name, column_name, diminfo, srid)
 VALUES (
   'LOCATIONS',
-  'LOCATION',
+  'GEOM',
   SDO_DIM_ARRAY(
     SDO_DIM_ELEMENT('lon', -180, 180, 0.005),
     SDO_DIM_ELEMENT('lat', -90, 90, 0.005)
@@ -1957,7 +2200,7 @@ VALUES (
 INSERT INTO user_sdo_geom_metadata (table_name, column_name, diminfo, srid)
 VALUES (
   'AREAS',
-  'AREA',
+  'GEOM',
   SDO_DIM_ARRAY(
     SDO_DIM_ELEMENT('lon', -180, 180, 0.005),
     SDO_DIM_ELEMENT('lat', -90, 90, 0.005)
@@ -1968,13 +2211,31 @@ VALUES (
 COMMIT;
 ```
 
+Oracle Java on Autonomous AI Database: if Step 4 fails because Oracle Java (JAVAVM) is not installed, enable it with `DBMS_CLOUD_ADMIN.ENABLE_FEATURE`, then restart the database. The installation continues for some time after the restart. Check the status in `DBA_REGISTRY`: `VALID` means the installation is complete, `LOADING` means it is still in progress.
+
+```sql
+-- Enable Oracle Java on Autonomous AI Database (restart the database afterwards)
+BEGIN
+  DBMS_CLOUD_ADMIN.ENABLE_FEATURE(
+    feature_name => 'JAVAVM'
+  );
+END;
+/
+
+-- Verify the installation
+SELECT status, version FROM DBA_REGISTRY WHERE comp_id = 'JAVAVM';
+```
+
 ```sql
 --
 -- Step 4
 --
 
 -- Validate all geometries. Write the results into a table.
-DROP TABLE geometry_errors PURGE;
+-- Note: this step was tested on Autonomous AI Database with Oracle Java (JAVAVM) enabled.
+-- If Oracle Java is not installed, enable it as described in "Oracle Java on Autonomous AI Database" above.
+-- DROP TABLE IF EXISTS requires Oracle AI Database 26ai. On 19c, drop the table only if it exists.
+DROP TABLE IF EXISTS geometry_errors PURGE;
 
 CREATE TABLE geometry_errors (
   table_name      VARCHAR2(100),
@@ -2178,7 +2439,7 @@ CREATE INDEX AREAS_GEOM_SIDX ON areas(geom) INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2;
 ```sql
 -- Convert SDO_GEOMETRY to GeoJSON
 SELECT
-  SDO_UTIL.TO_GEOJSON(location) AS geojson
+  SDO_UTIL.TO_GEOJSON(geom) AS geojson
 FROM
   store_locations
 WHERE
@@ -2198,7 +2459,7 @@ SELECT
     JSON_OBJECT(
       'type' VALUE 'Feature',
       'id'   VALUE store_id,
-      'geometry' VALUE JSON(SDO_UTIL.TO_GEOJSON(location)),
+      'geometry' VALUE JSON(SDO_UTIL.TO_GEOJSON(geom)),
       'properties' VALUE JSON_OBJECT(
         'name' VALUE store_name,
         'city' VALUE city
@@ -2231,6 +2492,97 @@ FROM
   meteo_stations g;
 ```
 
+### Convert to and from other standard formats
+
+Besides GeoJSON, the `SDO_UTIL` package converts `SDO_GEOMETRY` to and from these standard formats:
+
+* Well-Known Text (WKT) and Well-Known Binary (WKB)
+* GML, including GML 3.1.1
+* JSON (Oracle JSON geometry format)
+
+The examples use the `geometries` table created in chapter "Insert vector data into a database table".
+
+#### WKT and WKB
+
+```sql
+-- Convert to WKT and WKB in SQL
+SELECT
+  SDO_UTIL.TO_WKTGEOMETRY(g.geom) AS wkt,
+  SDO_UTIL.TO_WKBGEOMETRY(g.geom) AS wkb
+FROM
+  geometries g
+WHERE
+  g.id = 1;
+
+-- Convert from WKT, validate WKT and WKB, and convert back in PL/SQL
+DECLARE
+  wkbgeom     BLOB;
+  wktgeom     CLOB;
+  val_result  VARCHAR2(5);
+  geom        SDO_GEOMETRY;
+  geom_result SDO_GEOMETRY;
+BEGIN
+  SELECT g.geom INTO geom FROM geometries g WHERE g.id = 1;
+
+  -- To WKB/WKT
+  wkbgeom := SDO_UTIL.TO_WKBGEOMETRY(geom);
+  wktgeom := SDO_UTIL.TO_WKTGEOMETRY(geom);
+  DBMS_OUTPUT.PUT_LINE('WKT = ' || TO_CHAR(wktgeom));
+
+  -- Validate WKB/WKT ('TRUE' or 'FALSE')
+  val_result := SDO_UTIL.VALIDATE_WKBGEOMETRY(wkbgeom);
+  DBMS_OUTPUT.PUT_LINE('WKB validation result = ' || val_result);
+  val_result := SDO_UTIL.VALIDATE_WKTGEOMETRY(wktgeom);
+  DBMS_OUTPUT.PUT_LINE('WKT validation result = ' || val_result);
+
+  -- From WKB/WKT
+  geom_result := SDO_UTIL.FROM_WKBGEOMETRY(wkbgeom);
+  geom_result := SDO_UTIL.FROM_WKTGEOMETRY(wktgeom);
+END;
+/
+```
+
+**Note:** WKT and WKB do not carry the SRID. Set it after the conversion, for example `geom_result.sdo_srid := 4326;`.
+
+#### GML 3.1.1
+
+```sql
+DECLARE
+  gmlgeom     CLOB;
+  geom        SDO_GEOMETRY;
+  geom_result SDO_GEOMETRY;
+BEGIN
+  SELECT g.geom INTO geom FROM geometries g WHERE g.id = 1;
+
+  -- To GML 3.1.1
+  gmlgeom := SDO_UTIL.TO_GML311GEOMETRY(geom);
+  DBMS_OUTPUT.PUT_LINE('GML 3.1.1 = ' || TO_CHAR(gmlgeom));
+
+  -- From GML 3.1.1
+  geom_result := SDO_UTIL.FROM_GML311GEOMETRY(gmlgeom);
+END;
+/
+```
+
+#### JSON
+
+```sql
+DECLARE
+  geom          SDO_GEOMETRY;
+  returned_json CLOB;
+  returned_geom SDO_GEOMETRY;
+BEGIN
+  SELECT g.geom INTO geom FROM geometries g WHERE g.id = 1;
+
+  -- From geometry to JSON
+  returned_json := SDO_UTIL.TO_JSON(geom);
+
+  -- From JSON to geometry
+  returned_geom := SDO_UTIL.FROM_JSON(returned_json);
+END;
+/
+```
+
 ## Common ORA error messages
 
 | Error code | Description |
@@ -2242,18 +2594,18 @@ FROM
 | ORA-13351 | Two or more rings of a complex polygon overlap |
 | ORA-13353 | The ELEM_INFO_ARRAY in an SDO_GEOMETRY definition has more or fewer elements than expected |
 | ORA-13354 | Incorrect offset in ELEM_INFO_ARRAY |
-| ORA-13354 | SDO_ORDINATE_ARRAY not grouped by number of dimensions specified |
+| ORA-13355 | SDO_ORDINATE_ARRAY not grouped by number of dimensions specified |
 | ORA-13236 | Internal error in R-tree processing: [SDO_Join in active txns not supported] |
 
 ## Best Practices
 
-* **Validate all geometries** after load, update and fix any validation errors before perforing any operations on the data, such as creating a spatial index.
-* **Always register `USER_SDO_GEOM_METADATA`** before creating a spatial index. The metadata defines the valid coordinate extent and tolerance.
+* **Validate all geometries** after load, update and fix any validation errors before performing any operations on the data, such as creating a spatial index.
+* **Register `USER_SDO_GEOM_METADATA`** before creating a spatial index. The metadata defines the valid coordinate extent and tolerance. It is required before Oracle AI Database 26ai. In 26ai it is created automatically with a tolerance of 0.05 if missing, but insert it yourself to control tolerance and bounds.
 * **Use WGS84 (SRID=4326)** for general-purpose geographic data (GPS coordinates). Use projected coordinate systems (UTM, State Plane) when precise metric distances are required.
 * **Gather statistics** on tables and spatial indexes.
-* **Set tolerance appropriately**: ~0.00001 degrees (≈1 meter) for geographic data, 0.001 for projected data in meters. Too tight a tolerance causes false "not equal" results; too loose conflates nearby features.
+* **Set tolerance appropriately**: for geodetic data (such as SRID 4326) the tolerance is in meters, typically 0.05 (5 cm); for projected data it is in the units of the coordinate system. Too tight a tolerance causes false "not equal" results; too loose conflates nearby features.
 * **Use spatial operators (`SDO_RELATE`, `SDO_NN`)** in WHERE clauses — not spatial functions (`SDO_GEOM.*`) — to leverage the spatial index.
-* To optimize the performance of spatial operator, set the database system parameter **SPATIAL_VECTOR_ACCELERATION** to TRUE. It is also the recommended default value.
+* To optimize the performance of spatial operators, set the database system parameter **SPATIAL_VECTOR_ACCELERATION** to `TRUE`.
 * **Pre-compute common distances** for frequently compared geometry pairs and store them as regular NUMBER columns with B-tree indexes.
 * **Use `SDO_NN` for nearest-neighbor queries** rather than `SDO_WITHIN_DISTANCE` with large radii, which scans more of the index.
 * **Partition large spatial tables** by geographic region (e.g., by state or country) to enable partition pruning in spatial queries.
@@ -2261,16 +2613,18 @@ FROM
 
 ## Common Mistakes
 
-### Mistake 1: Creating spatial index without metadata
+### Mistake 1: Creating spatial index without metadata (before 26ai)
+
+Before Oracle AI Database 26ai, creating a spatial index without metadata fails. In 26ai the metadata is created automatically with a default tolerance of 0.05, so insert it yourself only when you need a different tolerance or explicit bounds.
 
 ```sql
--- WRONG: will fail with ORA-13203
-CREATE INDEX idx_spatial ON stores(location) INDEXTYPE IS MDSYS.SPATIAL_INDEX;
+-- WRONG before 26ai: will fail with ORA-13203
+CREATE INDEX idx_spatial ON stores(geom) INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2;
 
 -- RIGHT: insert metadata first, then create index
 INSERT INTO user_sdo_geom_metadata VALUES (...);
 COMMIT;
-CREATE INDEX idx_spatial ON stores(location) INDEXTYPE IS MDSYS.SPATIAL_INDEX;
+CREATE INDEX idx_spatial ON stores(geom) INDEXTYPE IS MDSYS.SPATIAL_INDEX_V2;
 ```
 
 ### Mistake 2: Swapping Latitude and Longitude
@@ -2289,10 +2643,10 @@ SDO_POINT_TYPE(-122.4194, 37.7749, NULL)  -- San Francisco
 
 ```sql
 -- WRONG: SDO_GEOM.SDO_DISTANCE does not use the spatial index
-WHERE SDO_GEOM.SDO_DISTANCE(s.location, :point, 0.001) < 5000;
+WHERE SDO_GEOM.SDO_DISTANCE(s.geom, :point, 0.001) < 5000;
 
 -- RIGHT: use SDO_WITHIN_DISTANCE to get index-accelerated search
-WHERE SDO_WITHIN_DISTANCE(s.location, :point, 'distance=5000') = 'TRUE'
+WHERE SDO_WITHIN_DISTANCE(s.geom, :point, 'distance=5000') = 'TRUE'
 ```
 
 ### Mistake 4: Not Closing Polygon Rings
@@ -2300,6 +2654,8 @@ WHERE SDO_WITHIN_DISTANCE(s.location, :point, 'distance=5000') = 'TRUE'
 A polygon's first and last coordinate pairs must be identical to close the ring. An unclosed ring produces invalid geometry.
 
 ### Mistake 5: Wrong Tolerance for Coordinate System
+
+For geodetic coordinate systems such as SRID 4326, the tolerance is specified in meters, not in degrees. A value like 0.00001 means 0.01 millimeters. The documentation warns that a geodetic tolerance below 1 millimeter can result in a loss of precision.
 
 Using a very small tolerance (e.g., 0.000001) with projected coordinates in meters (where units are large numbers) causes nearly every operation to return unexpected results. Match the tolerance value to the unit scale of the SRID.
 
@@ -2311,11 +2667,27 @@ The SDO_JOIN operator is not supported when a composite B-tree spatial index is 
 
 Do not modify or delete any Oracle-supplied information in any of the tables or views that are used for coordinate system support. This includes all objects owned by the database user `MDSYS`.
 
+## Related Skills
+
+* `db/appdev/json-in-oracle.md` for working with GeoJSON documents
+* `db/design/partitioning-strategy.md` for partitioning large spatial tables
+* `db/performance/index-strategy.md` and `db/performance/explain-plan.md` for checking that spatial queries use the spatial index
+
 ## Oracle Version Notes (19c vs 26ai)
 
-* Baseline guidance in this file is valid for Oracle Database 19c unless a newer minimum version is explicitly called out.
-* Features marked as 21c, 23c, or 23ai should be treated as Oracle Database 26ai-capable features; keep 19c-compatible alternatives for mixed-version estates.
-* For dual-support environments, test syntax and package behavior in both 19c and 26ai because defaults and deprecations can differ by release update.
+Baseline guidance in this file is valid for Oracle Database 19c unless a newer minimum version is explicitly called out.
+
+| Feature | 19c | 26ai |
+|---|---|---|
+| `SPATIAL_INDEX_V2` (system-managed, partition-aware) | Yes (since 12.2) | Yes |
+| Manual `USER_SDO_GEOM_METADATA` insert before index creation | Required | Optional (created automatically with tolerance 0.05; needs at least one non-NULL geometry) |
+| `SDO_GTYPE` and `SDO_SRID` constants | No, use the numeric values | Yes |
+| `SDO_GEOMETRY(longitude, latitude)` constructor | No, use the 5-argument constructor | Yes (sets SRID 4326) |
+| Operator condition without `= 'TRUE'` | No | Yes |
+| `DROP TABLE IF EXISTS` in scripts | No | Yes |
+| Spatiotemporal point queries (CBTREE index with `FILTER BY`) | No | Yes (Release Update 23.26.3 or later) |
+
+For mixed-version environments, test syntax and package behavior in both 19c and 26ai, because defaults can differ by release update.
 
 ## Sources
 
@@ -2323,5 +2695,22 @@ Do not modify or delete any Oracle-supplied information in any of the tables or 
 
 * [Oracle Database 19c, Spatial Developer's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/19/spatl/)
 * [Oracle AI Database 26ai, Spatial Developer's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/)
-* [Oracle Database Error Messages](https://docs.oracle.com/en/error-help/db/ora-index.html)
+* [Oracle AI Database Error Messages](https://docs.oracle.com/en/error-help/db/ora-index.html)
+* [Use Oracle Java on Autonomous AI Database](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/autonomous-oracle-java.html)
 * [Use Oracle Spatial with Autonomous AI Database](https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/spatial-autonomous-database.html)
+* [Changes in This Release for Oracle Spatial Developer's Guide (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/changes-this-release-oracle-spatial-developers-guide.html)
+* [SDO_GEOMETRY Object Type (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_geometry-object-type.html)
+* [Geometry Metadata Views (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/geometry-metadata-views.html)
+* [Data Model, including tolerance (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/data-model.html)
+* [Getting Started with Longitude/Latitude Spatial Data (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/getting-started-longitude-latitude-spatial-data-creating-and-indexing.html)
+* [SDO_WITHIN_DISTANCE (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_within_distance.html)
+* [SDO_NN (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_nn.html)
+* [Spatial Temporal Query Support for Point Data (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/spatial-temporal-query-support-point-data.html)
+* [Using FILTER BY with CBTREE Spatial Indexes (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/creating-spatial-index.html)
+* [CREATE INDEX for spatial indexes (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/create-index.html)
+* [SDO_CS.TRANSFORM (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_cs-transform.html)
+* [SDO_GEOM.SDO_BUFFER (26ai)](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_geom-sdo_buffer.html)
+
+### Oracle Blogs
+
+* [High-performance spatiotemporal analysis in Oracle AI Database](https://blogs.oracle.com/database/high-performance-spatiotemporal-analysis-in-oracle-ai-database)
