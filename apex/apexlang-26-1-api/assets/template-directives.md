@@ -31,4 +31,6 @@ ALT:=&ALT_TEXT!ATTR.
 {apply THEME$AVATAR/}
 ```
 
+{% raw %}
 Template Components use server-side rendering. A directive can be escaped as `{{/}` when a literal `{` would otherwise be parsed as a directive. Comments use `{!comment text/}` and emit no output.
+{% endraw %}
