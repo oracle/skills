@@ -1,0 +1,31 @@
+## Template options
+
+- `u-colors` — Apply Theme Colors; Applies the colors from the theme's color palette to the icons or initials within cards.;
+- `t-Cards--displaySubtitle` — Display Subtitle; -;
+- Style
+  - `t-Cards--basic` — Basic; -;
+  - `t-Cards--compact` — Compact; Use this option when you want to show smaller cards.;
+  - `t-Cards--featured force-fa-lg` — Featured; -;
+  - `t-Cards--featured t-Cards--block force-fa-lg` — Block; -;
+- Icons
+  - `t-Cards--displayIcons` — Display Icons; -;
+  - `t-Cards--displayInitials` — Display Initials; Initials come from List Attribute 3;
+- Layout
+  - `t-Cards--stacked` — Stacked; Stacks the cards on top of each other.;
+  - `t-Cards--cols` — 2 Columns; -;
+  - `t-Cards--3cols` — 3 Columns; -;
+  - `t-Cards--4cols` — 4 Columns; -;
+  - `t-Cards--5cols` — 5 Columns; -;
+  - `t-Cards--float` — Float; -;
+  - `t-Cards--spanHorizontally` — Span Horizontally; -;
+- Body Text — Determines the height of the card body.
+  - `t-Cards--desc-2ln` — 2 Lines; -;
+  - `t-Cards--desc-3ln` — 3 Lines; -;
+  - `t-Cards--desc-4ln` — 4 Lines; -;
+  - `t-Cards--hideBody` — Hidden; This option hides the card body which contains description and subtext.;
+- Icon Shape — Determines the shape of the icon.
+  - `t-Cards--iconsRounded` — Rounded Corners; The icons are displayed within a square with rounded corners.;
+  - `t-Cards--iconsSquare` — Square; The icons are displayed within a square shape.;
+- Animation — Sets the hover and focus animation.
+  - `t-Cards--animColorFill` — Color Fill; Fills the card background with the color of the icon or default link style.;
+  - `t-Cards--animRaiseCard` — Raise Card; Raises the card so it pops up.;

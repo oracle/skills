@@ -17,5 +17,4 @@
 
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

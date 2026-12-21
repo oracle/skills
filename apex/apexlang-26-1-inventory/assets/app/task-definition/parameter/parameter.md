@@ -2,25 +2,25 @@
 
 - componentType: `parameter`
 - identifierRequired: true
+- identifierProperty: `staticId`
 
 ## Properties
 
-### validation
-
-- `required` — `<BOOLEAN>`; —; Yes; `Y`; —; —; —;
-
 ### identification (direct group)
 
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `dataType` — `<STRING>`; —; Yes; `VARCHAR2`; `<enum:[string:"String"]>`; —; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
 - `label` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
+- `dataType` — `<STRING>`; —; Yes; `string`; `<enum:[string:"String"]>`; —; —;
+
+### validation
+
+- `required` — `<BOOLEAN>`; —; Yes; `true`; —; —; —;
 
 ### advanced
 
-- `showOnTaskDetails` — `<BOOLEAN>`; —; Yes; `Y`; —; —; —;
-- `updatable` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
+- `showOnTaskDetails` — `<BOOLEAN>`; —; Yes; `true`; —; —; —;
+- `updatable` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
 
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

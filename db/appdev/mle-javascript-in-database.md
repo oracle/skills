@@ -100,6 +100,7 @@ Important behavior:
 
 Inline MLE call specifications embed JavaScript code directly in `CREATE FUNCTION` and `CREATE PROCEDURE` DDLs, so you can define the JavaScript logic right in the database object instead of deploying a separate module. They are best for simple, one-off functionality, while module-based call specifications are better for larger or reusable code.
 
+{% raw %}
 ```sql
 CREATE OR REPLACE FUNCTION date_to_epoch (
   "theDate" TIMESTAMP WITH TIME ZONE
@@ -121,10 +122,11 @@ AS MLE LANGUAGE JAVASCRIPT
 }};
 /
 ```
+{% endraw %}
 
 Important behavior:
 
-- Use `MLE LANGUAGE JAVASCRIPT` to mark the function or procedure as JavaScript, and wrap the JavaScript body in matching delimiters such as `{{ ... }}`. The delimiters must match and cannot be reserved words or a dot.
+- Use `MLE LANGUAGE JAVASCRIPT` to mark the function or procedure as JavaScript, and wrap the JavaScript body in matching delimiters such as {% raw %}`{{ ... }}`{% endraw %}. The delimiters must match and cannot be reserved words or a dot.
 - Use `MLE LANGUAGE JAVASCRIPT PURE` to disable access to the database
 - PL/SQL arguments are converted automatically to JavaScript types and passed into the JavaScript body. Parameter names are mapped to JavaScript names, and unquoted names become uppercase.
 - For functions, the JavaScript return value is converted back to the PL/SQL return type. Procedures do not have a return value.
@@ -430,6 +432,7 @@ SIGNATURE 'helloWorld';
 
 For inline call specifications you can add the PURE keyword directly:
 
+{% raw %}
 ```sql
 create or replace function epoch_to_date(
     "p_epoch" number
@@ -442,6 +445,7 @@ as mle language javascript PURE
 }};
 /
 ```
+{% endraw %}
 
 You can also specify the PURE keyword for dynamic MLE:
 

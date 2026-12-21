@@ -1,0 +1,18 @@
+- u-bg-none||background: none;|Removes background image|true|extended|||sm:u-bg-none,md:u-bg-none,lg:u-bg-none,xl:u-bg-none,xxl:u-bg-none
+- u-bg-transparent||background-color: transparent;|Sets background color to transparent|true|extended|||sm:u-bg-transparent,md:u-bg-transparent,lg:u-bg-transparent,xl:u-bg-transparent,xxl:u-bg-transparent
+- u-bg-bottom||background-position: bottom;|Positions background image at the bottom|true|extended|||sm:u-bg-bottom,md:u-bg-bottom,lg:u-bg-bottom,xl:u-bg-bottom,xxl:u-bg-bottom
+- u-bg-bottom-left||background-position: bottom left;|Positions background image at the bottom-left corner|true|extended|||sm:u-bg-bottom-left,md:u-bg-bottom-left,lg:u-bg-bottom-left,xl:u-bg-bottom-left,xxl:u-bg-bottom-left
+- u-bg-bottom-right||background-position: bottom right;|Positions background image at the bottom-right corner|true|extended|||sm:u-bg-bottom-right,md:u-bg-bottom-right,lg:u-bg-bottom-right,xl:u-bg-bottom-right,xxl:u-bg-bottom-right
+- u-bg-center||background-position: center;|Centers background image both horizontally and vertically|true|extended|||sm:u-bg-center,md:u-bg-center,lg:u-bg-center,xl:u-bg-center,xxl:u-bg-center
+- u-bg-left||background-position: left;|Positions background image to the left|true|extended|||sm:u-bg-left,md:u-bg-left,lg:u-bg-left,xl:u-bg-left,xxl:u-bg-left
+- u-bg-right||background-position: right;|Positions background image to the right|true|extended|||sm:u-bg-right,md:u-bg-right,lg:u-bg-right,xl:u-bg-right,xxl:u-bg-right
+- u-bg-top||background-position: top;|Positions background image at the top|true|extended|||sm:u-bg-top,md:u-bg-top,lg:u-bg-top,xl:u-bg-top,xxl:u-bg-top
+- u-bg-top-left||background-position: top left;|Positions background image at the top-left corner|true|extended|||sm:u-bg-top-left,md:u-bg-top-left,lg:u-bg-top-left,xl:u-bg-top-left,xxl:u-bg-top-left
+- u-bg-top-right||background-position: top right;|Positions background image at the top-right corner|true|extended|||sm:u-bg-top-right,md:u-bg-top-right,lg:u-bg-top-right,xl:u-bg-top-right,xxl:u-bg-top-right
+- u-bg-no-repeat||background-repeat: no-repeat;|Prevents background image from repeating|true|extended|||sm:u-bg-no-repeat,md:u-bg-no-repeat,lg:u-bg-no-repeat,xl:u-bg-no-repeat,xxl:u-bg-no-repeat
+- u-bg-repeat||background-repeat: repeat;|Repeats background image in both directions|true|extended|||sm:u-bg-repeat,md:u-bg-repeat,lg:u-bg-repeat,xl:u-bg-repeat,xxl:u-bg-repeat
+- u-bg-repeat-x||background-repeat: repeat-x;|Repeats background image horizontally only|true|extended|||sm:u-bg-repeat-x,md:u-bg-repeat-x,lg:u-bg-repeat-x,xl:u-bg-repeat-x,xxl:u-bg-repeat-x
+- u-bg-repeat-y||background-repeat: repeat-y;|Repeats background image vertically only|true|extended|||sm:u-bg-repeat-y,md:u-bg-repeat-y,lg:u-bg-repeat-y,xl:u-bg-repeat-y,xxl:u-bg-repeat-y
+- u-bg-auto||background-size: auto;|Sets background size to auto (natural size)|true|extended|||sm:u-bg-auto,md:u-bg-auto,lg:u-bg-auto,xl:u-bg-auto,xxl:u-bg-auto
+- u-bg-contain||background-size: contain;|Scales background image to fit within container while maintaining aspect ratio|true|extended|||sm:u-bg-contain,md:u-bg-contain,lg:u-bg-contain,xl:u-bg-contain,xxl:u-bg-contain
+- u-bg-cover||background-size: cover;|Scales background image to cover entire container while maintaining aspect ratio|true|extended|||sm:u-bg-cover,md:u-bg-cover,lg:u-bg-cover,xl:u-bg-cover,xxl:u-bg-cover

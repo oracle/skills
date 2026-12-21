@@ -2,6 +2,7 @@
 
 - componentType: `webCredential`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `workspace-components/credentials/<filename>.apx`
 
 ## Properties
@@ -9,35 +10,34 @@
 ### identification (direct group)
 
 - `name` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `type` — `<STRING>`; —; Yes; `BASIC`; `<enum:[basicAuthentication:"Basic Authentication", oauth2ClientCredentialsFlow:"OAuth2 Client Credentials Flow", oci:"Oracle Cloud Infrastructure (OCI)", httpHeader:"HTTP Header", urlQueryString:"URL Query String", keyPair:"Key Pair", certificatePrivateKeyPair:"Certificate/Private Key Pair", oauth2PasswordFlow:"OAuth2 Password Flow", signedUserAssertion:"Signed User Assertion", userAssertionSigningCertificate:"User Assertion Signing Certificate"]>`; —; —;
-
-### advanced
-
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `namedScopes` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = signedUserAssertion` or `webCredential[identification.type] = oauth2PasswordFlow`;
-- `usernameExpression` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = signedUserAssertion`;
-- `signingCredential` — `<@webCredential>`; —; Yes; —; —; lovType=COMPONENT; `webCredential[identification.type] = signedUserAssertion`;
-- `authenticationCredential` — `<@webCredential>`; —; Yes; —; —; lovType=COMPONENT; `webCredential[identification.type] = oauth2PasswordFlow`;
-- `tokenAuthenticationMethod` — `<STRING>`; —; Yes; `BASIC`; `<enum:[clientIdAndClientSecretInBody:"Client ID and Client Secret in Body", basicAuthentication:"Basic Authentication", basicAuthenticationAndClientIdInBody:"Basic Authentication and Client ID in Body", clientIdInBody:"Client ID in Body"]>`; —; `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = oauth2PasswordFlow`;
-- `promptOnInstall` — `<BOOLEAN>`; —; Yes; `N`; —; —; `webCredential[identification.type] = basicAuthentication` or `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = signedUserAssertion` or `webCredential[identification.type] = oauth2PasswordFlow`;
-- `validForUrls` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = basicAuthentication` or `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = signedUserAssertion` or `webCredential[identification.type] = oauth2PasswordFlow`;
-
-### comments
-
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `type` — `<STRING>`; —; Yes; `basicAuthentication`; `<enum:[basicAuthentication:"Basic Authentication", oauth2ClientCredentialsFlow:"OAuth2 Client Credentials Flow", oci:"Oracle Cloud Infrastructure (OCI)", httpHeader:"HTTP Header", urlQueryString:"URL Query String", keyPair:"Key Pair", certificatePrivateKeyPair:"Certificate/Private Key Pair", oauth2PasswordFlow:"OAuth2 Password Flow", signedUserAssertion:"Signed User Assertion", userAssertionSigningCertificate:"User Assertion Signing Certificate"]>`; —; —;
 
 ### authentication
 
-- `audienceList` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = userAssertionSigningCertificate`;
-- `certificateAlias` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = userAssertionSigningCertificate`;
-- `publicKey` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = keyPair`;
-- `ociTenancyId` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = oci`;
-- `ociPublicKeyFingerprint` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = oci`;
-- `certificate` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = certificatePrivateKeyPair` or `webCredential[identification.type] = userAssertionSigningCertificate`;
-- `credentialName` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = httpHeader` or `webCredential[identification.type] = urlQueryString`;
-- `ociUserId` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = oci`;
-- `databaseCredentialName` — `<STRING>`; —; No; —; —; maxLength=128; `webCredential[identification.type] = basicAuthentication` or `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = signedUserAssertion` or `webCredential[identification.type] = oauth2PasswordFlow`;
-- `oauthScope` — `<STRING>`; —; No; —; —; maxLength=255; `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = signedUserAssertion` or `webCredential[identification.type] = oauth2PasswordFlow`;
-- `clientIdOrUsername` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = basicAuthentication` or `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = signedUserAssertion` or `webCredential[identification.type] = oauth2PasswordFlow`;
-- `instanceLevelDatabaseCredential` — `<BOOLEAN>`; —; Yes; `N`; —; —; `webCredential[authentication.databaseCredentialName] = sample` and (`webCredential[identification.type] = basicAuthentication` or `webCredential[identification.type] = oauth2ClientCredentialsFlow` or `webCredential[identification.type] = signedUserAssertion` or `webCredential[identification.type] = oauth2PasswordFlow`);
+- `databaseCredentialName` — `<STRING>`; —; No; —; —; maxLength=128; `webCredential[identification.type] = basicAuthentication [explicit]` or `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = signedUserAssertion [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`;
+- `instanceLevelDatabaseCredential` — `<BOOLEAN>`; —; Yes; `false`; —; —; `webCredential[authentication.databaseCredentialName] is present` and (`webCredential[identification.type] = basicAuthentication [explicit]` or `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = signedUserAssertion [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`);
+- `oauthScope` — `<STRING>`; —; No; —; —; maxLength=255; `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = signedUserAssertion [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`;
+- `clientIdOrUsername` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[authentication.databaseCredentialName] is absent` and (`webCredential[identification.type] = basicAuthentication [explicit]` or `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = signedUserAssertion [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`);
+- `ociUserId` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = oci [explicit]`;
+- `ociTenancyId` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = oci [explicit]`;
+- `ociPublicKeyFingerprint` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = oci [explicit]`;
+- `certificate` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; `webCredential[identification.type] = certificatePrivateKeyPair [explicit]` or `webCredential[identification.type] = userAssertionSigningCertificate [explicit]`;
+- `publicKey` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; `webCredential[identification.type] = keyPair [explicit]`;
+- `audienceList` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = userAssertionSigningCertificate [explicit]`;
+- `certificateAlias` — `<STRING>`; —; No; —; —; —; `webCredential[identification.type] = userAssertionSigningCertificate [explicit]`;
+- `credentialName` — `<STRING>`; —; No; —; —; maxLength=4000; `webCredential[identification.type] = httpHeader [explicit]` or `webCredential[identification.type] = urlQueryString [explicit]`;
 
+### advanced
+
+- `validForUrls` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none; `webCredential[identification.type] != keyPair` and `webCredential[identification.type] != userAssertionSigningCertificate` and `webCredential[authentication.databaseCredentialName] is absent` and (`webCredential[identification.type] = basicAuthentication [explicit]` or `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = signedUserAssertion [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`);
+- `signingCredential` — `<@webCredential>`; —; Yes; —; —; lovType=COMPONENT; `webCredential[identification.type] = signedUserAssertion [explicit]`;
+- `usernameExpression` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=plsql, maxLength=4000; `webCredential[identification.type] = signedUserAssertion [explicit]`;
+- `namedScopes` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=json; `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = signedUserAssertion [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`;
+- `authenticationCredential` — `<@webCredential>`; —; Yes; —; —; lovType=COMPONENT; `webCredential[identification.type] = oauth2PasswordFlow [explicit]`;
+- `tokenAuthenticationMethod` — `<STRING>`; —; Yes; `basicAuthentication`; `<enum:[clientIdAndClientSecretInBody:"Client ID and Client Secret in Body", basicAuthentication:"Basic Authentication", basicAuthenticationAndClientIdInBody:"Basic Authentication and Client ID in Body", clientIdInBody:"Client ID in Body"]>`; —; `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
+- `promptOnInstall` — `<BOOLEAN>`; —; Yes; `false`; —; —; `webCredential[authentication.databaseCredentialName] is absent` and (`webCredential[identification.type] = basicAuthentication [explicit]` or `webCredential[identification.type] = oauth2ClientCredentialsFlow [explicit]` or `webCredential[identification.type] = signedUserAssertion [explicit]` or `webCredential[identification.type] = oauth2PasswordFlow [explicit]`);
+
+### comments
+
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

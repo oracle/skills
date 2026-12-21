@@ -1,0 +1,210 @@
+- base / outline-offset|--u-base-outline-offset|2px
+- blur / lg|--u-blur-lg|1rem
+- blur / md|--u-blur-md|0.5rem
+- blur / sm|--u-blur-sm|0.25rem
+- border / w-0|--u-border-w-0|0
+- border / w-1|--u-border-w-1|0.0625rem
+- border / w-2|--u-border-w-2|0.125rem
+- border / w-4|--u-border-w-4|0.25rem
+- border / w-8|--u-border-w-8|0.5rem
+- border-card|--u-border-card|rgba(22, 21, 19, .08)
+- border-default|--u-border-default|rgba(22, 21, 19, .14)
+- border-disabled|--u-border-disabled|rgba(22, 21, 19, .1)
+- border-error|--u-border-error|#a22c1c
+- border-focus|--u-border-focus|#227e9e
+- border-input|--u-border-input|rgba(22, 21, 19, .14)
+- border-inverse-default|--u-border-inverse-default|hsla(0, 0%, 100%, .5)
+- border-inverse-strong|--u-border-inverse-strong|hsla(0, 0%, 100%, .5)
+- border-inverse-subtle|--u-border-inverse-subtle|hsla(0, 0%, 100%, .12)
+- border-region|--u-border-region|rgba(22, 21, 19, .08)
+- border-selected|--u-border-selected|#053242
+- border-strong|--u-border-strong|rgba(22, 21, 19, .18)
+- border-subtle|--u-border-subtle|rgba(22, 21, 19, .08)
+- breakpoints / lg|--u-breakpoint-lg|64rem
+- breakpoints / md|--u-breakpoint-md|48rem
+- breakpoints / sm|--u-breakpoint-sm|40rem
+- breakpoints / xl|--u-breakpoint-xl|80rem
+- breakpoints / xxl|--u-breakpoint-xxl|96rem
+- color / 1|--u-color-1|#00688c
+- color / 1-contrast|--u-color-1-contrast|#fff
+- color / 10|--u-color-10|#586363
+- color / 10-contrast|--u-color-10-contrast|#fff
+- color / 11|--u-color-11|#6f757e
+- color / 11-contrast|--u-color-11-contrast|#fff
+- color / 12|--u-color-12|#B2AA91
+- color / 12-contrast|--u-color-12-contrast|#000
+- color / 13|--u-color-13|#ee7373
+- color / 13-contrast|--u-color-13-contrast|#000
+- color / 14|--u-color-14|#227e9e
+- color / 14-contrast|--u-color-14-contrast|#fff
+- color / 15|--u-color-15|#bd4332
+- color / 15-contrast|--u-color-15-contrast|#fff
+- color / 16|--u-color-16|#00688c
+- color / 16-contrast|--u-color-16-contrast|#fff
+- color / 17|--u-color-17|#E18212
+- color / 17-contrast|--u-color-17-contrast|#000
+- color / 18|--u-color-18|#508223
+- color / 18-contrast|--u-color-18-contrast|#fff
+- color / 19|--u-color-19|#315357
+- color / 19-contrast|--u-color-19-contrast|#fff
+- color / 2|--u-color-2|#AA643B
+- color / 2-contrast|--u-color-2-contrast|#fff
+- color / 20|--u-color-20|#437C94
+- color / 20-contrast|--u-color-20-contrast|#fff
+- color / 21|--u-color-21|#32515E
+- color / 21-contrast|--u-color-21-contrast|#fff
+- color / 22|--u-color-22|#4F5573
+- color / 22-contrast|--u-color-22-contrast|#fff
+- color / 23|--u-color-23|#846A92
+- color / 23-contrast|--u-color-23-contrast|#fff
+- color / 24|--u-color-24|#7A4753
+- color / 24-contrast|--u-color-24-contrast|#fff
+- color / 25|--u-color-25|#8B9D9E
+- color / 25-contrast|--u-color-25-contrast|#000
+- color / 26|--u-color-26|#5c6169
+- color / 26-contrast|--u-color-26-contrast|#fff
+- color / 27|--u-color-27|#6E6A5A
+- color / 27-contrast|--u-color-27-contrast|#fff
+- color / 28|--u-color-28|#b04848
+- color / 28-contrast|--u-color-28-contrast|#fff
+- color / 29|--u-color-29|#5fa2ba
+- color / 29-contrast|--u-color-29-contrast|#000
+- color / 3|--u-color-3|#3F6B4B
+- color / 3-contrast|--u-color-3-contrast|#fff
+- color / 30|--u-color-30|#8D4F2E
+- color / 30-contrast|--u-color-30-contrast|#fff
+- color / 31|--u-color-31|#74A683
+- color / 31-contrast|--u-color-31-contrast|#000
+- color / 32|--u-color-32|#1F3A4B
+- color / 32-contrast|--u-color-32-contrast|#fff
+- color / 33|--u-color-33|#A2BCC6
+- color / 33-contrast|--u-color-33-contrast|#000
+- color / 34|--u-color-34|#ADB6D2
+- color / 34-contrast|--u-color-34-contrast|#000
+- color / 35|--u-color-35|#4D3C57
+- color / 35-contrast|--u-color-35-contrast|#fff
+- color / 36|--u-color-36|#D9ABB6
+- color / 36-contrast|--u-color-36-contrast|#000
+- color / 37|--u-color-37|#3C4545
+- color / 37-contrast|--u-color-37-contrast|#fff
+- color / 38|--u-color-38|#34363b
+- color / 38-contrast|--u-color-38-contrast|#fff
+- color / 39|--u-color-39|#E9E1CA
+- color / 39-contrast|--u-color-39-contrast|#000
+- color / 4|--u-color-4|#76A2A0
+- color / 4-contrast|--u-color-4-contrast|#000
+- color / 40|--u-color-40|#04536f
+- color / 40-contrast|--u-color-40-contrast|#fff
+- color / 41|--u-color-41|#f0a957
+- color / 41-contrast|--u-color-41-contrast|#000
+- color / 42|--u-color-42|#8ac94f
+- color / 42-contrast|--u-color-42-contrast|#000
+- color / 43|--u-color-43|#ec4f3a
+- color / 43-contrast|--u-color-43-contrast|#000
+- color / 44|--u-color-44|#f7a0a0
+- color / 44-contrast|--u-color-44-contrast|#000
+- color / 45|--u-color-45|#de7a6d
+- color / 45-contrast|--u-color-45-contrast|#000
+- color / 5|--u-color-5|#325C72
+- color / 5-contrast|--u-color-5-contrast|#fff
+- color / 6|--u-color-6|#587B86
+- color / 6-contrast|--u-color-6-contrast|#fff
+- color / 7|--u-color-7|#6B7494
+- color / 7-contrast|--u-color-7-contrast|#fff
+- color / 8|--u-color-8|#6F577B
+- color / 8-contrast|--u-color-8-contrast|#fff
+- color / 9|--u-color-9|#A36472
+- color / 9-contrast|--u-color-9-contrast|#fff
+- divider-default|--u-divider-default|rgba(22, 21, 19, .12)
+- divider-inverse-default|--u-divider-inverse-default|hsla(0, 0%, 100%, .12)
+- divider-inverse-strong|--u-divider-inverse-strong|hsla(0, 0%, 100%, .5)
+- divider-inverse-subtle|--u-divider-inverse-subtle|hsla(0, 0%, 100%, .12)
+- divider-strong|--u-divider-strong|rgba(22, 21, 19, .18)
+- divider-subtle|--u-divider-subtle|rgba(22, 21, 19, .08)
+- duration / fast|--u-duration-fast|120ms
+- duration / normal|--u-duration-normal|180ms
+- duration / slow|--u-duration-slow|260ms
+- easing / standard|--u-easing-standard|cubic-bezier(0.2, 0, 0, 1)
+- font-family / mono|--u-font-family-mono|ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace
+- font-family / sans|--u-font-family-sans|system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"
+- font-family / serif|--u-font-family-serif|ui-serif, Georgia, Cambria, "Times New Roman", Times, serif
+- font-size / 2xl|--u-font-size-2xl|1.5rem
+- font-size / 3xl|--u-font-size-3xl|1.875rem
+- font-size / 4xl|--u-font-size-4xl|2.25rem
+- font-size / lg|--u-font-size-lg|1.125rem
+- font-size / md|--u-font-size-md|1rem
+- font-size / sm|--u-font-size-sm|0.875rem
+- font-size / xl|--u-font-size-xl|1.25rem
+- font-size / xs|--u-font-size-xs|0.75rem
+- font-size / xxs|--u-font-size-xxs|0.5rem
+- font-weight / black|--u-font-weight-black|900
+- font-weight / bold|--u-font-weight-bold|700
+- font-weight / light|--u-font-weight-light|300
+- font-weight / normal|--u-font-weight-normal|400
+- font-weight / semibold|--u-font-weight-semibold|500
+- font-weight / thin|--u-font-weight-thin|100
+- fractions / fr-1_2|--u-fr-1_2|50%
+- fractions / fr-1_3|--u-fr-1_3|33.333%
+- fractions / fr-1_4|--u-fr-1_4|25%
+- fractions / fr-1_5|--u-fr-1_5|20%
+- fractions / fr-1_6|--u-fr-1_6|16.667%
+- fractions / fr-2_3|--u-fr-2_3|66.667%
+- fractions / fr-2_4|--u-fr-2_4|50%
+- fractions / fr-2_5|--u-fr-2_5|40%
+- fractions / fr-2_6|--u-fr-2_6|33.333%
+- fractions / fr-3_4|--u-fr-3_4|75%
+- fractions / fr-3_5|--u-fr-3_5|60%
+- fractions / fr-3_6|--u-fr-3_6|50%
+- fractions / fr-4_5|--u-fr-4_5|80%
+- fractions / fr-4_6|--u-fr-4_6|66.667%
+- fractions / fr-5_6|--u-fr-5_6|83.333%
+- icon-disabled|--u-icon-disabled|rgba(22, 21, 19, .4)
+- icon-inverse-disabled|--u-icon-inverse-disabled|hsla(0, 0%, 100%, .4)
+- icon-inverse-link|--u-icon-inverse-link|#5fa2ba
+- icon-inverse-muted|--u-icon-inverse-muted|hsla(0, 0%, 100%, .6)
+- icon-inverse-primary|--u-icon-inverse-primary|#fff
+- icon-inverse-secondary|--u-icon-inverse-secondary|hsla(0, 0%, 100%, .7)
+- icon-link|--u-icon-link|#00688c
+- icon-muted|--u-icon-muted|rgba(22, 21, 19, .6)
+- icon-primary|--u-icon-primary|#161513
+- icon-secondary|--u-icon-secondary|rgba(22, 21, 19, .7)
+- line-clamp / 1|--u-line-clamp-1|1
+- line-clamp / 2|--u-line-clamp-2|2
+- line-clamp / 3|--u-line-clamp-3|3
+- line-clamp / 4|--u-line-clamp-4|4
+- line-clamp / 5|--u-line-clamp-5|5
+- line-height / 2xl|--u-line-height-2xl|2rem
+- line-height / 3xl|--u-line-height-3xl|2.25rem
+- line-height / 4xl|--u-line-height-4xl|2.5rem
+- line-height / lg|--u-line-height-lg|1.75rem
+- line-height / loose|--u-line-height-loose|2
+- line-height / md|--u-line-height-md|1.5rem
+- line-height / none|--u-line-height-none|1
+- line-height / normal|--u-line-height-normal|1.5
+- line-height / relaxed|--u-line-height-relaxed|1.625
+- line-height / sm|--u-line-height-sm|1.25rem
+- line-height / snug|--u-line-height-snug|1.375
+- line-height / tight|--u-line-height-tight|1.25
+- line-height / xl|--u-line-height-xl|1.75rem
+- line-height / xs|--u-line-height-xs|1rem
+- line-height / xxs|--u-line-height-xxs|0.75rem
+- overlay-active|--u-overlay-active|rgba(22, 21, 19, .16)
+- overlay-hover|--u-overlay-hover|rgba(22, 21, 19, .08)
+- overlay-scrim|--u-overlay-scrim|rgba(22, 21, 19, .4)
+- overlay-selected|--u-overlay-selected|#edf6f9
+- page-background|--u-page-background|#FBF9F8
+- page-background-canvas|--u-page-background-canvas|#e4e1dd
+- page-background-standard|--u-page-background-standard|#fff
+- radius / 2xl|--u-radius-2xl|1.5rem
+- radius / 3xl|--u-radius-3xl|2rem
+- radius / full|--u-radius-full|624.9375rem
+- radius / lg|--u-radius-lg|0.75rem
+- radius / md|--u-radius-md|0.5rem
+- radius / sm|--u-radius-sm|0.25rem
+- radius / xl|--u-radius-xl|1rem
+- radius / xs|--u-radius-xs|0.125rem
+- shadow / shadow-lg|--u-shadow-lg|0 8px 16px rgba(0, 0, 0, 0.12)
+- shadow / shadow-md|--u-shadow-md|0 2px 4px rgba(0, 0, 0, 0.1)
+- shadow / shadow-sm|--u-shadow-sm|0 1px 2px rgba(0, 0, 0, 0.1)
+- shadow / shadow-xl|--u-shadow-xl|0 12px 24px rgba(0, 0, 0, 0.14)
+- shadow / shadow-xs|--u-shadow-xs|0 1px 1px rgba(0, 0, 0, 0.1)

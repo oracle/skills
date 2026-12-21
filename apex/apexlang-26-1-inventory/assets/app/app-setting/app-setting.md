@@ -2,32 +2,32 @@
 
 - componentType: `appSetting`
 - identifierRequired: true
+- identifierProperty: `staticId`
 
 ## Properties
 
-### validation
+### identification (direct group)
 
-- `required` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
-- `validValues` — `<STRING>`; —; No; —; —; maxLength=4000; —;
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255; —;
 
 ### value
 
-- `staticValue` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-- `onUpgradeKeepValue` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
+- `staticValue` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;
+- `onUpgradeKeepValue` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
 
-### identification (direct group)
+### validation
 
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-
-### subscription
-
-- `master` — `<@appSetting>`; —; No; —; —; lovType=COMPONENT; —;
+- `required` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
+- `validValues` — `<STRING>`; —; No; —; —; maxLength=4000; —;
 
 ### config
 
 - `buildOption` — `<@buildOption>`; —; No; —; —; lovType=COMPONENT; —;
 
+### subscription
+
+- `master` — `<@appSetting>`; —; No; —; —; lovType=COMPONENT; —;
+
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

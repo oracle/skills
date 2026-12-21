@@ -1,0 +1,83 @@
+- u-height-6|u-h-6,u-block-size-6|block-size: var(--u-size-6, .375rem);|Sets block size via size-6 token (.375rem /6px fallback)|true|default
+- u-height-60|u-h-60,u-block-size-60|block-size: var(--u-size-60, 3.75rem);|Sets block size via size-60 token (3.75rem / 60px fallback)|true|default
+- u-height-600|u-h-600,u-block-size-600|block-size: var(--u-size-600, 37.5rem);|Sets block size via size-600 token (37.5rem / 600px fallback)|true|default
+- u-height-610|u-h-610,u-block-size-610|block-size: var(--u-size-610, 38.125rem);|Sets block size via size-610 token (38.125rem / 610px fallback)|true|default
+- u-height-620|u-h-620,u-block-size-620|block-size: var(--u-size-620, 38.75rem);|Sets block size via size-620 token (38.75rem / 620px fallback)|true|default
+- u-height-630|u-h-630,u-block-size-630|block-size: var(--u-size-630, 39.375rem);|Sets block size via size-630 token (39.375rem / 630px fallback)|true|default
+- u-height-640|u-h-640,u-block-size-640|block-size: var(--u-size-640, 40rem);|Sets block size via size-640 token (40rem / 640px fallback)|true|default
+- u-height-650|u-h-650,u-block-size-650|block-size: var(--u-size-650, 40.625rem);|Sets block size via size-650 token (40.625rem / 650px fallback)|true|default
+- u-height-660|u-h-660,u-block-size-660|block-size: var(--u-size-660, 41.25rem);|Sets block size via size-660 token (41.25rem / 660px fallback)|true|default
+- u-height-670|u-h-670,u-block-size-670|block-size: var(--u-size-670, 41.875rem);|Sets block size via size-670 token (41.875rem / 670px fallback)|true|default
+- u-height-680|u-h-680,u-block-size-680|block-size: var(--u-size-680, 42.5rem);|Sets block size via size-680 token (42.5rem / 680px fallback)|true|default
+- u-height-690|u-h-690,u-block-size-690|block-size: var(--u-size-690, 43.125rem);|Sets block size via size-690 token (43.125rem / 690px fallback)|true|default
+- u-height-70|u-h-70,u-block-size-70|block-size: var(--u-size-70, 4.375rem);|Sets block size via size-70 token (4.375rem / 70px fallback)|true|default
+- u-height-700|u-h-700,u-block-size-700|block-size: var(--u-size-700, 43.75rem);|Sets block size via size-700 token (43.75rem / 700px fallback)|true|default
+- u-height-710|u-h-710,u-block-size-710|block-size: var(--u-size-710, 44.375rem);|Sets block size via size-710 token (44.375rem / 710px fallback)|true|default
+- u-height-720|u-h-720,u-block-size-720|block-size: var(--u-size-720, 45rem);|Sets block size via size-720 token (45rem / 720px fallback)|true|default
+- u-height-730|u-h-730,u-block-size-730|block-size: var(--u-size-730, 45.625rem);|Sets block size via size-730 token (45.625rem / 730px fallback)|true|default
+- u-height-740|u-h-740,u-block-size-740|block-size: var(--u-size-740, 46.25rem);|Sets block size via size-740 token (46.25rem / 740px fallback)|true|default
+- u-height-750|u-h-750,u-block-size-750|block-size: var(--u-size-750, 46.875rem);|Sets block size via size-750 token (46.875rem / 750px fallback)|true|default
+- u-height-760|u-h-760,u-block-size-760|block-size: var(--u-size-760, 47.5rem);|Sets block size via size-760 token (47.5rem / 760px fallback)|true|default
+- u-height-770|u-h-770,u-block-size-770|block-size: var(--u-size-770, 48.125rem);|Sets block size via size-770 token (48.125rem / 770px fallback)|true|default
+- u-height-780|u-h-780,u-block-size-780|block-size: var(--u-size-780, 48.75rem);|Sets block size via size-780 token (48.75rem / 780px fallback)|true|default
+- u-height-790|u-h-790,u-block-size-790|block-size: var(--u-size-790, 49.375rem);|Sets block size via size-790 token (49.375rem / 790px fallback)|true|default
+- u-height-8|u-h-8,u-block-size-8|block-size: var(--u-size-8, .5rem);|Sets block size via size-8 token (.5rem / 8px fallback)|true|default
+- u-height-80|u-h-80,u-block-size-80|block-size: var(--u-size-80, 5rem);|Sets block size via size-80 token (5rem / 80px fallback)|true|default
+- u-height-800|u-h-800,u-block-size-800|block-size: var(--u-size-800, 50rem);|Sets block size via size-800 token (50rem / 800px fallback)|true|default
+- u-height-90|u-h-90,u-block-size-90|block-size: var(--u-size-90, 5.625rem);|Sets block size via size-90 token (5.625rem / 90px fallback)|true|default
+- u-height-auto|u-h-auto,u-block-size-auto|block-size: auto;|Uses automatic height sizing|true|default
+- u-height-fit|u-h-fit,u-block-size-fit|block-size: fit-content;|Sizes height to fit content|true|default
+- u-height-full|u-h-full,u-block-size-full|block-size: 100%;|Sets height to 100% of parent|true|default
+- u-height-max|u-h-max,u-block-size-max|block-size: max-content;|Sizes to maximum content height|true|default
+- u-height-min|u-h-min,u-block-size-min|block-size: min-content;|Sizes to minimum content height|true|default
+- u-height-px|u-h-px,u-block-size-px|block-size: var(--u-size-px, 1px);|Sets height to 1px|true|default
+- u-height-screen|u-h-screen,u-block-size-screen|block-size: 100dvh;|Sets height to 100% of viewport height|true|default
+- u-width-0|u-w-0,u-inline-size-0|inline-size: 0;|Sets width to 0|true|default
+- u-width-1|u-w-1,u-inline-size-1|inline-size: var(--u-size-1, .0625rem);|Sets inline size via size-1 token (0.0625rem / 1px fallback)|true|default
+- u-width-1-2|u-w-1_2,u-inline-size-1_2|inline-size: var(--u-fr-1_2, 50%);|Sets width to 50%|true|default
+- u-width-1-3|u-w-1_3,u-inline-size-1_3|inline-size: var(--u-fr-1_3, 33.333%);|Sets width to 33.333%|true|default
+- u-width-1-4|u-w-1_4,u-inline-size-1_4|inline-size: var(--u-fr-1_4, 25%);|Sets width to 25%|true|default
+- u-width-1-5|u-w-1_5,u-inline-size-1_5|inline-size: var(--u-fr-1_5, 20%);|Sets inline size via fr-1_5 token (20% fallback)|true|default
+- u-width-1-6|u-w-1_6,u-inline-size-1_6|inline-size: var(--u-fr-1_6, 16.667%);|Sets inline size via fr-1_6 token (16.667% fallback)|true|default
+- u-width-10|u-w-10,u-inline-size-10|inline-size: var(--u-size-10, .625rem);|Sets inline size via size-10 token (.625rem / 10px fallback)|true|default
+- u-width-100|u-w-100,u-inline-size-100|inline-size: var(--u-size-100, 6.25rem);|Sets inline size via size-100 token (6.25rem / 100px fallback)|true|default
+- u-width-110|u-w-110,u-inline-size-110|inline-size: var(--u-size-110, 6.875rem);|Sets inline size via size-110 token (6.875rem / 110px fallback)|true|default
+- u-width-12|u-w-12,u-inline-size-12|inline-size: var(--u-size-12, .75rem);|Sets inline size via size-12 token (.75rem / 12px fallback)|true|default
+- u-width-120|u-w-120,u-inline-size-120|inline-size: var(--u-size-120, 7.5rem);|Sets inline size via size-120 token (7.5rem / 120px fallback)|true|default
+- u-width-130|u-w-130,u-inline-size-130|inline-size: var(--u-size-130, 8.125rem);|Sets inline size via size-130 token (8.125rem / 130px fallback)|true|default
+- u-width-14|u-w-14,u-inline-size-14|inline-size: var(--u-size-14, .875rem);|Sets inline size via size-14 token (.875rem / 14px fallback)|true|default
+- u-width-140|u-w-140,u-inline-size-140|inline-size: var(--u-size-140, 8.75rem);|Sets inline size via size-140 token (8.75rem / 140px fallback)|true|default
+- u-width-150|u-w-150,u-inline-size-150|inline-size: var(--u-size-150, 9.375rem);|Sets inline size via size-150 token (9.375rem / 150px fallback)|true|default
+- u-width-16|u-w-16,u-inline-size-16|inline-size: var(--u-size-16, 1rem);|Sets inline size via size-16 token (1rem / 16px fallback)|true|default
+- u-width-160|u-w-160,u-inline-size-160|inline-size: var(--u-size-160, 10rem);|Sets inline size via size-160 token (10rem / 160px fallback)|true|default
+- u-width-170|u-w-170,u-inline-size-170|inline-size: var(--u-size-170, 10.625rem);|Sets inline size via size-170 token (10.625rem / 170px fallback)|true|default
+- u-width-180|u-w-180,u-inline-size-180|inline-size: var(--u-size-180, 11.25rem);|Sets inline size via size-180 token (11.25rem / 180px fallback)|true|default
+- u-width-190|u-w-190,u-inline-size-190|inline-size: var(--u-size-190, 11.875rem);|Sets inline size via size-190 token (11.875rem / 190px fallback)|true|default
+- u-width-2|u-w-2,u-inline-size-2|inline-size: var(--u-size-2, .125rem);|Sets inline size via size-2 token (0.125rem / 2px fallback)|true|default
+- u-width-2-3|u-w-2_3,u-inline-size-2_3|inline-size: var(--u-fr-2_3, 66.667%);|Sets width to 66.667%|true|default
+- u-width-2-4|u-w-2_4,u-inline-size-2_4|inline-size: var(--u-fr-2_4, 50%);|Sets inline size via fr-2_4 token (50% fallback)|true|default
+- u-width-2-5|u-w-2_5,u-inline-size-2_5|inline-size: var(--u-fr-2_5, 40%);|Sets inline size via fr-2_5 token (40% fallback)|true|default
+- u-width-2-6|u-w-2_6,u-inline-size-2_6|inline-size: var(--u-fr-2_6, 33.333%);|Sets inline size via fr-2_6 token (33.333% fallback)|true|default
+- u-width-20|u-w-20,u-inline-size-20|inline-size: var(--u-size-20, 1.25rem);|Sets inline size via size-20 token (1.25rem / 20px fallback)|true|default
+- u-width-200|u-w-200,u-inline-size-200|inline-size: var(--u-size-200, 12.5rem);|Sets inline size via size-200 token (12.5rem / 200px fallback)|true|default
+- u-width-210|u-w-210,u-inline-size-210|inline-size: var(--u-size-210, 13.125rem);|Sets inline size via size-210 token (13.125rem / 210px fallback)|true|default
+- u-width-220|u-w-220,u-inline-size-220|inline-size: var(--u-size-220, 13.75rem);|Sets inline size via size-220 token (13.75rem / 220px fallback)|true|default
+- u-width-230|u-w-230,u-inline-size-230|inline-size: var(--u-size-230, 14.375rem);|Sets inline size via size-230 token (14.375rem / 230px fallback)|true|default
+- u-width-240|u-w-240,u-inline-size-240|inline-size: var(--u-size-240, 15rem);|Sets inline size via size-240 token (15rem / 240px fallback)|true|default
+- u-width-250|u-w-250,u-inline-size-250|inline-size: var(--u-size-250, 15.625rem);|Sets inline size via size-250 token (15.625rem / 250px fallback)|true|default
+- u-width-260|u-w-260,u-inline-size-260|inline-size: var(--u-size-260, 16.25rem);|Sets inline size via size-260 token (16.25rem / 260px fallback)|true|default
+- u-width-270|u-w-270,u-inline-size-270|inline-size: var(--u-size-270, 16.875rem);|Sets inline size via size-270 token (16.875rem / 270px fallback)|true|default
+- u-width-280|u-w-280,u-inline-size-280|inline-size: var(--u-size-280, 17.5rem);|Sets inline size via size-280 token (17.5rem / 280px fallback)|true|default
+- u-width-290|u-w-290,u-inline-size-290|inline-size: var(--u-size-290, 18.125rem);|Sets inline size via size-290 token (18.125rem / 290px fallback)|true|default
+- u-width-3-4|u-w-3_4,u-inline-size-3_4|inline-size: var(--u-fr-3_4, 75%);|Sets width to 75%|true|default
+- u-width-3-5|u-w-3_5,u-inline-size-3_5|inline-size: var(--u-fr-3_5, 60%);|Sets inline size via fr-3_5 token (60% fallback)|true|default
+- u-width-3-6|u-w-3_6,u-inline-size-3_6|inline-size: var(--u-fr-3_6, 50%);|Sets inline size via fr-3_6 token (50% fallback)|true|default
+- u-width-30|u-w-30,u-inline-size-30|inline-size: var(--u-size-30, 1.875rem);|Sets inline size via size-30 token (1.875rem / 30px fallback)|true|default
+- u-width-300|u-w-300,u-inline-size-300|inline-size: var(--u-size-300, 18.75rem);|Sets inline size via size-300 token (18.75rem / 300px fallback)|true|default
+- u-width-310|u-w-310,u-inline-size-310|inline-size: var(--u-size-310, 19.375rem);|Sets inline size via size-310 token (19.375rem / 310px fallback)|true|default
+- u-width-320|u-w-320,u-inline-size-320|inline-size: var(--u-size-320, 20rem);|Sets inline size via size-320 token (20rem / 320px fallback)|true|default
+- u-width-330|u-w-330,u-inline-size-330|inline-size: var(--u-size-330, 20.625rem);|Sets inline size via size-330 token (20.625rem / 330px fallback)|true|default
+- u-width-340|u-w-340,u-inline-size-340|inline-size: var(--u-size-340, 21.25rem);|Sets inline size via size-340 token (21.25rem / 340px fallback)|true|default
+- u-width-350|u-w-350,u-inline-size-350|inline-size: var(--u-size-350, 21.875rem);|Sets inline size via size-350 token (21.875rem / 350px fallback)|true|default
+- u-width-360|u-w-360,u-inline-size-360|inline-size: var(--u-size-360, 22.5rem);|Sets inline size via size-360 token (22.5rem / 360px fallback)|true|default
+- u-width-370|u-w-370,u-inline-size-370|inline-size: var(--u-size-370, 23.125rem);|Sets inline size via size-370 token (23.125rem / 370px fallback)|true|default

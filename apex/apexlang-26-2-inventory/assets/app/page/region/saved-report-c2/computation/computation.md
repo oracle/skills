@@ -2,18 +2,19 @@
 
 - componentType: `computation`
 - identifierRequired: true
+- identifierProperty: `columnName`
 - appliesWhen: `region[identification.type] = interactiveReport`
 
 ## Properties
 
 ### identification (direct group)
 
-- `identifier` — `<STRING>`; —; Yes; —; —; maxLength=3; —;
-- `columnName` — `<STRING>`; —; Yes; —; —; maxLength=128; —;
+- `columnName` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=128; —;
+- `identifier` — `<STRING>`; —; Yes; —; —; maxLength=3, metadataValidation=`{"regExp":"^C[0-9]{2}$","error":{"en":"Identifier is invalid. Must start with an uppercase \"C\" followed by two numbers."}}`; —;
 
 ### source
 
-- `expression` — `<STRING>`; —; Yes; —; —; maxLength=4000; —;
+- `expression` — `<STRING>`; —; Yes; —; —; multiline, fenceLanguage=sql, maxLength=4000; —;
 - `dataType` — `<STRING>`; —; Yes; —; `<enum:[varchar2:"Varchar2", date:"Date", number:"Number", clob:"Clob", boolean:"Boolean", other:"Other"]>`; —; —;
 
 ### label
@@ -22,5 +23,4 @@
 
 ### appearance
 
-- `formatMask` — `<STRING>`; —; No; —; —; maxLength=255; `computation[source.dataType] = date` or `computation[source.dataType] = number`;
-
+- `formatMask` — `<STRING>`; —; No; —; —; maxLength=255; `computation[source.dataType] = number` or `computation[source.dataType] = date`;

@@ -1,0 +1,8 @@
+- u-display-block||display: block !important;|Displays element as a block-level element|true|default
+- u-display-flex|u-flex|display: flex !important;|Displays element as a flex container|true|default
+- u-display-grid|u-grid|display: grid !important;|Displays element as a grid container|true|default
+- u-display-inline||display: inline !important;|Displays element as an inline element|true|default
+- u-display-inline-block||display: inline-block !important;|Displays element as an inline-level block container|true|default
+- u-display-inline-flex|u-inline-flex|display: inline-flex !important;|Displays element as an inline flex container|true|default
+- u-display-inline-grid|u-inline-grid|display: inline-grid !important;|Displays element as an inline grid container|true|default
+- u-display-none||display: none !important;|Completely hides the element from the document flow|true|default

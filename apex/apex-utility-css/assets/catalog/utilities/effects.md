@@ -1,0 +1,35 @@
+- u-shadow-0|u-box-shadow-none|box-shadow: none;|Removes all box-shadows|false|default
+- u-shadow-1|u-box-shadow-xs|box-shadow: var(--u-shadow-xs, 0 1px 1px rgba(0, 0, 0, .1));|Applies extra-small box-shadow with token fallback|false|default
+- u-shadow-2|u-box-shadow-sm|box-shadow: var(--u-shadow-sm, 0 1px 2px rgba(0, 0, 0, .1));|Applies small box-shadow with token fallback|false|default
+- u-shadow-3|u-box-shadow-md|box-shadow: var(--u-shadow-md, 0 2px 4px rgba(0, 0, 0, .1));|Applies medium box-shadow with token fallback|false|default
+- u-shadow-4|u-box-shadow-lg|box-shadow: var(--u-shadow-lg, 0 8px 16px rgba(0, 0, 0, .12));|Applies large box-shadow with token fallback|false|default
+- u-shadow-5|u-box-shadow-xl|box-shadow: var(--u-shadow-xl, 0 12px 24px rgba(0, 0, 0, .14));|Applies extra-large box-shadow with token fallback|false|default
+- u-filter-blur|u-filter-blur-md|filter: blur(var(--u-blur-md, .5rem));|Applies medium blur radius via token with rem fallback|false|default
+- u-filter-blur-lg||filter: blur(var(--u-blur-lg, 1rem));|Applies large blur radius via token with rem fallback|false|default
+- u-filter-blur-sm||filter: blur(var(--u-blur-sm, .25rem));|Applies small blur radius via token with rem fallback|false|default
+- u-filter-none||filter: none;|Removes all CSS filter effects|false|default
+- u-opacity-0||opacity: 0;|Sets element opacity to 0 (fully transparent)|false|default
+- u-opacity-10||opacity: .1;|Sets element opacity to 0.1 (10%)|false|default
+- u-opacity-100||opacity: 1;|Sets element opacity to 1 (fully opaque)|false|default
+- u-opacity-15||opacity: .15;|Sets element opacity to 0.15 (15%)|false|default
+- u-opacity-20||opacity: .2;|Sets element opacity to 0.2 (20%)|false|default
+- u-opacity-25||opacity: .25;|Sets element opacity to 0.25 (25%)|false|default
+- u-opacity-30||opacity: .3;|Sets element opacity to 0.3 (30%)|false|default
+- u-opacity-35||opacity: .35;|Sets element opacity to 0.35 (35%)|false|default
+- u-opacity-40||opacity: .4;|Sets element opacity to 0.4 (40%)|false|default
+- u-opacity-45||opacity: .45;|Sets element opacity to 0.45 (45%)|false|default
+- u-opacity-5||opacity: .05;|Sets element opacity to 0.05 (5%)|false|default
+- u-opacity-50||opacity: .5;|Sets element opacity to 0.5 (50%)|false|default
+- u-opacity-55||opacity: .55;|Sets element opacity to 0.55 (55%)|false|default
+- u-opacity-60||opacity: .6;|Sets element opacity to 0.6 (60%)|false|default
+- u-opacity-65||opacity: .65;|Sets element opacity to 0.65 (65%)|false|default
+- u-opacity-70||opacity: .7;|Sets element opacity to 0.7 (70%)|false|default
+- u-opacity-75||opacity: .75;|Sets element opacity to 0.75 (75%)|false|default
+- u-opacity-80||opacity: .8;|Sets element opacity to 0.8 (80%)|false|default
+- u-opacity-85||opacity: .85;|Sets element opacity to 0.85 (85%)|false|default
+- u-opacity-90||opacity: .9;|Sets element opacity to 0.9 (90%)|false|default
+- u-opacity-95||opacity: .95;|Sets element opacity to 0.95 (95%)|false|default
+- u-transition-colors||transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-duration: var(--u-duration-fast, 120ms); transition-timing-function: var(--u-easing-standard, cubic-bezier(.2, 0, 0, 1));  @media (prefers-reduced-motion: reduce) {   .u-transition-colors {     transition-property: none;   } }|Transitions color changes using shared motion tokens|false|default||Transition component or application state changes while honoring reduced motion.
+- u-transition-none||transition-property: none;|Disables transitions on the element|false|default||Disable transitions on a control or component.
+- u-transition-opacity||transition-property: opacity; transition-duration: var(--u-duration-fast, 120ms); transition-timing-function: var(--u-easing-standard, cubic-bezier(.2, 0, 0, 1));  @media (prefers-reduced-motion: reduce) {   .u-transition-opacity {     transition-property: none;   } }|Transitions opacity changes using shared motion tokens|false|default||Transition component or application state changes while honoring reduced motion.
+- u-transition-transform||transition-property: transform; transition-duration: var(--u-duration-normal, 180ms); transition-timing-function: var(--u-easing-standard, cubic-bezier(.2, 0, 0, 1));  @media (prefers-reduced-motion: reduce) {   .u-transition-transform {     transition-property: none;   } }|Transitions transform changes using shared motion tokens|false|default||Transition component or application state changes while honoring reduced motion.

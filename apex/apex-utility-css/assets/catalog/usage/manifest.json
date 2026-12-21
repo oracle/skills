@@ -1,0 +1,15 @@
+{
+  "releases": {
+    "26.2": {
+      "apex_release": "26.2",
+      "component_types_with_field": 10,
+      "component_types_without_field": 80,
+      "reference": "26.2.md",
+      "reference_sha256": "7bed3db6cc4c96c6a64671960a32e66423cdcf4ce567224819cc347b3d2fccee",
+      "template_checks": 125,
+      "template_component_hooks": 27
+    }
+  },
+  "schema": 1,
+  "scope": "appearance.cssClasses"
+}

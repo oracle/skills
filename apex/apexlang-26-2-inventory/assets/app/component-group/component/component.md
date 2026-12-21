@@ -16,6 +16,8 @@
 - `list` — `<@list>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = list`;
 - `searchConfig` — `<@searchConfig>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = searchConfig`;
 - `dataLoadDefinition` — `<@dataLoadDefinition>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = dataLoadDefinition`;
+- `jsonDualityView` — `<@jsonDualityView>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = jsonDualityView`;
+- `jsonSource` — `<@jsonSource>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = jsonSource`;
 - `restDataSource` — `<@restDataSource>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = restDataSource`;
 - `authenticationScheme` — `<@authentication>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = authentication`;
 - `authorizationScheme` — `<@authorization>`; —; Yes; —; `<enum:[mustNotBePublicUser:"MODEL.LOV.MUST_NOT_BE_PUBLIC_USER"]>`; —; `component[component.type] = authorization`;
@@ -29,6 +31,3 @@
 - `reportLayout` — `<@reportLayout>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = reportLayout`;
 - `textMessage` — `<@textMessage>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = textMessage`;
 - `aiAgent` — `<@aiAgent>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = aiAgent`;
-- `jsonSource` — `<@jsonSource>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = jsonSource`;
-- `jsonDualityView` — `<@jsonDualityView>`; —; Yes; —; —; lovType=COMPONENT; `component[component.type] = jsonDualityView`;
-

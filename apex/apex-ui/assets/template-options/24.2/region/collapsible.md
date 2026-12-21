@@ -1,0 +1,52 @@
+## Slots
+
+- `change` — Change; buttons; -;
+- `close` — Close; buttons; -;
+- `copy` — Copy; buttons; -;
+- `create` — Create; items, buttons; -;
+- `edit` — Edit; items, buttons; -;
+- `next` — Next; items, buttons; -;
+- `previous` — Previous; items, buttons; -;
+- `regionBody` — Region Body; items, buttons; -;
+- `sortOrder` — Sort Order; items, buttons; -;
+- `subRegions` — Sub Regions; -; -;
+
+## Template options
+
+- `t-Region--noPadding` — Remove Body Padding; Removes padding from region body.;
+- `js-useLocalStorage` — Remember Collapsible State; This option saves the current state of the collapsible region for the duration of the session.;
+- Collapsible Button Icons — Determines which arrows to use to represent the icons for the collapse and expand button.
+  - `t-Region--hideShowIconsMath` — Plus or Minus; Use the plus and minus icons for the expand and collapse button.;
+- Collapsible Icon Position — Determines the position of the expand and collapse toggle for the region.
+  - `t-Region--controlsPosEnd` — End; Position the expand / collapse button to the end of the region header.;
+- Default State — Sets the default state of the region.
+  - `is-expanded` — Expanded; -;
+  - `is-collapsed` — Collapsed; -;
+- Body Overflow — Determines the scroll behavior when the region contents are larger than their container.
+  - `t-Region--scrollBody` — Scroll - Default; -;
+  - `t-Region--hiddenOverflow` — Hide; -;
+- Body Height — Sets the Region Body height. You can also specify a custom height by modifying the Region's CSS Classes and using the height helper classes "i-hXXX" where XXX is any increment of 10 from 100 to 800.
+  - `i-h240` — 240px; Sets region body height to 240px.;
+  - `i-h320` — 320px; Sets region body height to 320px.;
+  - `i-h480` — 480px; Sets body height to 480px.;
+  - `i-h640` — 640px; Sets body height to 640px.;
+- Accent — Set the Region's accent. This accent corresponds to a Theme-Rollable color and sets the background of the Region's Header.
+  - `t-Region--accent1` — Accent 1; -;
+  - `t-Region--accent2` — Accent 2; -;
+  - `t-Region--accent3` — Accent 3; -;
+  - `t-Region--accent4` — Accent 4; -;
+  - `t-Region--accent5` — Accent 5; -;
+  - `t-Region--accent6` — Accent 6; -;
+  - `t-Region--accent7` — Accent 7; -;
+  - `t-Region--accent8` — Accent 8; -;
+  - `t-Region--accent9` — Accent 9; -;
+  - `t-Region--accent10` — Accent 10; -;
+  - `t-Region--accent11` — Accent 11; -;
+  - `t-Region--accent12` — Accent 12; -;
+  - `t-Region--accent13` — Accent 13; -;
+  - `t-Region--accent14` — Accent 14; -;
+  - `t-Region--accent15` — Accent 15; -;
+- Style — Determines how the region is styled. Use the "Remove Borders" template option to remove the region's borders and shadows.
+  - `t-Region--noBorder` — Remove Borders; Removes borders from the region.;
+  - `t-Region--stacked` — Stack Region; Removes side borders and shadows, and can be useful for accordions and regions that need to be grouped together vertically.;
+  - `t-Region--noUI` — Remove UI Decoration; Removes UI decoration (borders, backgrounds, shadows, etc) from the region.;

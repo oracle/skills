@@ -2,6 +2,7 @@
 
 - componentType: `buildOption`
 - identifierRequired: true
+- identifierProperty: `staticId`
 - filePath: `shared-components/build-options.apx`
 
 ## Properties
@@ -12,20 +13,19 @@
 
 ### status
 
-- `onUpgradeKeepStatus` — `<BOOLEAN>`; —; Yes; `N`; —; —; —;
-- `status` — `<STRING>`; —; Yes; `EXCLUDE`; `<enum:[include:"Include", exclude:"Exclude"]>`; —; —;
+- `status` — `<STRING>`; —; Yes; `exclude`; `<enum:[include:"Include", exclude:"Exclude"]>`; —; —;
 - `defaultOnExport` — `<STRING>`; —; No; —; `<enum:[exclude:"Exclude", include:"Include"]>`; —; —;
+- `onUpgradeKeepStatus` — `<BOOLEAN>`; —; Yes; `false`; —; —; —;
+
+### advanced
+
+- `staticId` — `<STRING>`; —; Yes; —; —; declarationIdentifier, maxLength=255, metadataValidation=`{"regExp":"^[^\t]+$","error":{"en":"Value cannot contain a tab character."}}`; —;
+- `featureIdentifier` — `<STRING>`; —; No; —; —; maxLength=4000; —;
 
 ### subscription
 
 - `master` — `<@buildOption>`; —; No; —; —; lovType=COMPONENT; —;
 
-### advanced
-
-- `staticId` — `<STRING>`; —; Yes; —; —; maxLength=255; —;
-- `featureIdentifier` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
 ### comments
 
-- `comments` — `<STRING>`; —; No; —; —; maxLength=4000; —;
-
+- `comments` — `<STRING>`; —; No; —; —; multiline, fenceLanguage=none, maxLength=4000; —;

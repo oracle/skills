@@ -75,6 +75,7 @@ try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
 Use `addBatch` and `executeBatch` for bulk inserts or updates.
 
+{% raw %}
 ```java
 conn.setAutoCommit(false);
 
@@ -95,6 +96,7 @@ try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
     conn.commit();
 }
 ```
+{% endraw %}
 
 ## Fetch Size
 
