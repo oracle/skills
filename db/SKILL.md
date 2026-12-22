@@ -46,7 +46,7 @@ db/
 | Data Guard, redo/undo logs, users | `db/admin/` |
 | Safe DML, destructive operation guards, idempotency, schema discovery, ORA- error handling | `db/agent/` |
 | Build, review, run, or troubleshoot Agent Specs for Oracle AI Database Agent Engine with `DBMS_AI_AGENT` | `db/agent-engine/` |
-| JDBC, JDBC Extensions, Python, .NET, pooling, JSON, XML, spatial, Oracle Text, transactions, MLE, language drivers | `db/appdev/` |
+| JDBC, JDBC Extensions, Python, .NET, pooling, JSON, XML, Oracle Spatial, SQL Property Graphs, Oracle Text, transactions, MLE, language drivers | `db/appdev/` |
 | RAC, Multitenant, Exadata, In-Memory, OCI database services, Data Guard architecture | `db/architecture/` |
 | Backup, recovery, RMAN, Autonomous Recovery Service, Cloud Protect | `db/backup-recovery/` |
 | OCR database-category container images and pull guidance | `db/containers/` |
