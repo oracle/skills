@@ -1,26 +1,39 @@
-Build OCI Security Zones Terraform Skill
-========================================
+Build OCI Security Zones Terraform for Database Operations
+==========================================================
 
 This skill safely generates or updates Terraform root configuration for OCI
 Security Zones by using only the supported module folder:
 https://github.com/oci-landing-zones/terraform-oci-modules-security/tree/main/security-zones
 
-It supports Cloud Guard Security Zone recipes and Security Zones. It does not
-generate Cloud Guard targets, detector or responder recipes, responders,
-problem remediation, IAM, network, or other security-service resources. For
-unsupported requests, it reports that the Terraform module is not supported
-instead of inventing an alternative.
+It supports database-focused custom Security Zone recipes and Security Zones
+only when the user explicitly intends to perform a specific OCI Database
+Service operation after applying the configuration. Standalone and general-
+purpose Security Zone requests are out of scope. The upstream module does not
+configure the Oracle-managed Maximum Security Recipe. Its mandatory CIS Level 1
+baseline includes a non-Database policy, so it cannot make a recipe containing
+only Database-scoped policies. Security Zone policies apply to every resource
+in the compartment and its subcompartments. The skill requests acknowledgement
+of these limits as a workflow safeguard, not as an OCI API prerequisite.
+
+It does not generate Cloud Guard targets, detector or responder recipes,
+responders, problem remediation, IAM, network, or other security-service
+resources. For unsupported requests, it reports the limitation instead of
+inventing an alternative.
 
 How this skill works
 --------------------
 
-1. Inspects the target Terraform project before making changes.
-2. Checks module.md to confirm the requested capability is a supported recipe
-   or Security Zone resource.
+1. Checks module.md to confirm the user stated a specific Database Service
+   operation to perform after applying the configuration, and that the
+   recipe and target compartment are in scope.
+2. Inspects the target Terraform project before making changes.
 3. Collects tenancy, authorized group, recipe, and Security Zone inputs from
    input-collection.md, preserving literal OCIDs and stable logical map keys.
 4. Asks whether the user wants documented optional parameters, then validates
    the completed inputs and required Cloud Guard authorization with OCI MCP.
+   Authorization checks recognize comma-separated groups and resolve group
+   OCIDs; unsupported or inaccessible checks are reported as inconclusive.
+   Additional Security Zone policies are selected per recipe.
 5. Uses terraform-sources.md and main-tf-map.md to generate the smallest safe
    configuration change.
 6. Does not run or install Terraform. It hands off terraform init, validate,
@@ -34,11 +47,11 @@ How to use
 Unzip this folder and put the /references and SKILL.md in a folder named
 `build-oci-security-zones-main-tf`.
 
-Load this skill into an agent whenever the use case is to create or update OCI
-Security Zones Terraform using the
-`oci-landing-zones/terraform-oci-modules-security` repository's
-`security-zones` folder. Typical requests include creating Security Zone
-recipes and associating Security Zones with compartments.
+Load this skill only when the user intends to perform a specific OCI Database
+Service operation after applying a database-focused Security Zone
+configuration, using the `oci-landing-zones/terraform-oci-modules-security`
+repository's `security-zones` folder. A standalone request to create a
+Security Zone or a general-purpose recipe does not qualify.
 
 After loading, the agent reads `SKILL.md` first and follows its
 reference-routing workflow: confirm support, inspect the target, collect
@@ -61,9 +74,9 @@ Reference files
 ---------------
 
 module.md
-  The upstream support allowlist for Security Zone recipes and Security Zones,
-  unsupported-capability response, Cloud Guard side effects, CIS levels, and
-  tenancy-root safeguards.
+  The database-operation gate, target compartment scope, recipe and
+  compartment limitations, unsupported-capability response, Cloud Guard side
+  effects, CIS levels, and tenancy-root safeguards.
 
 input-collection.md
   Module-specific input checklist and structural checks. It covers tenancy
@@ -91,10 +104,15 @@ lifecycle-safety.md
   recipe references, compartment scope, potential target replacement, and the
   required plan-review warning.
 
+SCENARIO_TESTS.md
+  Manual regression scenarios for database intent, custom versus Maximum
+  recipes, resource-type clarification, policy selection, compartment effects,
+  OCI validation, and the no-execution handoff.
+
 Quick reference flow
 --------------------
 
-request -> module.md -> input-collection.md + terraform-sources.md ->
+explicitly stated DB operation -> module.md -> input-collection.md + terraform-sources.md ->
 validation.md -> main-tf-map.md -> generate safely
 
 For lifecycle changes, read lifecycle-safety.md before collecting inputs and

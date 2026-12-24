@@ -29,17 +29,18 @@ The upstream module documents these as not updatable after creation:
 | --- | --- |
 | Cloud VM Cluster | `gi_version`, `system_version`, `defined_tags` |
 | DB Home | `db_version`, `database_software_image_id` |
-| Container Database | `db_home_id`, `db_version`, `database.admin_password` |
+| Container Database | `db_home_id`, `db_version`, `database.admin_password`, `database.admin_password_secret_id` |
 
 ## Delete and remove-from-configuration
 
 - Treat removing a map entry from the module configuration as a requested Terraform destroy, not source-code cleanup.
 - Require explicit confirmation of the exact logical key, state address, OCI ID, and intended deletion before removing it.
 - Trace dependent references first. Removing an infrastructure, VM cluster, DB Home, CDB, or PDB can affect all downstream entries in the infrastructure → VM cluster → DB home → CDB → PDB chain.
-- For DB Home/database deletion, use this required two-stage sequence only after the user explicitly confirms the exact DB Home/database scope:
-  1. Retain the confirmed DB Home entry in configuration and set its documented `enable_database_delete = true` option. The user must run and review an isolated `terraform plan`, then run `terraform apply` themselves to persist that lifecycle setting.
-  2. Remove only the confirmed DB Home entry from configuration. This is the Terraform destroy request. The user must again run and review `terraform plan`, confirm that it shows only the intended destroy, then run `terraform apply` themselves.
-  Do not combine these stages, and never run either command for the user.
+- Use separate procedures for the three supported database deletion shapes:
+  - **Standalone CDB in `databases_configuration`:** after confirming its exact key, state address, OCI database ID, and requested deletion, remove only that CDB map entry. Keep its `db_home_id` target and unrelated CDBs and DB Homes. Trace PDB entries that reference the CDB; only change those entries when they are explicitly within the confirmed scope.
+  - **Legacy inline CDB in `cloud_db_homes_configuration[*].database`:** after confirming the exact DB Home key and inline database map key, retain the DB Home and set its documented `enable_database_delete = true` option. The user must review the plan and apply this flag change first. In a later change, remove only the confirmed inline database map entry while retaining the DB Home and unrelated inline databases. The user must review the plan before applying. Do not remove the DB Home as a substitute for removing one inline CDB.
+  - **Explicit DB Home deletion:** require the user to confirm deletion of the DB Home itself. All databases in the home must be terminated before the home can be deleted. First complete only the separately confirmed standalone or legacy inline CDB deletion procedures needed to empty that home; preserve databases and homes outside the confirmed scope. If any database remains or its deletion is not authorized, stop and do not remove the DB Home entry. Once empty, remove only the confirmed DB Home entry and require the user to review the destroy plan before applying.
+  Do not combine stages, remove unrelated map entries, or run Terraform commands for the user.
 - Do not use a replacement resource to bypass a failed deletion. Do not delete baseline IAM/network resources; they are outside this skill.
 
 ## Move and rename

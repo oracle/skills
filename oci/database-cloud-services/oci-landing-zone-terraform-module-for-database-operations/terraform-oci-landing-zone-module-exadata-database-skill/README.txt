@@ -5,6 +5,10 @@ This skill safely generates or updates Terraform root configuration for OCI
 Exadata Database Service on Dedicated Infrastructure by using only:
 https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/main/exadata-database
 
+It is scoped to Exadata Database Service on Dedicated Infrastructure
+(ExaDB-D). Existing Cloud VM Clusters are read with
+`oci db cloud-vm-cluster get --cloud-vm-cluster-id <OCID>`.
+
 It supports Cloud Exadata Infrastructure, Cloud VM Clusters, DB Homes,
 Container Databases, and Pluggable Databases. It does not create IAM, VCN,
 subnet, route-table, gateway, NSG, or Object Storage prerequisite resources.
@@ -79,9 +83,10 @@ terraform-sources.md
   new minimal Terraform workspace.
 
 validation.md
-  The validation contract: mandatory OCI MCP checks, identifier validation,
-  dependency readiness, configuration scope, lifecycle validation, and secure
-  handling of credentials and passwords.
+  The validation contract: mandatory OCI MCP reads for existing-resource IDs,
+  structural checks for same-apply producer outputs, dependency readiness,
+  configuration scope, lifecycle validation, and secure handling of credentials
+  and passwords.
 
 main-tf-map.md
   Rules for mapping validated values into main.tf, variables.tf, and
@@ -92,7 +97,8 @@ main-tf-map.md
 lifecycle-safety.md
   Additional guardrails for updates, moves, recovery, remove-from-
   configuration, and deletes. It covers state ownership, dependencies,
-  immutable fields, and the required two-stage DB Home/database deletion flow.
+  immutable fields, and separate standalone CDB, legacy inline CDB, and
+  explicitly requested DB Home deletion procedures.
 
 Quick reference flow
 --------------------

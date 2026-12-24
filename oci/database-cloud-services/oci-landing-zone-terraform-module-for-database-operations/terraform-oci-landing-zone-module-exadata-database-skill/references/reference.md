@@ -2,7 +2,7 @@
 
 Source: [upstream Exadata Database module folder](https://github.com/oci-landing-zones/terraform-oci-modules-oracle-database/tree/main/exadata-database).
 
-Read this before collecting module inputs. These are operational deployment prerequisites, not optional Terraform configuration values. Mention them only as non-blocking context; validate through OCI MCP only IDs supplied by or required in the requested module object. Never block configuration generation because an operational prerequisite is absent or cannot be verified. This skill never creates, remediates, or deploys prerequisites.
+Read this before collecting module inputs. These are operational deployment prerequisites, not optional Terraform configuration values. Mention them only as non-blocking context; validate through OCI MCP only IDs supplied by or required in the requested module object. Never block configuration generation because an operational prerequisite is absent or cannot be verified. This skill never creates, remediates, or deploys prerequisites. Object-level relationships among supplied VM Cluster subnet and NSG IDs are validated separately under `validation.md`; those checks do not extend to routes, gateways, or security-rule readiness.
 
 ## Tenancy access and authentication
 
@@ -18,7 +18,7 @@ Read this before collecting module inputs. These are operational deployment prer
 
 ## Required OCI MCP checks
 
-Before generation, use OCI MCP to validate supplied tenancy/compartment IDs and all supplied optional IDs. Validate VCN, subnet, and NSG IDs only when they are inputs to the requested configuration object, such as a VM Cluster. Do not infer route-table, gateway, security-list, or NSG configuration from a supplied subnet ID: inspect it with the applicable read-only OCI MCP commands or ask the user for the approved network evidence.
+Before generation, use OCI MCP to validate a tenancy/compartment ID only when it is supplied as an effective compartment input for Cloud Exadata Infrastructure or a Cloud VM Cluster. Do not ask for or validate a compartment input for DB Home, CDB, or PDB objects; those use parent-resource references and the wrapper does not forward `default_compartment_id` to the common database child module. Validate supplied IDs for existing resources. Validate VCN, subnet, and NSG IDs only when they are inputs to the requested configuration object, such as a VM Cluster. A user-supplied subnet or NSG OCID takes precedence over any network configuration present in the project: validate and use that exact OCID. If neither an OCID nor an unambiguous producer key is supplied and a same-apply network producer is available, ask whether to use its documented output or an existing-resource OCID; after the user selects the producer, validate its configuration and key references locally and wire its output through `network_dependency`. Do not require OCI reads of its unknown IDs. Do not infer route-table, gateway, security-list, or NSG configuration from an existing subnet ID: inspect it with the applicable read-only OCI MCP commands or ask the user for the approved network evidence.
 
 ## Configuration input failure response
 
