@@ -56,7 +56,7 @@ oci/
 │   │   ├── agents/
 │   │   └── references/
 │   └── oci-landing-zone-terraform-module-for-database-operations/
-│       ├── terraform-oci-module-security-zone-skill/
+│       ├── terraform-oci-module-security-zone-skill-for-database-operations/
 │       │   ├── SKILL.md
 │       │   ├── agents/
 │       │   └── references/
@@ -113,7 +113,7 @@ oci/
 | Deploy or validate Multus NetworkAttachmentDefinitions and multi-interface pods on OKE                                                         | Start with `oci/oke/multus-multihome.md`, then load `oci/oke/skills/oke-multihome-deployer/SKILL.md` |
 | Deploy an OCI Function from a local macOS or Linux workstation                                                                                 | `oci/functions/oci-functions-deploy/SKILL.md` |
 | Troubleshoot OCI Functions setup, deployment, invocation, or observability                                                                     | `oci/functions/oci-functions-troubleshoot/SKILL.md` |
-| Generate or update Terraform Configuration for OCI Security Zone recipes or Security Zones                                                     | `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill/SKILL.md` |
+| Generate or update Terraform Configuration for OCI Security Zone recipes or Security Zones                                                     | `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill-for-database-operations/SKILL.md` |
 | Generate or update Terraform Configuration for OCI Exadata Database Service on Dedicated Infrastructure                                        | `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-exadata-database-skill/SKILL.md` |
 | Generate or update Terraform Configuration for OCI IAM compartments, groups, dynamic groups, policies, or Identity Domains                     | `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-iam-skill-for-database-operations/SKILL.md` |
 | Generate or update Terraform configuration for OCI VCNs, subnets, routes, gateways, security lists, NSGs, or ZPR security-attribute assignments | `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-networking-skill/SKILL.md` |
@@ -150,7 +150,7 @@ oci/
 - `oci/database-cloud-services/basedb/SKILL.md`
 - `oci/database-cloud-services/exacc/SKILL.md`
 - `oci/database-cloud-services/exacc/references/oci-api-mcp-server.md`
-- `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill/SKILL.md`
+- `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill-for-database-operations/SKILL.md`
 - `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-exadata-database-skill/SKILL.md`
 - `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-iam-skill-for-database-operations/SKILL.md`
 - `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-networking-skill/SKILL.md`
@@ -186,7 +186,7 @@ The OKE operational skills include deterministic helper tools under `oci/oke/scr
 | Deploy a local function                                          | `functions/oci-functions-deploy/SKILL.md` -> preflight -> Fn context validation -> OCIR auth check -> app selection -> scaffold -> deploy |
 | Troubleshoot a failed function deploy                            | `functions/oci-functions-troubleshoot/SKILL.md` -> `functions/oci-functions-troubleshoot/references/error-patterns.md` -> `functions/oci-functions-troubleshoot/references/deploy.md` |
 | Troubleshoot function invocation failures                        | `functions/oci-functions-troubleshoot/SKILL.md` -> `functions/oci-functions-troubleshoot/references/invoke.md` -> logs, traces, metrics, and limits |
-| Generate OCI Security Zone Terraform Configuration               | `database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill/SKILL.md` -> validate inputs and authorization read-only -> generate `main.tf`, `variables.tf`, and `terraform.tfvars` without running Terraform |
+| Generate OCI Security Zone Terraform Configuration               | `database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill-for-database-operations/SKILL.md` -> validate inputs and authorization read-only -> generate `main.tf`, `variables.tf`, and `terraform.tfvars` without running Terraform |
 | Generate OCI Exadata Database Service Terraform Configuration    | `database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-exadata-database-skill/SKILL.md` -> validate only requested-object inputs read-only -> generate `main.tf`, `variables.tf`, and `terraform.tfvars` without running Terraform |
 | Generate OCI IAM Terraform Configuration                         | `database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-iam-skill-for-database-operations/SKILL.md` -> determine supported module -> collect and validate inputs -> generate `main.tf`, `variables.tf`, and `terraform.tfvars` without running Terraform |
 | Generate OCI networking Terraform configuration                  | `database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-networking-skill/SKILL.md` -> determine support -> collect and validate inputs -> generate a compatible configuration change without running Terraform |
@@ -199,7 +199,7 @@ The OKE operational skills include deterministic helper tools under `oci/oke/scr
 ## Scope Boundaries
 
 - Keep OCI service, networking, IAM, agent hosting, and cost-estimation guidance in this domain.
-- Route OCI Security Zone recipes and Security Zone Terraform configuration to `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill/`; it is generate-only and does not deploy or manage other Cloud Guard, IAM, or network resources.
+- Route OCI Security Zone recipes and Security Zone Terraform configuration to `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-module-security-zone-skill-for-database-operations/`; it is generate-only and does not deploy or manage other Cloud Guard, IAM, or network resources.
 - Route Exadata Database Service Terraform configuration to `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-exadata-database-skill/`; it supports only Cloud Exadata Infrastructure, Cloud VM Clusters, DB Homes, Container Databases, and Pluggable Databases, and does not create IAM or network prerequisites.
 - Route OCI IAM Terraform configuration to `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-iam-skill-for-database-operations/`; it supports only the upstream compartments, groups, dynamic groups, policies, and Identity Domains modules, and does not create standalone classic users or memberships.
 - Route OCI networking Terraform configuration to `oci/database-cloud-services/oci-landing-zone-terraform-module-for-database-operations/terraform-oci-modules-networking-skill/`; it supports only `oci-landing-zones/terraform-oci-modules-networking` and does not manage ZPR policies.

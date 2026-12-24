@@ -16,6 +16,8 @@ Canonical upstream folder path for this skill: `https://github.com/oci-landing-z
 
 Reuse compatible existing OCI providers, aliases, required-provider constraints, backend, variables, module naming, and secret-injection approach. Do not add a duplicate provider, backend, or Exadata module block. Extend the existing module's configuration object when it already manages the requested resource family.
 
+When the approved upstream revision supports them, pass `exadata_database_dependency` for same-apply or previously created Exadata resources and `secrets_dependency` for OCI Vault secret references. Use resource logical keys in supported parent fields, and use `*_secret_id` fields for Vault-backed credentials. These IDs/keys are references; never put the corresponding secret values in Terraform files. Protect Terraform state because the upstream module resolves Vault contents during Terraform operations.
+
 ## New project baseline
 
-Create only `main.tf`, `variables.tf`, and `terraform.tfvars` in the user-selected directory. Use the existing project's authentication method where available; otherwise use an API-key provider baseline. Keep private key paths—not contents—in variables. Omit `private_key_password` and all database, wallet, or clone secrets from `terraform.tfvars`; declare them sensitive and document the chosen secure injection path.
+Create only `main.tf`, `variables.tf`, and `terraform.tfvars` in the user-selected directory. Use the existing project's authentication method where available; otherwise use an API-key provider baseline. Keep private key paths—not contents—in variables. Omit `private_key_password` and all database, wallet, or clone secret values from `terraform.tfvars`; declare literal secret variables sensitive and document the chosen secure injection path. A supported `*_secret_id` value or `secrets_dependency[*].id` is a Vault reference, not a secret value.

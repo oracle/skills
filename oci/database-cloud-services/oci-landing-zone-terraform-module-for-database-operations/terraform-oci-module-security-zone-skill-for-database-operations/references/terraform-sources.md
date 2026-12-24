@@ -20,4 +20,4 @@ Do not write API private-key contents, tokens, or other secrets into source or v
 
 Only after the user provides a target directory, create `main.tf`, `variables.tf`, and `terraform.tfvars`. Require Terraform `>= 1.3.0`, declare OCI provider authentication variables without embedding secrets, and use the typed Security Zones configuration in `variables.tf`.
 
-The executing OCI principal requires `manage cloud-guard-family in tenancy`; explain it as an apply-time requirement, not a reason to generate configuration.
+The executing OCI principal requires either `manage cloud-guard-family in tenancy` or `manage all-resources in tenancy`; explain this as an apply-time requirement, not a reason to generate configuration.
