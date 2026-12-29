@@ -81,6 +81,7 @@ Browse and toggle installed plugins anytime with `/plugin`. Enabled plugins are 
 │   ├── migrations/
 │   ├── monitoring/
 │   ├── ords/
+│   │   └── ords-mcp/
 │   ├── performance/
 │   ├── plsql/
 │   ├── security/
