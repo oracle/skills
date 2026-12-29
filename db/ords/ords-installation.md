@@ -2,7 +2,7 @@
 
 ## Overview
 
-Installing Oracle REST Data Services (ORDS) involves downloading the software, preparing the Oracle Database, running the installation command to create/update the ORDS metadata schema, configuring database connection pools, and optionally setting up HTTPS. This guide covers self-managed ORDS installation — on-premises, OCI Compute, or in containers. For Autonomous Database, ORDS is pre-installed and this guide does not apply.
+Installing Oracle REST Data Services (ORDS) involves downloading the software, preparing the Oracle Database, running the installation command to create/update the ORDS metadata schema, configuring database connection pools, and optionally setting up HTTPS. This guide covers self-managed ORDS installation — on-premises, OCI Compute, or in containers. For Oracle-managed ORDS on Autonomous Database, ORDS is pre-installed and this guide does not apply. For customer-managed ORDS on Autonomous Database, see [Oracle Wallet Setup for mTLS](#oracle-wallet-setup-for-mtls-atpadw).
 
 ---
 
@@ -12,9 +12,9 @@ Installing Oracle REST Data Services (ORDS) involves downloading the software, p
 
 | Component | Minimum Version |
 |---|---|
-| Java (JDK/JRE) | 11 (17+ recommended for ORDS 23+) |
-| Oracle Database | 11.2.0.4 (12c+ strongly recommended) |
-| ORDS | 22.x or later (use latest) |
+| Java (JDK/JRE) | Oracle Java 17, 21, or 25, or Oracle GraalVM Enterprise Edition for those versions |
+| Oracle Database | A release supported under the Oracle Lifetime Support Policy |
+| ORDS | 26.3 (version covered by this guide) |
 | OS | Linux x86-64, Windows, macOS (dev only) |
 
 Check Java version before proceeding:
@@ -28,10 +28,10 @@ java -version
 
 ### Database Prerequisites
 
-ORDS installation requires a database user with DBA or equivalent privileges to create the ORDS_METADATA schema and ORDS_PUBLIC_USER account. Prepare:
+ORDS installation requires a database account with the privileges needed to create the ORDS_METADATA schema and ORDS_PUBLIC_USER account. Prepare:
 
 1. A PDB (Pluggable Database) or a non-CDB to install ORDS into.
-2. The SYS or a DBA-privileged account credentials for the initial install.
+2. Credentials for the selected installer account.
 3. Sufficient tablespace: ORDS_METADATA schema requires ~50MB.
 
 ```sql
@@ -66,7 +66,7 @@ echo 'export PATH=$PATH:/opt/oracle/ords/bin' >> ~/.bashrc
 
 # Verify
 ords --version
-# Oracle REST Data Services 24.x.x ...
+# Oracle REST Data Services 26.3.x ...
 ```
 
 ---
@@ -114,8 +114,8 @@ The interactive installer prompts for:
 2. **Database host**: e.g., `mydb.example.com`
 3. **Database port**: e.g., `1521`
 4. **Database service name**: e.g., `mypdb.example.com`
-5. **ORDS administrator user**: typically `SYS AS SYSDBA` for initial install
-6. **SYS password**
+5. **ORDS administrator user**: an account with ORDS installer privileges, or `SYS AS SYSDBA`
+6. **Password** for the selected administrator
 7. **ORDS runtime user** (ORDS_PUBLIC_USER password): set a strong password
 8. **Tablespace for ORDS metadata**: default is SYSAUX
 9. **Features to enable**: Database Actions, REST Enabled SQL, etc.
@@ -240,41 +240,16 @@ When connecting ORDS to Autonomous Database (ATP or ADW), mTLS requires a wallet
 
 ### Step 1: Download the Wallet
 
-Download `Wallet_<DBName>.zip` from OCI Console → Autonomous Database → DB Connection.
-
-```shell
-mkdir -p /opt/oracle/ords/wallet
-unzip Wallet_MYATP.zip -d /opt/oracle/ords/wallet
-ls /opt/oracle/ords/wallet
-# cwallet.sso  ewallet.p12  keystore.jks  ojdbc.properties
-# sqlnet.ora   tnsnames.ora  truststore.jks
-```
+Download `Wallet_<DBName>.zip` from OCI Console → Autonomous Database → DB Connection. Copy the ZIP to the ORDS host and keep it intact.
 
 ### Step 2: Configure ORDS Pool for mTLS
 
 ```shell
-# Set connection type to TNS
-ords --config /opt/oracle/ords/config config set db.connectionType tns
-
-# Point to wallet directory (contains tnsnames.ora and sqlnet.ora)
-ords --config /opt/oracle/ords/config config set db.tnsAliasName myatp_high
-ords --config /opt/oracle/ords/config config set \
-  db.wallet.zip.path /opt/oracle/ords/wallet/Wallet_MYATP.zip
-
-# Or set TNS_ADMIN environment variable
-export TNS_ADMIN=/opt/oracle/ords/wallet
+ords --config /opt/oracle/ords/config install adb --interactive \
+  --wallet /opt/oracle/ords/wallet/Wallet_MYATP.zip
 ```
 
-Configure the pool for wallet-based connection via CLI:
-
-```shell
-ords --config /opt/oracle/ords/config config set db.connectionType tns
-ords --config /opt/oracle/ords/config config set db.tnsAliasName myatp_high
-ords --config /opt/oracle/ords/config config set \
-  db.wallet.zip.path /opt/oracle/ords/wallet/Wallet_MYATP.zip
-ords --config /opt/oracle/ords/config config set db.username ORDS_PUBLIC_USER
-ords --config /opt/oracle/ords/config config secret --password-stdin db.password <<< "MySecurePassword123!"
-```
+Select the TNS service alias from the wallet when prompted.
 
 ---
 
@@ -377,7 +352,7 @@ ORDS upgrades are two-phase: update the software, then upgrade the database meta
 systemctl stop ords
 
 # 2. Download and extract new ORDS version
-unzip ords-24.x.x.zip -d /opt/oracle/ords_new
+unzip ords-26.3.x.zip -d /opt/oracle/ords_new
 
 # 3. Update PATH to point to new version
 export PATH=/opt/oracle/ords_new/bin:$PATH
@@ -416,10 +391,10 @@ The `ords install` command is idempotent — re-running it upgrades the schema i
 
 - **Not upgrading the DB schema after upgrading ORDS software**: Running new ORDS against old schema causes errors. Always run `ords install` after upgrading the binary.
 - **Setting `jdbc.MaxLimit` too low (default 10)**: The default is appropriate for development. Production needs 20-100+ depending on concurrency.
-- **Using TNS without setting `TNS_ADMIN`**: If the wallet directory path is set but `TNS_ADMIN` is not, Oracle JDBC cannot find `tnsnames.ora`.
+- **Using TNS without a directory for `tnsnames.ora`**: For a TNS pool using a separate `tnsnames.ora`, set `db.tnsDirectory` to its directory and `db.tnsAliasName` to the alias. The ADB wallet ZIP already supplies `tnsnames.ora`.
 - **Running ORDS as root**: Always run ORDS as a dedicated OS user (`oracle` or `ords`) with no unnecessary privileges.
 - **Forgetting to open firewall ports**: ORDS standalone defaults to port 8080 (HTTP) and 8443 (HTTPS). Ensure these are allowed through OS firewall and cloud security groups.
-- **Installing into the CDB root**: Always install ORDS into a PDB, not the CDB root. ORDS_METADATA in CDB root causes schema resolution issues.
+- **Using the wrong service for the installation scope**: For a single PDB, connect to its service. For a CDB-wide install, connect to the root service as `SYS AS SYSDBA` and follow the [Oracle multitenant installation procedure](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/using-multitenant-architecture-oracle-rest-data-services.html).
 
 ---
 
@@ -438,8 +413,7 @@ The `ords install` command is idempotent — re-running it upgrades the schema i
   ```
 
 - **Restrict database credentials used during installation:**
-  - Use the least privileged account needed for installation (SYSAS SYSDBA is required for initial install)
-  - Consider using a dedicated installation account with limited privileges instead of SYS for repeatable installs
+  - Use the least privileged account needed for installation. For a single-PDB or non-CDB install, consider using a dedicated account granted ORDS installer privileges.
   - After installation, remove any temporary accounts created during the process
 
 - **Secure the installation process:**
@@ -487,7 +461,7 @@ The `ords install` command is idempotent — re-running it upgrades the schema i
   - Consider using Database Vault to protect the ORDS_METADATA schema
 
 - **Secure ORDS_PUBLIC_USER account:**
-  - ORDS_PUBLIC_USER should only have CREATE SESSION privilege
+  - Preserve the grants made during installation, including `ORDS_RUNTIME_ROLE`.
   - All actual database access should be through proxy authentication or specific schema privileges
   - Never grant excessive privileges to ORDS_PUBLIC_USER
 
@@ -574,12 +548,12 @@ The `ords install` command is idempotent — re-running it upgrades the schema i
 
 ### Feature Security Configuration
 
-- **Disable unnecessary features during installation:**
+- **Disable unnecessary features in the ORDS configuration:**
   ```bash
   # Only enable features that are actually needed
   ords --config /opt/oracle/ords/config config set feature.sdw false  # Disable if not needed
-  ords --config /opt/oracle/ords/config config set feature.db-api false  # Disable if not needed
-  ords --config /opt/oracle/ords/config config set feature.rest-enabled-sql false  # Disable if not needed
+  ords --config /opt/oracle/ords/config config set --global database.api.enabled false  # Disable if not needed
+  ords --config /opt/oracle/ords/config config set restEnabledSql.active false  # Disable if not needed
   ```
 
 - **Security implications of ORDS features:**
@@ -593,11 +567,8 @@ The `ords install` command is idempotent — re-running it upgrades the schema i
 
 ### Monitoring and Logging Security
 
-- **Secure logging configuration:**
+- **Secure logging configuration:** Use the installer’s `--log-folder` option to choose where installation logs go.
   ```bash
-  # Store logs in secure location with restricted access
-  ords --config /opt/oracle/ords/config config set log.folder /var/log/ords
-
   # Restrict access to log directory
   sudo mkdir -p /var/log/ords
   sudo chown ords:ords /var/log/ords
@@ -611,8 +582,8 @@ The `ords install` command is idempotent — re-running it upgrades the schema i
 
 - **Enable request logging for security monitoring** (in appropriate environments):
   ```bash
-  # Enable access logging (be mindful of performance impact)
-  ords --config /opt/oracle/ords/config config set jdbc.DebugPrintStatementBounds true
+  # Enable standalone HTTP access logging
+  ords --config /opt/oracle/ords/config config set --global standalone.access.log /var/log/ords
   ```
 
 ### Deployment Environment Security
@@ -702,8 +673,10 @@ The `ords install` command is idempotent — re-running it upgrades the schema i
 
 ## Sources
 
-- [Installing and Configuring Oracle REST Data Services — Installing Oracle REST Data Services](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.4/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-D86804FC-4365-4499-B170-2F901C971D30)
-- [About the Oracle REST Data Services Configuration Files — Understanding the Configuration Folder Structure](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.4/ordig/about-REST-configuration-files.html#GUID-3F19E9F2-13E6-42AC-958A-3DE50E3AF77D)
-- [About the Oracle REST Data Services Configuration Files — Understanding the Configurable Settings](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.4/ordig/about-REST-configuration-files.html#GUID-006F916B-8594-4A78-B500-BB85F35C12A0)
-- [Installing and Configuring Oracle REST Data Services — Non-Interactive Command-Line Interface Installation (Silent)](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.4/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-2D13E9CD-EB0C-4CE7-82B8-45BD5C62897B)
-- [Installing and Configuring Oracle REST Data Services — Using Input Redirection](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.4/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-ECEDA5F7-2023-47B8-A1FF-2CCD6A2D915A)
+- [Installing and Configuring Oracle REST Data Services — Installing Oracle REST Data Services](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-D86804FC-4365-4499-B170-2F901C971D30)
+- [About the Oracle REST Data Services Configuration Files — Understanding the Configuration Folder Structure](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/about-REST-configuration-files.html#GUID-3F19E9F2-13E6-42AC-958A-3DE50E3AF77D)
+- [About the Oracle REST Data Services Configuration Files — Understanding the Configurable Settings](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/about-REST-configuration-files.html#GUID-006F916B-8594-4A78-B500-BB85F35C12A0)
+- [Installing and Configuring Oracle REST Data Services — Non-Interactive Command-Line Interface Installation (Silent)](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-2D13E9CD-EB0C-4CE7-82B8-45BD5C62897B)
+- [Installing and Configuring Oracle REST Data Services — Using Input Redirection](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-ECEDA5F7-2023-47B8-A1FF-2CCD6A2D915A)
+- [ORDS System Requirements and Installer Privileges](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-REST-data-services.html)
+- [Customer-Managed ORDS on Autonomous Database](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-customer-managed-ords-autonomous-database.html)
