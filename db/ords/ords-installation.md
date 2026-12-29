@@ -2,7 +2,7 @@
 
 ## Overview
 
-Installing Oracle REST Data Services (ORDS) involves downloading the software, preparing the Oracle Database, running the installation command to create/update the ORDS metadata schema, configuring database connection pools, and optionally setting up HTTPS. This guide covers self-managed ORDS installation — on-premises, OCI Compute, or in containers. For Oracle-managed ORDS on Autonomous Database, ORDS is pre-installed and this guide does not apply. For Customer-managed ORDS on Autonomous Database use the [customer-managed Autonomous Database procedure](#customer-managed-ords-for-autonomous-database).
+Installing Oracle REST Data Services (ORDS) involves downloading the software, preparing the Oracle Database, running the installation command to create/update the ORDS metadata schema, configuring database connection pools, and optionally setting up HTTPS. This guide covers self-managed ORDS installation — on-premises, OCI Compute, or in containers. For Oracle-managed ORDS on Autonomous Database, ORDS is pre-installed and this guide does not apply. For customer-managed ORDS on Autonomous Database, see [Oracle Wallet Setup for mTLS](#oracle-wallet-setup-for-mtls-atpadw).
 
 ---
 
@@ -12,12 +12,10 @@ Installing Oracle REST Data Services (ORDS) involves downloading the software, p
 
 | Component | Minimum Version |
 |---|---|
-| Java (JDK/JRE) | 11 (17+ recommended for ORDS 23+) |
-| Oracle Database | 11.2.0.4 (12c+ strongly recommended) |
-| ORDS | 22.x or later (use latest) |
+| Java (JDK/JRE) | Oracle Java 17, 21, or 25, or Oracle GraalVM Enterprise Edition for those versions |
+| Oracle Database | A release supported under the Oracle Lifetime Support Policy |
+| ORDS | 26.3 (version covered by this guide) |
 | OS | Linux x86-64, Windows, macOS (dev only) |
-
-The table above is historical. For ORDS 26.3, use the [current system requirements](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-REST-data-services.html), which list Java 17, 21, or 25 and Oracle Database releases supported under the Lifetime Support Policy.
 
 Check Java version before proceeding:
 
@@ -30,16 +28,10 @@ java -version
 
 ### Database Prerequisites
 
-ORDS installation requires a database user with DBA or equivalent privileges to create the ORDS_METADATA schema and ORDS_PUBLIC_USER account. Either use an account granted ORDS installer privileges or connect as SYS AS SYSDBA. To grant privileges to a dedicated account, connect as SYS in the target database and run the script shipped in the ORDS distribution:
-
-```sql
-@/path/to/ords/scripts/installer/ords_installer_privileges.sql ords_installer
-```
-
-Use `ords_installer` and its password at the installer administrator prompts. CDB-wide installation has separate requirements described in [ORDS Installation in a Multitenant Database](#ords-installation-in-a-multitenant-database). Prepare:
+ORDS installation requires an account with ORDS installer privileges to create the ORDS_METADATA schema and ORDS_PUBLIC_USER account. For a single-PDB or non-CDB install, use `SYS AS SYSDBA` or an account granted privileges through the shipped `scripts/installer/ords_installer_privileges.sql` script. Prepare:
 
 1. A PDB (Pluggable Database) or a non-CDB to install ORDS into.
-2. The SYS or a DBA-privileged account credentials for the initial install.
+2. Credentials for the selected installer account.
 3. Sufficient tablespace: ORDS_METADATA schema requires ~50MB.
 
 ```sql
@@ -122,8 +114,8 @@ The interactive installer prompts for:
 2. **Database host**: e.g., `mydb.example.com`
 3. **Database port**: e.g., `1521`
 4. **Database service name**: e.g., `mypdb.example.com`
-5. **ORDS administrator user**: the account granted ORDS installer privileges, or `SYS AS SYSDBA`
-6. **Password** for the selected installer account
+5. **ORDS administrator user**: an account with ORDS installer privileges, or `SYS AS SYSDBA`
+6. **Password** for the selected administrator
 7. **ORDS runtime user** (ORDS_PUBLIC_USER password): set a strong password
 8. **Tablespace for ORDS metadata**: default is SYSAUX
 9. **Features to enable**: Database Actions, REST Enabled SQL, etc.
@@ -179,6 +171,8 @@ ords --config /opt/oracle/ords/config install \
   --password-stdin < passwords.txt
 ```
 
+Use `--db-user <name>` only if you need a runtime user other than the default `ORDS_PUBLIC_USER`.
+
 **Method 3: Pre-write pool configuration, then run `--db-only`**
 
 Write the pool config first, then run the database install or upgrade phase only:
@@ -187,10 +181,8 @@ Write the pool config first, then run the database install or upgrade phase only
 ords --config /opt/oracle/ords/config config set db.hostname mydb.example.com
 ords --config /opt/oracle/ords/config config set db.port 1521
 ords --config /opt/oracle/ords/config config set db.servicename mypdb.example.com
-ords --config /opt/oracle/ords/config config set db.username ORDS_PUBLIC_USER
-ords --config /opt/oracle/ords/config config secret db.password
 
-# Example passwords only. Use the same runtime password entered above.
+# Fresh db-only install: include --proxy-user and provide both passwords
 ords --config /opt/oracle/ords/config install \
   --db-pool default \
   --db-only \
@@ -202,7 +194,7 @@ OrdsPublicUserPwd456!
 EOF
 ```
 
-For a fresh `--db-only` install, configure the runtime username and password in the pool first because this mode does not write pool configuration. The first example password is for the administrator account and the second must match the runtime password entered by `config secret`. If ORDS is already installed and you are only upgrading database objects, omit `--proxy-user`; standard input then contains only the administrator password.
+If ORDS is already installed in the database and you are only upgrading the database objects, omit `--proxy-user`; in that case, standard input contains only the administrator password.
 
 ---
 
@@ -236,43 +228,28 @@ Key parameters:
 | `jdbc.InitialLimit` | Connections created at startup | 5-10 |
 | `jdbc.MinLimit` | Minimum pool size maintained | 5-10 |
 | `jdbc.MaxLimit` | Maximum connections (hard cap) | 20-50 (tune to DB max) |
-| `jdbc.statementTimeout` | Query execution timeout in seconds | 900 |
+| `jdbc.statementTimeout` | Seconds before idle statement closed | 900 |
 | `jdbc.InactivityTimeout` | Seconds before idle connection closed | 1800 |
 | `db.connectionType` | basic / tns / customurl | basic |
 
 ---
 
-## Customer-Managed ORDS for Autonomous Database
+## Oracle Wallet Setup for mTLS (ATP/ADW)
 
-This procedure configures customer-managed ORDS connected to Autonomous Database. Download the wallet ZIP from the database’s OCI Console page and copy it to the ORDS host. Check that the ORDS release is within one major release of the ORDS version running in Autonomous Database. Configure APEX static resources if the deployment uses APEX.
+When connecting ORDS to Autonomous Database (ATP or ADW), mTLS requires a wallet. This applies when running self-managed ORDS against ADB.
 
-### Interactive installation
+### Step 1: Download the Wallet
+
+Download `Wallet_<DBName>.zip` from OCI Console → Autonomous Database → DB Connection. Copy the ZIP to the ORDS host and keep it intact.
+
+### Step 2: Configure ORDS Pool for mTLS
 
 ```shell
 ords --config /opt/oracle/ords/config install adb --interactive \
-  --wallet /secure/path/Wallet_MYATP.zip --prompt-password
+  --wallet /opt/oracle/ords/wallet/Wallet_MYATP.zip
 ```
 
-The interactive flow requests a pool selection or name, wallet path, TNS service alias, administrator user and password, runtime user and password, PL/SQL Gateway user and password, optional features, and standalone settings. `--prompt-password` prompts for runtime and gateway passwords. Use consistent runtime and gateway passwords when configuring multiple ORDS servers to share those accounts. The installer can change an existing account password when the supplied password differs from the database password, so confirm account names and target database before continuing.
-
-### Non-interactive installation
-
-Create a protected file with one password per line in this order: administrator, runtime user, PL/SQL Gateway user. Do not put password values in command arguments.
-
-```shell
-ords --config /opt/oracle/ords/config install adb \
-  --wallet /secure/path/Wallet_MYATP.zip \
-  --admin-user ADMIN \
-  --db-pool adbpool \
-  --db-user ORDS_PUBLIC_USER2 \
-  --gateway-user ORDS_PLSQL_GATEWAY2 \
-  --wallet-service-name MYATP_MEDIUM \
-  --password-stdin < /secure/path/adb-install-passwords.txt
-```
-
-Use the user names and service alias for the deployment. Keep the wallet ZIP and protected password file readable only by the ORDS installation account, then remove the password file after installation.
-
-Start ORDS and request a database-backed endpoint through the configured pool. Check the HTTP response and ORDS logs for a successful connection to the selected ADB service. For APEX, also verify the landing page and static resources.
+Select the TNS service alias from the wallet when prompted.
 
 ---
 
@@ -282,9 +259,9 @@ Start ORDS and request a database-backed endpoint through the configured pool. C
 
 ```shell
 # Configure standalone HTTPS and let ORDS generate the self-signed certificate
-ords --config /opt/oracle/ords/config config set --global \
+ords --config /opt/oracle/ords/config config set \
   standalone.https.port 8443
-ords --config /opt/oracle/ords/config config set --global \
+ords --config /opt/oracle/ords/config config set \
   standalone.https.host myserver.example.com
 
 # Start ORDS with HTTPS enabled
@@ -319,7 +296,7 @@ server {
 Tell ORDS which forwarded header indicates the original client request was HTTPS:
 
 ```shell
-ords --config /opt/oracle/ords/config config set --global \
+ords --config /opt/oracle/ords/config config set \
   security.httpsHeaderCheck "X-Forwarded-Proto: https"
 ```
 
@@ -366,145 +343,58 @@ systemctl status ords
 
 ---
 
-## ORDS Installation in a Multitenant Database
+## Upgrading ORDS
 
-A non-CDB or single-PDB installation uses that database service. A CDB installation uses the CDB root service and affects the root plus the PDBs listed by the installer.
-
-### Install in one PDB
-
-Open the target PDB read/write and connect to its service. For a non-CDB, connect to its database service. Grant the installation account privileges with the distributed `scripts/installer/ords_installer_privileges.sql` script, or use SYS AS SYSDBA. Ensure the metadata and runtime users’ default and temporary tablespaces exist.
+ORDS upgrades are two-phase: update the software, then upgrade the database metadata schema.
 
 ```shell
-ords --config /opt/oracle/ords/config install --interactive
+# 1. Stop ORDS
+systemctl stop ords
+
+# 2. Download and extract new ORDS version
+unzip ords-26.3.x.zip -d /opt/oracle/ords_new
+
+# 3. Update PATH to point to new version
+export PATH=/opt/oracle/ords_new/bin:$PATH
+
+# 4. Upgrade the ORDS schema in the database
+# (uses existing pool config — no re-install needed)
+ords --config /opt/oracle/ords/config install \
+  --admin-user "SYS AS SYSDBA" \
+  --db-hostname mydb.example.com \
+  --db-port 1521 \
+  --db-servicename mypdb.example.com
+
+# 5. Start new ORDS version
+systemctl start ords
+
+# 6. Verify
+ords --version
+curl http://localhost:8080/ords/_/db-api/stable/metadata-catalog/
 ```
 
-Choose Basic or TNS connection, enter the target PDB service, and provide the installer account and password. Confirm the selected pool and target before completing installation. Verify the current container with `SHOW CON_NAME` in a database session.
+The `ords install` command is idempotent — re-running it upgrades the schema if already present and creates it fresh if not.
 
-### Install ORDS in a CDB
-
-Open intended PDBs read/write and keep `PDB$SEED` read-only. Ensure the selected default and temporary tablespaces exist in the root, target PDBs, and seed as required. If using a common PL/SQL Gateway user, ensure that user has also been created in `PDB$SEED` before installing ORDS.
-
-Run the interactive installer using a service that connects to `CDB$ROOT`:
-
-```shell
-ords --config /opt/oracle/ords/config install
-```
-
-Provide `SYS` as administrator and authenticate as `SYS AS SYSDBA`. Enter the CDB host, port, and root service. Review the installer’s CDB and PDB installation summary and proceed only when it matches the intended target and affected containers. ORDS installs its common runtime user in root and local metadata in the seed and PDBs.
+---
 
 ## Best Practices
 
-- **Keep configuration persistent and separate from software directories replaced during upgrades**: Store configuration in `/opt/oracle/ords/config` and keep new ORDS product releases in separate product directories.
+- **Separate config directory from software directory**: The config dir should persist across software upgrades. Store in `/opt/oracle/ords/config` (not inside the ORDS software directory).
 - **Use ORDS CLI for all config changes**: Avoid manually editing XML files. The CLI handles wallet management, schema validation, and config refresh.
 - **Passwords live in an Oracle Wallet**: Pool passwords such as `db.password` are stored in `databases/{pool_name}/wallet`, while global secrets use `global/wallet`. Passwords never appear in config files. Always use `ords config secret --password-stdin db.password` to set or rotate pool credentials — never attempt to write a password directly into a config file.
 - **Use TNS aliases for ADB**: Wallet-based connections via TNS aliases are more maintainable than custom JDBC URLs.
-- **Verify pool connectivity** by requesting an application endpoint through the target pool and checking the HTTP response and ORDS logs. The legacy `ords validate` command is not a current pool connectivity check.
+- **Test with `ords validate`** before starting after a config change: `ords --config /path/config validate` checks pool connectivity and reports issues.
 - **Set `jdbc.MaxLimit` based on DB max sessions**: Too high a limit can exhaust DB connections. Use `SELECT * FROM v$resource_limit WHERE resource_name = 'sessions'` to check limits.
 - **Keep ORDS log directory on fast storage**: High-throughput ORDS servers write significant log volume. Use SSD-backed volumes for log directories.
-
-## Upgrade and Migrate ORDS
-
-### Upgrade a non-CDB or PDB
-
-Back up the configuration directory and database, stop the service, and unpack the downloaded `ords_<latest>.zip` into a separate product directory. Run the new binary against the existing config and target pool. For an existing configured pool, `--db-only` updates database objects without rewriting pool configuration.
-
-```shell
-systemctl stop ords
-unzip ords_<latest>.zip -d /opt/oracle/ords_new
-/opt/oracle/ords_new/bin/ords --config /opt/oracle/ords/config install \
-  --db-pool default \
-  --db-only \
-  --admin-user ords_installer \
-  --password-stdin < /secure/path/installer-password.txt
-```
-
-The protected password file contains only the administrator account password. If pool configuration also needs changes, use the new binary with the interactive install and review the settings. Update the service unit `ExecStart` to `/opt/oracle/ords_new/bin/ords`, then run `systemctl daemon-reload` and check `systemctl show -p ExecStart ords` before restarting. Start ORDS and verify a database-backed GET that succeeded before upgrade. For example, set the URL to a known resource on the target pool and run the request with the same authentication as the baseline. Check the expected status and content.
-
-```shell
-systemctl start ords
-systemctl status ords
-/opt/oracle/ords_new/bin/ords --version
-ORDS_SMOKE_TEST_URL="http://localhost:8080/ords/app/orders/"
-curl --fail-with-body -i "$ORDS_SMOKE_TEST_URL"
-```
-
-### Upgrade a CDB
-
-Stop ORDS processes, unpack the new release into its own product directory, and use that release’s binary:
-
-```shell
-/opt/oracle/ords_new/bin/ords --config /opt/oracle/ords/config install --interactive --log-folder /var/log/ords/install
-```
-
-Connect to the CDB root service and review the PDBs affected by the new release. Update service definitions to point at `/opt/oracle/ords_new/bin/ords`, start the new release, and verify a request through every affected pool.
-
-### Migrate a legacy configuration
-
-ORDS 21.4.x and earlier use the legacy configuration structure. Put the new configuration in a different directory from the legacy one. To migrate only the configuration:
-
-```shell
-/opt/oracle/ords_new/bin/ords --config /opt/oracle/ords/new-config migrate config /opt/oracle/ords/legacy-config
-```
-
-To migrate configuration and upgrade database objects interactively, use the new release binary and the legacy directory option:
-
-```shell
-/opt/oracle/ords_new/bin/ords --config /opt/oracle/ords/new-config install \
-  --interactive \
-  --legacy-config /opt/oracle/ords/legacy-config \
-  --log-folder /var/log/ords/upgrade
-```
-
-Select each migrated pool to upgrade, confirm the database service, and enter administrator credentials when prompted. Verify the new pool mappings and test requests before switching traffic.
-
-## Repair and Uninstall ORDS
-
-### Repair
-
-Repair requires the ORDS product version to match the version of the ORDS schema in the database. If the versions differ, upgrade the schema with the matching newer ORDS release first. For an existing configured pool, run:
-
-```shell
-ords --config /opt/oracle/ords/config install repair --interactive --log-folder /var/log/ords/repair
-```
-
-Select the pool that maps to the database to repair. If prompted for a connection, enter the intended service. Supply an account with ORDS installer privileges and its password. Check the displayed target before proceeding. After repair, start ORDS and verify a request through the selected pool.
-
-### Uninstall from one PDB
-
-This removes ORDS database objects from the PDB reached by the existing named pool. Confirm that the pool’s configured host and service identify the intended single PDB. Stop ORDS instances using that database and back up the database and configuration first. Create a protected file containing only the installer account password, then run:
-
-```shell
-ords --config /opt/oracle/ords/config uninstall \
-  --db-pool apppdb \
-  --admin-user ords_installer \
-  --log-folder /var/log/ords/uninstall \
-  --password-stdin < /secure/path/uninstall-password.txt
-```
-
-In silent mode, if ORDS-enabled or disabled schemas exist, the command returns an error unless `--force` is supplied. Use the interactive command to inspect the schema list and confirm the uninstall. Use `--force` only when intentionally bypassing confirmation:
-
-```shell
-ords --config /opt/oracle/ords/config uninstall --interactive
-```
-
-Review the selected pool, database connection, schemas, and confirmation prompt. Uninstall removes ORDS database objects from the selected database. It does not uninstall ORDS software from the host.
-
-### Uninstall from a CDB
-
-Stop ORDS instances using the CDB and back up the database and configuration. Connect to the CDB root service as SYS AS SYSDBA. The interactive command removes ORDS from the CDB and its PDBs, so review the target connection and affected container scope before confirming.
-
-```shell
-ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/log/ords/uninstall
-```
 
 ## Common Mistakes
 
 - **Not upgrading the DB schema after upgrading ORDS software**: Running new ORDS against old schema causes errors. Always run `ords install` after upgrading the binary.
 - **Setting `jdbc.MaxLimit` too low (default 10)**: The default is appropriate for development. Production needs 20-100+ depending on concurrency.
-- **Pointing `db.wallet.zip.path` at an extracted wallet directory**: This setting expects the wallet ZIP archive. For TNS alias resolution, configure `db.tnsDirectory` and `db.tnsAliasName`.
+- **Using TNS without a directory for `tnsnames.ora`**: For a TNS pool using a separate `tnsnames.ora`, set `db.tnsDirectory` to its directory and `db.tnsAliasName` to the alias. The ADB wallet ZIP already supplies `tnsnames.ora`.
 - **Running ORDS as root**: Always run ORDS as a dedicated OS user (`oracle` or `ords`) with no unnecessary privileges.
 - **Forgetting to open firewall ports**: ORDS standalone defaults to port 8080 (HTTP) and 8443 (HTTPS). Ensure these are allowed through OS firewall and cloud security groups.
-- **Choosing a target container without checking the multitenant procedure**: Standard installation guidance covers a non-CDB or PDB. CDB-wide installations have separate prerequisites and procedures. See [ORDS Installation in a Multitenant Database](#ords-installation-in-a-multitenant-database).
+- **Using the wrong service for the installation scope**: For a single PDB, connect to its service. For a CDB-wide install, connect to the root service as `SYS AS SYSDBA` and follow the [Oracle multitenant installation procedure](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/using-multitenant-architecture-oracle-rest-data-services.html).
 
 ---
 
@@ -523,8 +413,7 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
   ```
 
 - **Restrict database credentials used during installation:**
-  - For a non-CDB or single-PDB install, use the account granted privileges by the distributed `scripts/installer/ords_installer_privileges.sql` script, or connect as SYS AS SYSDBA.
-  - CDB-wide installs use a separate procedure. The documented CDB-root steps require SYS AS SYSDBA.
+  - Use the least privileged account needed for installation. For a single-PDB or non-CDB install, consider using a dedicated account granted ORDS installer privileges.
   - After installation, remove any temporary accounts created during the process
 
 - **Secure the installation process:**
@@ -551,25 +440,30 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
 
   ```shell
   # During interactive install, specify the custom tablespace when prompted
+  # Or via silent install:
   ords --config /opt/oracle/ords/config install \
-    --admin-user "SYS AS SYSDBA" \
+    --admin-user SYS \
     --proxy-user \
     --db-hostname mydb.example.com \
     --db-port 1521 \
     --db-servicename mypdb.example.com \
     --schema-tablespace ords_meta_tbs \
     --schema-temp-tablespace TEMP \
-    --password-stdin < install-passwords.txt
+    --password-stdin <<EOF
+  SysPassword123!
+  OrdsPublicUserPwd456!
+  EOF
   ```
-
-  The protected `install-passwords.txt` file has the SYS password on the first line and the ORDS runtime user password on the second line because `--proxy-user` is present.
 
 - **Restrict ORDS_METADATA schema privileges:**
   - The ORDS_METADATA schema only needs specific privileges to function
   - Review and minimize privileges granted to ORDS_METADATA after installation
   - Consider using Database Vault to protect the ORDS_METADATA schema
 
-- **Secure the ORDS runtime account:** ORDS_PUBLIC_USER is granted ORDS_RUNTIME_ROLE during installation. A runtime user requires CREATE SESSION and ORDS_RUNTIME_ROLE. Do not remove required ORDS grants. See the [ORDS installation checklist](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-REST-data-services.html).
+- **Secure ORDS_PUBLIC_USER account:**
+  - Preserve the grants made during installation, including `ORDS_RUNTIME_ROLE`.
+  - All actual database access should be through proxy authentication or specific schema privileges
+  - Never grant excessive privileges to ORDS_PUBLIC_USER
 
 ### Credential Security
 
@@ -619,7 +513,7 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
   # Restrict access to configuration directory
   sudo chown -R ords:ords /opt/oracle/ords/config
   sudo chmod -R 750 /opt/oracle/ords/config
-  sudo chmod 700 /opt/oracle/ords/config/databases/default/wallet
+  sudo chmod 700 /opt/oracle/ords/config/credentials  # Wallet directory
   ```
 
 - **Protect backup configurations:**
@@ -635,7 +529,13 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
 
 ### HTTPS/TLS Configuration Security
 
-- **Use the documented standalone HTTPS settings and trusted certificates.** See the HTTPS configuration example above.
+- **Use strong TLS configurations:**
+  ```bash
+  # Disable weak TLS versions and cipher suites
+  ords --config /opt/oracle/ords/config config set \
+    java.opts "-Djdk.tls.disabledAlgorithms=SSLv3,TLSv1,TLSv1.1,RC4,DES,MD5withRSA,DH keySize<1024,FALSE"
+  ```
+
 - **Use certificates from trusted sources:**
   - Prefer certificates from commercial CAs or internal PKI
   - If using self-signed certificates, ensure proper certificate validation in clients
@@ -648,12 +548,12 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
 
 ### Feature Security Configuration
 
-- **Disable unnecessary features during installation:**
+- **Disable unnecessary features in the ORDS configuration:**
   ```bash
   # Only enable features that are actually needed
-  ords --config /opt/oracle/ords/config config set feature.sdw false # Disable if not needed
-  ords --config /opt/oracle/ords/config config set --global database.api.enabled false # Disable if not needed
-  ords --config /opt/oracle/ords/config config set restEnabledSql.active false # Disable if not needed
+  ords --config /opt/oracle/ords/config config set feature.sdw false  # Disable if not needed
+  ords --config /opt/oracle/ords/config config set --global database.api.enabled false  # Disable if not needed
+  ords --config /opt/oracle/ords/config config set restEnabledSql.active false  # Disable if not needed
   ```
 
 - **Security implications of ORDS features:**
@@ -667,15 +567,12 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
 
 ### Monitoring and Logging Security
 
-- **Secure logging configuration:**
+- **Secure logging configuration:** Use the installer’s `--log-folder` option to choose where installation logs go.
   ```bash
-  # ORDS installation logs use --log-folder. Standalone HTTP access logs use standalone.access.log.
-  ords --config /opt/oracle/ords/config config set --global standalone.access.log /var/log/ords/access
-
   # Restrict access to log directory
-  sudo mkdir -p /var/log/ords/access
-  sudo chown -R ords:ords /var/log/ords/access
-  sudo chmod 750 /var/log/ords/access
+  sudo mkdir -p /var/log/ords
+  sudo chown ords:ords /var/log/ords
+  sudo chmod 750 /var/log/ords
   ```
 
 - **Monitor installation and configuration changes:**
@@ -686,8 +583,7 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
 - **Enable request logging for security monitoring** (in appropriate environments):
   ```bash
   # Enable standalone HTTP access logging
-  ords --config /opt/oracle/ords/config config set --global standalone.access.log /var/log/ords/access
-  ords --config /opt/oracle/ords/config config set --global standalone.access.log.retainDays 30
+  ords --config /opt/oracle/ords/config config set --global standalone.access.log /var/log/ords
   ```
 
 ### Deployment Environment Security
@@ -777,10 +673,10 @@ ords --config /opt/oracle/ords/config uninstall --interactive --log-folder /var/
 
 ## Sources
 
-- [Installing and Configuring Oracle REST Data Services](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-oracle-rest-data-services.html)
-- [About the Oracle REST Data Services Configuration Files](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/about-REST-configuration-files.html)
-- [Customer-Managed ORDS on Autonomous Database](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-customer-managed-ords-autonomous-database.html)
-- [Migration of Legacy Configuration](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/migration-legacy-commands.html)
-- [Using the Multitenant Architecture with ORDS](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/using-multitenant-architecture-oracle-rest-data-services.html)
+- [Installing and Configuring Oracle REST Data Services — Installing Oracle REST Data Services](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-D86804FC-4365-4499-B170-2F901C971D30)
+- [About the Oracle REST Data Services Configuration Files — Understanding the Configuration Folder Structure](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/about-REST-configuration-files.html#GUID-3F19E9F2-13E6-42AC-958A-3DE50E3AF77D)
+- [About the Oracle REST Data Services Configuration Files — Understanding the Configurable Settings](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/about-REST-configuration-files.html#GUID-006F916B-8594-4A78-B500-BB85F35C12A0)
+- [Installing and Configuring Oracle REST Data Services — Non-Interactive Command-Line Interface Installation (Silent)](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-2D13E9CD-EB0C-4CE7-82B8-45BD5C62897B)
+- [Installing and Configuring Oracle REST Data Services — Using Input Redirection](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-oracle-rest-data-services.html#GUID-ECEDA5F7-2023-47B8-A1FF-2CCD6A2D915A)
 - [ORDS System Requirements and Installer Privileges](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-REST-data-services.html)
-- [Deploying and Monitoring ORDS, including HTTP access logs](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/deploying-and-monitoring-oracle-rest-data-services.html)
+- [Customer-Managed ORDS on Autonomous Database](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/26.3/ordig/installing-and-configuring-customer-managed-ords-autonomous-database.html)
