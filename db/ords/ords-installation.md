@@ -2,7 +2,7 @@
 
 ## Overview
 
-Installing Oracle REST Data Services (ORDS) involves downloading the software, preparing the Oracle Database, running the installation command to create/update the ORDS metadata schema, configuring database connection pools, and optionally setting up HTTPS. This guide covers self-managed ORDS installation — on-premises, OCI Compute, or in containers. For Oracle-managed ORDS on Autonomous Database, use the service documentation. Use the [customer-managed Autonomous Database procedure](#customer-managed-ords-for-autonomous-database), [multitenant procedure](#ords-installation-in-a-multitenant-database), [upgrade and migration procedure](#upgrade-and-migrate-ords), or [repair and uninstall procedure](#repair-and-uninstall-ords) when those workflows apply.
+Installing Oracle REST Data Services (ORDS) involves downloading the software, preparing the Oracle Database, running the installation command to create/update the ORDS metadata schema, configuring database connection pools, and optionally setting up HTTPS. This guide covers self-managed ORDS installation — on-premises, OCI Compute, or in containers. For Oracle-managed ORDS on Autonomous Database, ORDS is pre-installed and this guide does not apply. For Customer-managed ORDS on Autonomous Database use the [customer-managed Autonomous Database procedure](#customer-managed-ords-for-autonomous-database).
 
 ---
 
@@ -30,7 +30,7 @@ java -version
 
 ### Database Prerequisites
 
-For a non-CDB or single-PDB installation, use an account granted ORDS installer privileges or connect as SYS AS SYSDBA. To grant privileges to a dedicated account, connect as SYS in the target database and run the script shipped in the ORDS distribution:
+ORDS installation requires a database user with DBA or equivalent privileges to create the ORDS_METADATA schema and ORDS_PUBLIC_USER account. Either use an account granted ORDS installer privileges or connect as SYS AS SYSDBA. To grant privileges to a dedicated account, connect as SYS in the target database and run the script shipped in the ORDS distribution:
 
 ```sql
 @/path/to/ords/scripts/installer/ords_installer_privileges.sql ords_installer
@@ -39,7 +39,7 @@ For a non-CDB or single-PDB installation, use an account granted ORDS installer 
 Use `ords_installer` and its password at the installer administrator prompts. CDB-wide installation has separate requirements described in [ORDS Installation in a Multitenant Database](#ords-installation-in-a-multitenant-database). Prepare:
 
 1. A PDB (Pluggable Database) or a non-CDB to install ORDS into.
-2. Credentials for the documented installer account or SYS AS SYSDBA.
+2. The SYS or a DBA-privileged account credentials for the initial install.
 3. Sufficient tablespace: ORDS_METADATA schema requires ~50MB.
 
 ```sql
