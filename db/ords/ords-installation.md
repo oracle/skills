@@ -28,7 +28,7 @@ java -version
 
 ### Database Prerequisites
 
-ORDS installation requires an account with ORDS installer privileges to create the ORDS_METADATA schema and ORDS_PUBLIC_USER account. For a single-PDB or non-CDB install, use `SYS AS SYSDBA` or an account granted privileges through the shipped `scripts/installer/ords_installer_privileges.sql` script. Prepare:
+ORDS installation requires a database account with the privileges needed to create the ORDS_METADATA schema and ORDS_PUBLIC_USER account. Prepare:
 
 1. A PDB (Pluggable Database) or a non-CDB to install ORDS into.
 2. Credentials for the selected installer account.
