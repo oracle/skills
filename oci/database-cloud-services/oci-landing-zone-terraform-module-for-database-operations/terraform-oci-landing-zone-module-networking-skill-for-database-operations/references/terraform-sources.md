@@ -61,18 +61,60 @@ module "networking" {
   source = "git::https://github.com/oci-landing-zones/terraform-oci-modules-networking.git?ref=<customer-approved-release-or-commit>"
 
   network_configuration = var.network_configuration
+
+  # Include either or both arguments only when the topology uses those dependencies.
+  compartments_dependency = var.compartments_dependency
+  network_dependency      = var.network_dependency
 }
 ```
+
+These dependency arguments are conditional examples: omit an unused argument. Declaring or populating a root variable alone does not pass its map into the networking module.
 
 Use this API-key provider example only when it matches the customer's approved pipeline authentication. For instance principals, resource principals, security-token, or environment-variable authentication, model only the documented provider settings the customer approves. Avoid guessing aliases, credentials, tenancy, region, or a source pin.
 
 ### `variables.tf` baseline
 
-For the API-key baseline, declare `tenancy_ocid`, `user_ocid`, `fingerprint`, `private_key_path`, and `region` as strings. Add a typed `network_configuration` variable copied from the selected upstream release's `SPEC.md`; avoid weakening it to `any`. Add `compartments_dependency` or `network_dependency` declarations only when the approved topology uses them.
+For the API-key baseline, declare `tenancy_ocid`, `user_ocid`, `fingerprint`, `private_key_path`, and `region` as strings. Add a typed `network_configuration` variable copied from the selected upstream release's `SPEC.md`; avoid weakening it to `any`. Add only the dependency variable declarations used by the approved topology. For example, when the topology uses compartment keys and externally managed VCN keys:
+
+```hcl
+variable "compartments_dependency" {
+  type = map(object({
+    id = string
+  }))
+}
+
+variable "network_dependency" {
+  type = object({
+    vcns = optional(map(object({
+      id = string
+    })))
+  })
+}
+```
+
+This `network_dependency` type covers the VCN dependency shown in this guide. If the selected topology uses another supported resource family, copy the complete matching type from that approved release's `SPEC.md`. Include each declaration and its matching module argument only when the topology uses it.
 
 ### `terraform.tfvars` baseline
 
-Put validated, non-secret topology values in the established variable-data file. Use placeholders for unsupplied provider values and preserve private-key contents, tokens, passwords, and pipeline credentials outside the file. For an API-key pipeline, `private_key_path` may be a pipeline-managed path but must never contain the key itself.
+Put validated, non-secret topology values in the established variable-data file. When dependency keys are used, provide matching maps whose keys are exactly those referenced in `network_configuration`; replace the example OCID placeholders with validated OCIDs:
+
+```hcl
+compartments_dependency = {
+  "NETWORK-CMP" = {
+    id = "<validated-compartment-OCID>"
+  }
+}
+
+network_dependency = {
+  vcns = {
+    "EXISTING-VCN" = {
+      id = "<validated-VCN-OCID>"
+    }
+  }
+}
+```
+
+Include only the map or maps needed by the selected topology. Use placeholders for unsupplied provider values and preserve private-key contents, tokens, passwords, and pipeline credentials outside the file. For an API-key pipeline, `private_key_path` may be a pipeline-managed path but must never contain the key itself.
 
 ### Empty-workspace output discipline
 

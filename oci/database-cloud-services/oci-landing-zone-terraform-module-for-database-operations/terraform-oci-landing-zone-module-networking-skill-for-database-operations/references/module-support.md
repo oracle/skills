@@ -1,6 +1,8 @@
-# Upstream module support matrix
+# DB-scoped networking support matrix
 
-Source repository: `https://github.com/oci-landing-zones/terraform-oci-modules-networking`. Verify the selected release's `README.md` and `SPEC.md` before generation. This is an allowlist for the customer's requested scope.
+Source repository: `https://github.com/oci-landing-zones/terraform-oci-modules-networking`. Verify the selected release's `README.md` and `SPEC.md` before generation. This allowlist defines the database team's published subset of networking resources for DB provisioning and operations; it is not a complete list of upstream capabilities.
+
+Apply the scope and skill-selection rules in [SKILL.md](../SKILL.md#scope-and-skill-selection) before using this matrix. DB-related requests use this subset directly. Requests without DB context prefer another applicable networking skill; only when none is available may this skill proceed after the user confirms its limited scope. Neither DB context nor confirmation expands this allowlist.
 
 | Capability | Status | Exact configuration location | Customer boundary |
 | --- | --- | --- | --- |

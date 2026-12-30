@@ -16,7 +16,7 @@ After required data for each selected family is complete, ask:
 
 > Do you want to provide documented optional parameters for the selected networking components, including tags, DNS or IPv6 settings, CIS controls, associations, and gateway-specific options?
 
-If declined, use upstream defaults only. Avoid inventing optional values.
+If declined, use upstream defaults except for the private-subnet default below. Avoid inventing optional values.
 
 ## VCNs
 
@@ -67,14 +67,18 @@ For every `subnets` map entry collect stable key, `cidr_block`, effective compar
 
 - `availability_domain`, `display_name`, `dns_label`, `compartment_id`, defined/freeform tags;
 - `ipv6cidr_block` or `ipv6cidr_blocks` where supported by the selected VCN form;
-- `prohibit_internet_ingress` and `prohibit_public_ip_on_vnic`; default new subnets to private with public-IP assignment prohibited;
+- One subnet access flag. Use `prohibit_internet_ingress` for IPv6-enabled subnets, including dual-stack, or `prohibit_public_ip_on_vnic` for IPv4-only subnets. Set the selected flag to `true` by default for a private subnet and omit the other flag. [OCI subnet arguments](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/core_subnet.html#argument-reference)
 - `dhcp_options_key`, plus `dhcp_options_id` for existing-VCN injection;
 - `route_table_key`, plus `route_table_id` for existing-VCN injection;
 - `security_list_keys`, plus `security_list_ids` for existing-VCN injection.
 
 ### Structural checks and output discipline
 
-Require a subnet CIDR within its VCN and non-overlapping with all existing/requested subnets. Avoid mixing a key and OCID for the same association unless upstream documentation explicitly permits precedence. Require business purpose and confirmation before allowing public IPs or internet ingress.
+Require a subnet CIDR within its VCN and non-overlapping with all existing/requested subnets. For injection, follow the [subnet discovery check](validation.md#existing-vcn-subnet-cidr-overlap).
+
+Before generating a subnet, check the selected module release's `SPEC.md` and trace the access flag through the applicable `vcns` or `inject_into_existing_vcns` path to `oci_core_subnet`. Check defaults and local mappings to verify the selected flag has the intended value and the other argument stays unset (`null`). If the release cannot express that combination, report the limitation. Require business purpose and confirmation before setting the selected flag to `false` to allow public IPs or internet ingress.
+
+Avoid mixing a key and OCID for the same association unless upstream documentation explicitly permits precedence.
 
 ## Route tables and route rules
 

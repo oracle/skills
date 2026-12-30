@@ -1,11 +1,27 @@
 ---
 name: oci-networking-landing-zones
-description: "Generate or update safe OCI network Terraform configuration using only `oci-landing-zones/terraform-oci-modules-networking`. Use for VCNs, subnets, route tables, internet/NAT/service gateways, security lists and rules, NSGs and rules, and ZPR security-attribute assignments when inputs must be collected and validated through read-only OCI API MCP checks, then integrated without disrupting an existing Terraform pipeline or provider setup."
+description: "Generate or update OCI networking Terraform for database (DB) provisioning and operations using the DB team's supported subset of `oci-landing-zones/terraform-oci-modules-networking`. Use directly for DB-related requests or an explicit DB use case. Without DB context, prefer another applicable networking skill; if none is available, require confirmation to use this DB-scoped subset before proceeding."
 ---
 
-# Build OCI Networking Landing Zones Terraform
+# Build OCI Networking Landing Zones Terraform for Databases
 
-Generate only configuration supported by the upstream networking module. Preserve the customer's existing Terraform and pipeline behavior. Use the OCI API MCP server only for read-only validation; avoid using it to create, update, delete, or otherwise mutate OCI resources. Never install or execute Terraform locally.
+This skill is maintained by the database team and covers a subset of networking operations and resources needed for database provisioning and operations. Its published scope is defined in [module support](references/module-support.md), rather than the upstream module's full networking capabilities.
+
+Generate only configuration within that scope and supported by the upstream networking module. Preserve the customer's existing Terraform and pipeline behavior. Use the OCI API MCP server only for read-only validation; avoid using it to create, update, delete, or otherwise mutate OCI resources. Never install or execute Terraform locally.
+
+## Scope and skill selection
+
+Apply this routing before the required workflow:
+
+1. If the request or established conversation context concerns DB provisioning or operations, or the user explicitly supplies a DB use case, use this skill directly for its supported networking portion. Do not ask for an additional scope confirmation.
+2. If there is no DB context, check the available skills for another networking skill that covers the request. Prefer that skill and follow its workflow when available.
+3. If there is no DB context and no other applicable networking skill is available, explain this skill's limited scope and ask:
+
+   > This skill is maintained by the database team and covers only a subset of OCI networking resources needed for database provisioning and operations. No other applicable networking skill is available. Do you want to proceed with this limited scope?
+
+   Wait for an affirmative answer before inspecting the target, collecting networking inputs, validating OCI resources, or generating configuration through this skill. If declined, stop this skill's workflow. Reuse confirmation already given for the same request and scope.
+
+DB context or fallback confirmation does not expand the published resource allowlist. Handle requests outside it through the unsupported-capability guidance in [module support](references/module-support.md).
 
 ## Required workflow
 
@@ -45,7 +61,10 @@ Generate only configuration supported by the upstream networking module. Preserv
 
 ```text
 request
-  -> module-support.md
+  -> DB context: use directly
+     no DB context: prefer another applicable networking skill
+       -> none available: explain limited scope and wait for confirmation
+  -> once routed to this skill: module-support.md
        -> unsupported: report and stop that portion
        -> supported: relevant input section + terraform-sources.md
             -> lifecycle-safety.md when lifecycle change
@@ -56,6 +75,7 @@ request
 
 | Need | Read |
 | --- | --- |
+| Decide whether to use this skill | Scope and skill selection above |
 | Confirm support or reject the capability | [module-support.md](references/module-support.md) |
 | Collect VCN, subnet, route, gateway, security, or ZPR inputs | [input-collection.md](references/input-collection.md) |
 | Apply OCI API MCP and structural validation | [validation.md](references/validation.md) |
