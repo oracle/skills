@@ -1,0 +1,4 @@
+interface:
+  display_name: "OCI Networking Landing Zones for Databases"
+  short_description: "Build OCI network Terraform for database operations"
+  default_prompt: "Use $oci-networking-landing-zones to generate supported OCI networking Terraform for my database use case."
